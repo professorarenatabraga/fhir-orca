@@ -1,0 +1,71 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q1-223",
+        "name": [
+          {
+            "text": "Debora Martins Cunha"
+          }
+        ],
+        "birthDate": "1997-11-15",
+        "gender": "female"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "status": "final",
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-223"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "status": "final",
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-223"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "status": "final",
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-223"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Histórico familiar de câncer de boca"
+        },
+        "status": "final",
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-223"
+        }
+      }
+    }
+  ]
+}

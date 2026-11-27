@@ -1,0 +1,66 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-108",
+        "name": [
+          {
+            "text": "Bruno Cardoso Lima"
+          }
+        ],
+        "birthDate": "1969-10-05"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "subject": {
+          "reference": "Patient/q2-108"
+        },
+        "valueQuantity": {
+          "value": 145,
+          "unit": "mmHg"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "subject": {
+          "reference": "Patient/q2-108"
+        },
+        "valueQuantity": {
+          "value": 96,
+          "unit": "/min"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "subject": {
+          "reference": "Patient/q2-108"
+        },
+        "valueQuantity": {
+          "value": 37.5,
+          "unit": "Cel"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "q2-203",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q2-vital-signs|1.0",
+  "stratum": "explicit",
+  "language": "pt-BR",
+  "elements": [
+    {
+      "element_id": "patient-name",
+      "element_type": "text",
+      "value": "Cristiane Moura Duarte",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "patient-birthdate",
+      "element_type": "date",
+      "value": "1990-12-27",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "bp-value",
+      "element_type": "quantity",
+      "value": {
+        "value": 118,
+        "unit": "mmHg"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "hr-value",
+      "element_type": "quantity",
+      "value": {
+        "value": 70,
+        "unit": "/min"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "temp-value",
+      "element_type": "quantity",
+      "value": {
+        "value": 36.5,
+        "unit": "Cel"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    }
+  ]
+}

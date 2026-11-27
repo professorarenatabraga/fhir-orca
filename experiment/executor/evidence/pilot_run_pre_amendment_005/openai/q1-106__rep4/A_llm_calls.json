@@ -1,0 +1,72 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até seis recursos Observation, um por fator de\nrisco mencionado na narrativa. Patient: name[0].text, birthDate (YYYY-MM-DD),\ngender (male|female|other|unknown). Cada Observation mencionada:\ncode.text (um destes textos exatos: \"Uso de tabaco\", \"Tempo de tabagismo (anos)\",\n\"Uso de álcool\", \"Lesão bucal persistente\", \"Duração da lesão bucal (semanas)\",\n\"Histórico familiar de câncer de boca\"), status \"final\", e valueBoolean (para os\nquatro primeiros) ou valueInteger (para os dois de tempo/duração).\n\nsubject.reference a usar (quando aplicável): \"Patient/q1-106\"\n\nNarrativa clínica:\n\"\"\"\nEduardo Nogueira Farias, nascido em 02/02/1975, sexo masculino, veio para\navaliação de rotina. Fuma meio maço por dia há 12 anos.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"fullUrl\": \"Patient/q1-106\",\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"name\": [\n          {\n            \"text\": \"Eduardo Nogueira Farias\"\n          }\n        ],\n        \"birthDate\": \"1975-02-02\",\n        \"gender\": \"male\"\n      }\n    },\n    {\n      \"fullUrl\": \"Observation/1\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"code\": {\n          \"text\": \"Uso de tabaco\"\n        },\n        \"status\": \"final\",\n        \"valueBoolean\": true,\n        \"subject\": {\n          \"reference\": \"Patient/q1-106\"\n        }\n      }\n    },\n    {\n      \"fullUrl\": \"Observation/2\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"code\": {\n          \"text\": \"Tempo de tabagismo (anos)\"\n        },\n        \"status\": \"final\",\n        \"valueInteger\": 12,\n        \"subject\": {\n          \"reference\": \"Patient/q1-106\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "fullUrl": "Patient/q1-106",
+          "resource": {
+            "resourceType": "Patient",
+            "name": [
+              {
+                "text": "Eduardo Nogueira Farias"
+              }
+            ],
+            "birthDate": "1975-02-02",
+            "gender": "male"
+          }
+        },
+        {
+          "fullUrl": "Observation/1",
+          "resource": {
+            "resourceType": "Observation",
+            "code": {
+              "text": "Uso de tabaco"
+            },
+            "status": "final",
+            "valueBoolean": true,
+            "subject": {
+              "reference": "Patient/q1-106"
+            }
+          }
+        },
+        {
+          "fullUrl": "Observation/2",
+          "resource": {
+            "resourceType": "Observation",
+            "code": {
+              "text": "Tempo de tabagismo (anos)"
+            },
+            "status": "final",
+            "valueInteger": 12,
+            "subject": {
+              "reference": "Patient/q1-106"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gpt-4o-mini-2024-07-18",
+    "usage": {
+      "prompt_tokens": 300,
+      "completion_tokens": 259,
+      "total_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Elisangela Vaz Coutinho"
+          }
+        ],
+        "birthDate": "16/04/1996"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "valueQuantity": {
+          "value": 120.0,
+          "unit": "mmHg"
+        },
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "valueQuantity": {
+          "value": 78.0,
+          "unit": "/min"
+        },
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "valueQuantity": {
+          "value": 36.5,
+          "unit": "Cel"
+        },
+        "status": "final"
+      }
+    }
+  ]
+}

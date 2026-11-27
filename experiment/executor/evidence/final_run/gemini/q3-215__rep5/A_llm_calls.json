@@ -1,0 +1,92 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nUM recurso MedicationStatement por medicamento mencionado na narrativa (zero,\num, ou vários — nunca invente um medicamento não mencionado). Cada\nMedicationStatement: status (code: active|completed|stopped),\nmedicationCodeableConcept.coding[0] {system: \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\ncode, display}, dosage[0].doseAndRate[0].doseQuantity {value, unit},\neffectivePeriod {start (YYYY-MM-DD), end se mencionado}, subject.reference\n(copie literalmente o valor fornecido abaixo).\n\nsubject.reference a usar (quando aplicável): \"Patient/q3-215\"\n\nNarrativa clínica:\n\"\"\"\nMonica Ferreira Duarte toma AAS 100mg... ah não, na verdade ela parou o AAS há uns meses. O que ela toma é Losartana 100mg, ativa, desde 2020.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationStatement\",\n        \"status\": \"stopped\",\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\n              \"code\": \"aas\",\n              \"display\": \"AAS\"\n            }\n          ]\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q3-215\"\n        },\n        \"dosage\": [\n          {\n            \"doseAndRate\": [\n              {\n                \"doseQuantity\": {\n                  \"value\": 100,\n                  \"unit\": \"mg\"\n                }\n              }\n            ]\n          }\n        ]\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationStatement\",\n        \"status\": \"active\",\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\n              \"code\": \"losartana\",\n              \"display\": \"Losartana\"\n            }\n          ]\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q3-215\"\n        },\n        \"effectivePeriod\": {\n          \"start\": \"2020-01-01\"\n        },\n        \"dosage\": [\n          {\n            \"doseAndRate\": [\n              {\n                \"doseQuantity\": {\n                  \"value\": 100,\n                  \"unit\": \"mg\"\n                }\n              }\n            ]\n          }\n        ]\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "MedicationStatement",
+            "status": "stopped",
+            "medicationCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                  "code": "aas",
+                  "display": "AAS"
+                }
+              ]
+            },
+            "subject": {
+              "reference": "Patient/q3-215"
+            },
+            "dosage": [
+              {
+                "doseAndRate": [
+                  {
+                    "doseQuantity": {
+                      "value": 100,
+                      "unit": "mg"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "MedicationStatement",
+            "status": "active",
+            "medicationCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                  "code": "losartana",
+                  "display": "Losartana"
+                }
+              ]
+            },
+            "subject": {
+              "reference": "Patient/q3-215"
+            },
+            "effectivePeriod": {
+              "start": "2020-01-01"
+            },
+            "dosage": [
+              {
+                "doseAndRate": [
+                  {
+                    "doseQuantity": {
+                      "value": 100,
+                      "unit": "mg"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 293,
+      "candidatesTokenCount": 435,
+      "totalTokenCount": 2000,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 293
+        }
+      ],
+      "thoughtsTokenCount": 1272,
+      "serviceTier": "standard"
+    },
+    "attempt": 2,
+    "error": null
+  }
+]

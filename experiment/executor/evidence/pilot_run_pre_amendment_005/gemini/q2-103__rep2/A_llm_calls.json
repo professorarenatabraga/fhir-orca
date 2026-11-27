@@ -1,0 +1,89 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até três recursos Observation. Patient:\nname[0].text, birthDate (YYYY-MM-DD). Cada Observation mencionada: code.text\n(um destes textos exatos: \"Pressão arterial sistólica\", \"Frequência cardíaca\",\n\"Temperatura corporal\"), status \"final\", valueQuantity {value, unit} (mmHg,\n/min, Cel respectivamente).\n\nsubject.reference a usar (quando aplicável): \"Patient/q2-103\"\n\nNarrativa clínica:\n\"\"\"\nSimone Aparecida Duarte, nascida em 17/07/1990, veio logo cedo hoje pela\nmanhã. Nesse momento a pressão está em 122 mmHg. Agora há pouco a\nfrequência cardíaca marcou 78. A temperatura, medida ainda agorinha, está\nem 36,4.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q2-103\",\n        \"name\": [\n          {\n            \"text\": \"Simone Aparecida Duarte\"\n          }\n        ],\n        \"birthDate\": \"1990-07-17\"\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Pressão arterial sistólica\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-103\"\n        },\n        \"valueQuantity\": {\n          \"value\": 122,\n          \"unit\": \"mmHg\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Frequência cardíaca\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-103\"\n        },\n        \"valueQuantity\": {\n          \"value\": 78,\n          \"unit\": \"/min\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Temperatura corporal\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-103\"\n        },\n        \"valueQuantity\": {\n          \"value\": 36.4,\n          \"unit\": \"Cel\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q2-103",
+            "name": [
+              {
+                "text": "Simone Aparecida Duarte"
+              }
+            ],
+            "birthDate": "1990-07-17"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Pressão arterial sistólica"
+            },
+            "subject": {
+              "reference": "Patient/q2-103"
+            },
+            "valueQuantity": {
+              "value": 122,
+              "unit": "mmHg"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Frequência cardíaca"
+            },
+            "subject": {
+              "reference": "Patient/q2-103"
+            },
+            "valueQuantity": {
+              "value": 78,
+              "unit": "/min"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Temperatura corporal"
+            },
+            "subject": {
+              "reference": "Patient/q2-103"
+            },
+            "valueQuantity": {
+              "value": 36.4,
+              "unit": "Cel"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 279,
+      "candidatesTokenCount": 422,
+      "totalTokenCount": 1767,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 279
+        }
+      ],
+      "thoughtsTokenCount": 1066,
+      "serviceTier": "standard"
+    },
+    "attempt": 2,
+    "error": null
+  }
+]

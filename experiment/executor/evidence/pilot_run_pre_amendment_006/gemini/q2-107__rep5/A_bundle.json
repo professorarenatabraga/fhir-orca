@@ -1,0 +1,66 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-107",
+        "name": [
+          {
+            "text": "Larissa Ferreira Santos"
+          }
+        ],
+        "birthDate": "1992-02-14"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "subject": {
+          "reference": "Patient/q2-107"
+        },
+        "valueQuantity": {
+          "value": 135,
+          "unit": "mmHg"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "subject": {
+          "reference": "Patient/q2-107"
+        },
+        "valueQuantity": {
+          "value": 88,
+          "unit": "/min"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "subject": {
+          "reference": "Patient/q2-107"
+        },
+        "valueQuantity": {
+          "value": 37,
+          "unit": "Cel"
+        }
+      }
+    }
+  ]
+}

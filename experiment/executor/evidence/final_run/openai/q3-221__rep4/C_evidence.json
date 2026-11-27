@@ -1,0 +1,136 @@
+{
+  "trace": [],
+  "candidate_id": "q3-221__openai__gpt-4o-mini__BC",
+  "pre_gate_hash": "35e2d09c452a4043ee856eae6d570ae78ed8d241d30cb4ef71f91b0cba734fd7",
+  "internal_validation": [
+    {
+      "resource_type": "QuestionnaireResponse",
+      "profile": null,
+      "validation_source": "hapi-$validate",
+      "mode": null,
+      "execution_status": "completed",
+      "conformance_status": "valid",
+      "reason": null,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "processing",
+          "details_text": null,
+          "details_codings": [
+            {
+              "system": "http://hl7.org/fhir/java-core-messageId",
+              "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+              "display": null
+            }
+          ],
+          "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "expression": [
+            "QuestionnaireResponse"
+          ],
+          "location": [
+            "QuestionnaireResponse",
+            "Line[1] Col[231]"
+          ]
+        },
+        {
+          "severity": "information",
+          "code": "processing",
+          "details_text": null,
+          "details_codings": [
+            {
+              "system": "http://hl7.org/fhir/java-core-messageId",
+              "code": "Questionnaire_QR_Q_NotFound",
+              "display": null
+            }
+          ],
+          "diagnostics": "The questionnaire 'http://example.org/fhir/Questionnaire/q3-medication-history|1.0' could not be resolved, so no validation can be performed against the base questionnaire",
+          "expression": [
+            "QuestionnaireResponse"
+          ],
+          "location": [
+            "QuestionnaireResponse",
+            "Line[1] Col[143]"
+          ]
+        }
+      ],
+      "raw_operation_outcome": {
+        "resourceType": "OperationOutcome",
+        "issue": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+                "valueInteger": 1
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+                "valueInteger": 231
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueString": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+              }
+            ],
+            "severity": "warning",
+            "code": "processing",
+            "details": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/java-core-messageId",
+                  "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+                }
+              ]
+            },
+            "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+            "location": [
+              "QuestionnaireResponse",
+              "Line[1] Col[231]"
+            ],
+            "expression": [
+              "QuestionnaireResponse"
+            ]
+          },
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+                "valueInteger": 1
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+                "valueInteger": 143
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueString": "Questionnaire_QR_Q_NotFound"
+              }
+            ],
+            "severity": "information",
+            "code": "processing",
+            "details": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/java-core-messageId",
+                  "code": "Questionnaire_QR_Q_NotFound"
+                }
+              ]
+            },
+            "diagnostics": "The questionnaire 'http://example.org/fhir/Questionnaire/q3-medication-history|1.0' could not be resolved, so no validation can be performed against the base questionnaire",
+            "location": [
+              "QuestionnaireResponse",
+              "Line[1] Col[143]"
+            ],
+            "expression": [
+              "QuestionnaireResponse"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 40.7863290165551
+    }
+  ],
+  "internal_terminology": [],
+  "external_structural": [],
+  "external_terminology": [],
+  "element_score_records": []
+}

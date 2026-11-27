@@ -1,0 +1,387 @@
+{
+  "resourceType": "Questionnaire",
+  "url": "http://example.org/fhir/Questionnaire/q1-oral-cancer-risk",
+  "version": "1.0",
+  "status": "active",
+  "title": "Q1 — Risco de câncer bucal",
+  "subjectType": [
+    "Patient"
+  ],
+  "item": [
+    {
+      "linkId": "patient-name",
+      "type": "string",
+      "text": "Nome do paciente",
+      "required": true,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.name.text"
+    },
+    {
+      "linkId": "patient-birthdate",
+      "type": "date",
+      "text": "Data de nascimento",
+      "required": true,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.birthDate"
+    },
+    {
+      "linkId": "patient-gender",
+      "type": "choice",
+      "text": "Sexo",
+      "required": true,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.gender",
+      "answerOption": [
+        {
+          "valueString": "male"
+        },
+        {
+          "valueString": "female"
+        },
+        {
+          "valueString": "other"
+        },
+        {
+          "valueString": "unknown"
+        }
+      ]
+    },
+    {
+      "linkId": "tobacco-use",
+      "type": "group",
+      "text": "Uso de tabaco",
+      "item": [
+        {
+          "linkId": "tobacco-use-code",
+          "type": "string",
+          "text": "Código",
+          "initial": [
+            {
+              "valueString": "Uso de tabaco"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text"
+        },
+        {
+          "linkId": "tobacco-use-value",
+          "type": "boolean",
+          "text": "Faz ou fez uso de tabaco?",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueBoolean"
+        },
+        {
+          "linkId": "tobacco-use-status",
+          "type": "choice",
+          "text": "Status",
+          "required": true,
+          "initial": [
+            {
+              "valueString": "final"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+          "answerOption": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [
+            {
+              "url": "definition",
+              "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Observation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "tobacco-years",
+      "type": "group",
+      "text": "Tempo de tabagismo",
+      "item": [
+        {
+          "linkId": "tobacco-years-code",
+          "type": "string",
+          "text": "Código",
+          "initial": [
+            {
+              "valueString": "Tempo de tabagismo (anos)"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text"
+        },
+        {
+          "linkId": "tobacco-years-value",
+          "type": "integer",
+          "text": "Há quantos anos fuma/fumou?",
+          "enableWhen": [
+            {
+              "question": "tobacco-use-value",
+              "operator": "=",
+              "answerBoolean": true
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueInteger"
+        },
+        {
+          "linkId": "tobacco-years-status",
+          "type": "choice",
+          "text": "Status",
+          "required": true,
+          "initial": [
+            {
+              "valueString": "final"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+          "answerOption": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [
+            {
+              "url": "definition",
+              "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Observation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "alcohol-use",
+      "type": "group",
+      "text": "Uso de álcool",
+      "item": [
+        {
+          "linkId": "alcohol-use-code",
+          "type": "string",
+          "text": "Código",
+          "initial": [
+            {
+              "valueString": "Uso de álcool"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text"
+        },
+        {
+          "linkId": "alcohol-use-value",
+          "type": "boolean",
+          "text": "Consome bebida alcoólica regularmente?",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueBoolean"
+        },
+        {
+          "linkId": "alcohol-use-status",
+          "type": "choice",
+          "text": "Status",
+          "required": true,
+          "initial": [
+            {
+              "valueString": "final"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+          "answerOption": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [
+            {
+              "url": "definition",
+              "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Observation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "oral-lesion",
+      "type": "group",
+      "text": "Lesão bucal persistente",
+      "item": [
+        {
+          "linkId": "oral-lesion-code",
+          "type": "string",
+          "text": "Código",
+          "initial": [
+            {
+              "valueString": "Lesão bucal persistente"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text"
+        },
+        {
+          "linkId": "oral-lesion-value",
+          "type": "boolean",
+          "text": "Apresenta ferida, mancha ou lesão na boca que não cicatriza?",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueBoolean"
+        },
+        {
+          "linkId": "oral-lesion-status",
+          "type": "choice",
+          "text": "Status",
+          "required": true,
+          "initial": [
+            {
+              "valueString": "final"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+          "answerOption": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [
+            {
+              "url": "definition",
+              "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Observation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "lesion-duration",
+      "type": "group",
+      "text": "Duração da lesão",
+      "item": [
+        {
+          "linkId": "lesion-duration-code",
+          "type": "string",
+          "text": "Código",
+          "initial": [
+            {
+              "valueString": "Duração da lesão bucal (semanas)"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text"
+        },
+        {
+          "linkId": "lesion-duration-value",
+          "type": "integer",
+          "text": "Há quantas semanas notou a lesão?",
+          "enableWhen": [
+            {
+              "question": "oral-lesion-value",
+              "operator": "=",
+              "answerBoolean": true
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueInteger"
+        },
+        {
+          "linkId": "lesion-duration-status",
+          "type": "choice",
+          "text": "Status",
+          "required": true,
+          "initial": [
+            {
+              "valueString": "final"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+          "answerOption": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [
+            {
+              "url": "definition",
+              "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Observation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "family-history",
+      "type": "group",
+      "text": "Histórico familiar de câncer de boca",
+      "item": [
+        {
+          "linkId": "family-history-code",
+          "type": "string",
+          "text": "Código",
+          "initial": [
+            {
+              "valueString": "Histórico familiar de câncer de boca"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text"
+        },
+        {
+          "linkId": "family-history-value",
+          "type": "boolean",
+          "text": "Tem histórico familiar de câncer de boca?",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueBoolean"
+        },
+        {
+          "linkId": "family-history-status",
+          "type": "choice",
+          "text": "Status",
+          "required": true,
+          "initial": [
+            {
+              "valueString": "final"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+          "answerOption": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [
+            {
+              "url": "definition",
+              "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Observation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+      "extension": [
+        {
+          "url": "definition",
+          "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Patient"
+        }
+      ]
+    }
+  ]
+}

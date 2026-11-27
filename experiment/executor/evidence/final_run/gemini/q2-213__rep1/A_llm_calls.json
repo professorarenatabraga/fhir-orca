@@ -1,0 +1,89 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até três recursos Observation. Patient:\nname[0].text, birthDate (YYYY-MM-DD). Cada Observation mencionada: code.text\n(um destes textos exatos: \"Pressão arterial sistólica\", \"Frequência cardíaca\",\n\"Temperatura corporal\"), status \"final\", valueQuantity {value, unit} (mmHg,\n/min, Cel respectivamente).\n\nsubject.reference a usar (quando aplicável): \"Patient/q2-213\"\n\nNarrativa clínica:\n\"\"\"\nSimone Karla Aragão, nascida em 06/02/1983. A pressão marcou 145... não, corrigindo, o aparelho estava mal calibrado, a leitura certa foi 132 mmHg. Frequência cardíaca 90. Temperatura 37,3.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q2-213\",\n        \"name\": [\n          {\n            \"text\": \"Simone Karla Aragão\"\n          }\n        ],\n        \"birthDate\": \"1983-02-06\"\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Pressão arterial sistólica\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-213\"\n        },\n        \"valueQuantity\": {\n          \"value\": 132,\n          \"unit\": \"mmHg\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Frequência cardíaca\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-213\"\n        },\n        \"valueQuantity\": {\n          \"value\": 90,\n          \"unit\": \"/min\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Temperatura corporal\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-213\"\n        },\n        \"valueQuantity\": {\n          \"value\": 37.3,\n          \"unit\": \"Cel\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q2-213",
+            "name": [
+              {
+                "text": "Simone Karla Aragão"
+              }
+            ],
+            "birthDate": "1983-02-06"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Pressão arterial sistólica"
+            },
+            "subject": {
+              "reference": "Patient/q2-213"
+            },
+            "valueQuantity": {
+              "value": 132,
+              "unit": "mmHg"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Frequência cardíaca"
+            },
+            "subject": {
+              "reference": "Patient/q2-213"
+            },
+            "valueQuantity": {
+              "value": 90,
+              "unit": "/min"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Temperatura corporal"
+            },
+            "subject": {
+              "reference": "Patient/q2-213"
+            },
+            "valueQuantity": {
+              "value": 37.3,
+              "unit": "Cel"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 270,
+      "candidatesTokenCount": 422,
+      "totalTokenCount": 1969,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 270
+        }
+      ],
+      "thoughtsTokenCount": 1277,
+      "serviceTier": "standard"
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

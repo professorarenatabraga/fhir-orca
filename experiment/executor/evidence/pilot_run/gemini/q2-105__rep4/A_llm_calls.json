@@ -1,0 +1,89 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até três recursos Observation. Patient:\nname[0].text, birthDate (YYYY-MM-DD). Cada Observation mencionada: code.text\n(um destes textos exatos: \"Pressão arterial sistólica\", \"Frequência cardíaca\",\n\"Temperatura corporal\"), status \"final\", valueQuantity {value, unit} (mmHg,\n/min, Cel respectivamente).\n\nsubject.reference a usar (quando aplicável): \"Patient/q2-105\"\n\nNarrativa clínica:\n\"\"\"\nAdriana Melo Pinto, nascida em 03/01/1977. A pressão marcou 140... não,\ncorrigindo, foi 130 mesmo, o aparelho tinha marcado errado antes.\nFrequência cardíaca 82. Temperatura 36,9.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q2-105\",\n        \"name\": [\n          {\n            \"text\": \"Adriana Melo Pinto\"\n          }\n        ],\n        \"birthDate\": \"1977-01-03\"\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Pressão arterial sistólica\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-105\"\n        },\n        \"valueQuantity\": {\n          \"value\": 130,\n          \"unit\": \"mmHg\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Frequência cardíaca\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-105\"\n        },\n        \"valueQuantity\": {\n          \"value\": 82,\n          \"unit\": \"/min\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Temperatura corporal\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-105\"\n        },\n        \"valueQuantity\": {\n          \"value\": 36.9,\n          \"unit\": \"Cel\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q2-105",
+            "name": [
+              {
+                "text": "Adriana Melo Pinto"
+              }
+            ],
+            "birthDate": "1977-01-03"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Pressão arterial sistólica"
+            },
+            "subject": {
+              "reference": "Patient/q2-105"
+            },
+            "valueQuantity": {
+              "value": 130,
+              "unit": "mmHg"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Frequência cardíaca"
+            },
+            "subject": {
+              "reference": "Patient/q2-105"
+            },
+            "valueQuantity": {
+              "value": 82,
+              "unit": "/min"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Temperatura corporal"
+            },
+            "subject": {
+              "reference": "Patient/q2-105"
+            },
+            "valueQuantity": {
+              "value": 36.9,
+              "unit": "Cel"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 270,
+      "candidatesTokenCount": 422,
+      "totalTokenCount": 1996,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 270
+        }
+      ],
+      "thoughtsTokenCount": 1304,
+      "serviceTier": "standard"
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

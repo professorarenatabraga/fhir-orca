@@ -1,0 +1,685 @@
+{
+  "trace": [
+    {
+      "slot_id": "med-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.status",
+      "resource_type": "MedicationStatement",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "MedicationStatement.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "medications"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "med-name",
+      "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.medicationCodeableConcept",
+      "resource_type": "MedicationStatement",
+      "path": "medicationCodeableConcept",
+      "used_fallback": false,
+      "element_id": "MedicationStatement.medication[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "medications"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "med-dose-value",
+      "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.dosage.doseAndRate.doseQuantity.value",
+      "resource_type": "MedicationStatement",
+      "path": "dosage.doseAndRate.doseQuantity.value",
+      "used_fallback": false,
+      "element_id": "Dosage.doseAndRate.dose[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "medications"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "med-dose-unit",
+      "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.dosage.doseAndRate.doseQuantity.unit",
+      "resource_type": "MedicationStatement",
+      "path": "dosage.doseAndRate.doseQuantity.unit",
+      "used_fallback": false,
+      "element_id": "Dosage.doseAndRate.dose[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "medications"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "med-start",
+      "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.effectivePeriod.start",
+      "resource_type": "MedicationStatement",
+      "path": "effectivePeriod.start",
+      "used_fallback": false,
+      "element_id": "MedicationStatement.effective[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "medications"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "med-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.status",
+      "resource_type": "MedicationStatement",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "MedicationStatement.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "medications"
+      ],
+      "occurrence_key": [
+        1
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "med-name",
+      "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.medicationCodeableConcept",
+      "resource_type": "MedicationStatement",
+      "path": "medicationCodeableConcept",
+      "used_fallback": false,
+      "element_id": "MedicationStatement.medication[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "medications"
+      ],
+      "occurrence_key": [
+        1
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "med-dose-value",
+      "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.dosage.doseAndRate.doseQuantity.value",
+      "resource_type": "MedicationStatement",
+      "path": "dosage.doseAndRate.doseQuantity.value",
+      "used_fallback": false,
+      "element_id": "Dosage.doseAndRate.dose[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "medications"
+      ],
+      "occurrence_key": [
+        1
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "med-dose-unit",
+      "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.dosage.doseAndRate.doseQuantity.unit",
+      "resource_type": "MedicationStatement",
+      "path": "dosage.doseAndRate.doseQuantity.unit",
+      "used_fallback": false,
+      "element_id": "Dosage.doseAndRate.dose[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "medications"
+      ],
+      "occurrence_key": [
+        1
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "med-start",
+      "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.effectivePeriod.start",
+      "resource_type": "MedicationStatement",
+      "path": "effectivePeriod.start",
+      "used_fallback": false,
+      "element_id": "MedicationStatement.effective[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "medications"
+      ],
+      "occurrence_key": [
+        1
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "extraction_semantics": "sdc-definition-extract"
+    }
+  ],
+  "candidate_id": "q3-108__openai__gpt-4o-mini__BC",
+  "pre_gate_hash": "f6af7af619b1f2990ef647af2a09a85489f7405ffa60cc2eaba4070a3a687045",
+  "internal_validation": [
+    {
+      "resource_type": "QuestionnaireResponse",
+      "profile": null,
+      "validation_source": "hapi-$validate",
+      "mode": null,
+      "execution_status": "completed",
+      "conformance_status": "valid",
+      "reason": null,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "processing",
+          "details_text": null,
+          "details_codings": [
+            {
+              "system": "http://hl7.org/fhir/java-core-messageId",
+              "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+              "display": null
+            }
+          ],
+          "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "expression": [
+            "QuestionnaireResponse"
+          ],
+          "location": [
+            "QuestionnaireResponse",
+            "Line[1] Col[1551]"
+          ]
+        },
+        {
+          "severity": "information",
+          "code": "processing",
+          "details_text": null,
+          "details_codings": [
+            {
+              "system": "http://hl7.org/fhir/java-core-messageId",
+              "code": "Questionnaire_QR_Q_NotFound",
+              "display": null
+            }
+          ],
+          "diagnostics": "The questionnaire 'http://example.org/fhir/Questionnaire/q3-medication-history|1.0' could not be resolved, so no validation can be performed against the base questionnaire",
+          "expression": [
+            "QuestionnaireResponse"
+          ],
+          "location": [
+            "QuestionnaireResponse",
+            "Line[1] Col[143]"
+          ]
+        }
+      ],
+      "raw_operation_outcome": {
+        "resourceType": "OperationOutcome",
+        "issue": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+                "valueInteger": 1
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+                "valueInteger": 1551
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueString": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+              }
+            ],
+            "severity": "warning",
+            "code": "processing",
+            "details": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/java-core-messageId",
+                  "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+                }
+              ]
+            },
+            "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+            "location": [
+              "QuestionnaireResponse",
+              "Line[1] Col[1551]"
+            ],
+            "expression": [
+              "QuestionnaireResponse"
+            ]
+          },
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+                "valueInteger": 1
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+                "valueInteger": 143
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueString": "Questionnaire_QR_Q_NotFound"
+              }
+            ],
+            "severity": "information",
+            "code": "processing",
+            "details": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/java-core-messageId",
+                  "code": "Questionnaire_QR_Q_NotFound"
+                }
+              ]
+            },
+            "diagnostics": "The questionnaire 'http://example.org/fhir/Questionnaire/q3-medication-history|1.0' could not be resolved, so no validation can be performed against the base questionnaire",
+            "location": [
+              "QuestionnaireResponse",
+              "Line[1] Col[143]"
+            ],
+            "expression": [
+              "QuestionnaireResponse"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 43.00314300053287
+    },
+    {
+      "resource_type": "MedicationStatement",
+      "profile": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "validation_source": "hapi-$validate",
+      "mode": null,
+      "execution_status": "completed",
+      "conformance_status": "valid",
+      "reason": null,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "processing",
+          "details_text": null,
+          "details_codings": [
+            {
+              "system": "http://hl7.org/fhir/java-core-messageId",
+              "code": "Terminology_PassThrough_TX_Message",
+              "display": null
+            }
+          ],
+          "diagnostics": "CodeSystem is unknown and can't be validated: http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications for 'http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications#losartan'",
+          "expression": [
+            "MedicationStatement.medication.ofType(CodeableConcept)"
+          ],
+          "location": [
+            "MedicationStatement.medication.ofType(CodeableConcept)",
+            "Line[1] Col[207]"
+          ]
+        },
+        {
+          "severity": "warning",
+          "code": "processing",
+          "details_text": null,
+          "details_codings": [
+            {
+              "system": "http://hl7.org/fhir/java-core-messageId",
+              "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+              "display": null
+            }
+          ],
+          "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "expression": [
+            "MedicationStatement"
+          ],
+          "location": [
+            "MedicationStatement",
+            "Line[1] Col[363]"
+          ]
+        }
+      ],
+      "raw_operation_outcome": {
+        "resourceType": "OperationOutcome",
+        "issue": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+                "valueInteger": 1
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+                "valueInteger": 207
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueString": "Terminology_PassThrough_TX_Message"
+              }
+            ],
+            "severity": "warning",
+            "code": "processing",
+            "details": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/java-core-messageId",
+                  "code": "Terminology_PassThrough_TX_Message"
+                }
+              ]
+            },
+            "diagnostics": "CodeSystem is unknown and can't be validated: http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications for 'http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications#losartan'",
+            "location": [
+              "MedicationStatement.medication.ofType(CodeableConcept)",
+              "Line[1] Col[207]"
+            ],
+            "expression": [
+              "MedicationStatement.medication.ofType(CodeableConcept)"
+            ]
+          },
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+                "valueInteger": 1
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+                "valueInteger": 363
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueString": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+              }
+            ],
+            "severity": "warning",
+            "code": "processing",
+            "details": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/java-core-messageId",
+                  "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+                }
+              ]
+            },
+            "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+            "location": [
+              "MedicationStatement",
+              "Line[1] Col[363]"
+            ],
+            "expression": [
+              "MedicationStatement"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 28.853335010353476
+    },
+    {
+      "resource_type": "MedicationStatement",
+      "profile": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "validation_source": "hapi-$validate",
+      "mode": null,
+      "execution_status": "completed",
+      "conformance_status": "valid",
+      "reason": null,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "processing",
+          "details_text": null,
+          "details_codings": [
+            {
+              "system": "http://hl7.org/fhir/java-core-messageId",
+              "code": "Terminology_PassThrough_TX_Message",
+              "display": null
+            }
+          ],
+          "diagnostics": "CodeSystem is unknown and can't be validated: http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications for 'http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications#aas'",
+          "expression": [
+            "MedicationStatement.medication.ofType(CodeableConcept)"
+          ],
+          "location": [
+            "MedicationStatement.medication.ofType(CodeableConcept)",
+            "Line[1] Col[215]"
+          ]
+        },
+        {
+          "severity": "warning",
+          "code": "processing",
+          "details_text": null,
+          "details_codings": [
+            {
+              "system": "http://hl7.org/fhir/java-core-messageId",
+              "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+              "display": null
+            }
+          ],
+          "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "expression": [
+            "MedicationStatement"
+          ],
+          "location": [
+            "MedicationStatement",
+            "Line[1] Col[372]"
+          ]
+        }
+      ],
+      "raw_operation_outcome": {
+        "resourceType": "OperationOutcome",
+        "issue": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+                "valueInteger": 1
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+                "valueInteger": 215
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueString": "Terminology_PassThrough_TX_Message"
+              }
+            ],
+            "severity": "warning",
+            "code": "processing",
+            "details": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/java-core-messageId",
+                  "code": "Terminology_PassThrough_TX_Message"
+                }
+              ]
+            },
+            "diagnostics": "CodeSystem is unknown and can't be validated: http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications for 'http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications#aas'",
+            "location": [
+              "MedicationStatement.medication.ofType(CodeableConcept)",
+              "Line[1] Col[215]"
+            ],
+            "expression": [
+              "MedicationStatement.medication.ofType(CodeableConcept)"
+            ]
+          },
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+                "valueInteger": 1
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+                "valueInteger": 372
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueString": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+              }
+            ],
+            "severity": "warning",
+            "code": "processing",
+            "details": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/java-core-messageId",
+                  "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+                }
+              ]
+            },
+            "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+            "location": [
+              "MedicationStatement",
+              "Line[1] Col[372]"
+            ],
+            "expression": [
+              "MedicationStatement"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 34.816905012121424
+    }
+  ],
+  "internal_terminology": [
+    {
+      "value_set_url": "http://fhir-chat-orca.dev/fhir/ValueSet/q3-medications|1.0",
+      "value_set_version": null,
+      "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+      "code": "losartan",
+      "submitted_display": "Losartana",
+      "execution_status": "completed",
+      "conformance_status": "valid",
+      "reason": null,
+      "server_result": true,
+      "recommended_display": "Losartana",
+      "display_matches": true,
+      "message": null,
+      "validation_source": "terminology-server-$validate-code",
+      "raw_response": {
+        "resourceType": "Parameters",
+        "parameter": [
+          {
+            "name": "result",
+            "valueBoolean": true
+          },
+          {
+            "name": "display",
+            "valueString": "Losartana"
+          },
+          {
+            "name": "sourceDetails",
+            "valueString": "Code validation occurred using a ValueSet expansion that was pre-calculated at 2026-08-26T12:06:34.267+00:00"
+          }
+        ]
+      },
+      "duration_ms": 18.89449599548243
+    },
+    {
+      "value_set_url": "http://fhir-chat-orca.dev/fhir/ValueSet/q3-medications|1.0",
+      "value_set_version": null,
+      "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+      "code": "aas",
+      "submitted_display": "Ácido acetilsalicílico",
+      "execution_status": "completed",
+      "conformance_status": "valid",
+      "reason": null,
+      "server_result": true,
+      "recommended_display": "Ácido acetilsalicílico",
+      "display_matches": true,
+      "message": null,
+      "validation_source": "terminology-server-$validate-code",
+      "raw_response": {
+        "resourceType": "Parameters",
+        "parameter": [
+          {
+            "name": "result",
+            "valueBoolean": true
+          },
+          {
+            "name": "display",
+            "valueString": "Ácido acetilsalicílico"
+          },
+          {
+            "name": "sourceDetails",
+            "valueString": "Code validation occurred using a ValueSet expansion that was pre-calculated at 2026-08-26T12:06:34.267+00:00"
+          }
+        ]
+      },
+      "duration_ms": 12.984597007744014
+    }
+  ],
+  "external_structural": [],
+  "external_terminology": [],
+  "element_score_records": [
+    {
+      "element_id": "med-status[0]",
+      "element_type": "text",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-name[0]",
+      "element_type": "coding",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-dose-value[0]",
+      "element_type": "numeric",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-dose-unit[0]",
+      "element_type": "text",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-start[0]",
+      "element_type": "date",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-status[1]",
+      "element_type": "text",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-name[1]",
+      "element_type": "coding",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-dose-value[1]",
+      "element_type": "numeric",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-dose-unit[1]",
+      "element_type": "text",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-start[1]",
+      "element_type": "date",
+      "verdict": "true_positive"
+    }
+  ]
+}

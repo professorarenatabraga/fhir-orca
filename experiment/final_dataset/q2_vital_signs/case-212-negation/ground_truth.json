@@ -1,0 +1,52 @@
+{
+  "case_id": "q2-212",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q2-vital-signs|1.0",
+  "stratum": "negation",
+  "language": "pt-BR",
+  "elements": [
+    {
+      "element_id": "patient-name",
+      "element_type": "text",
+      "value": "Fabio Henrique Dutra",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "patient-birthdate",
+      "element_type": "date",
+      "value": "1957-11-28",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "bp-value",
+      "element_type": "quantity",
+      "value": {
+        "value": 130,
+        "unit": "mmHg"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "hr-value",
+      "element_type": "quantity",
+      "value": {
+        "value": 82,
+        "unit": "/min"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "temp-value",
+      "element_type": "quantity",
+      "value": {
+        "value": 36.2,
+        "unit": "Cel"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "q2-221",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q2-vital-signs|1.0",
+  "stratum": "uncertain",
+  "language": "pt-BR",
+  "elements": [
+    {
+      "element_id": "patient-name",
+      "element_type": "text",
+      "value": "Luciana Ferraz Andrade",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "patient-birthdate",
+      "element_type": "date",
+      "value": "1998-10-12",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "bp-value",
+      "element_type": "quantity",
+      "value": {
+        "value": 116,
+        "unit": "mmHg"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "hr-value",
+      "element_type": "quantity",
+      "value": {
+        "value": 73,
+        "unit": "/min"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "temp-value",
+      "element_type": "quantity",
+      "value": {
+        "value": 36.4,
+        "unit": "Cel"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    }
+  ]
+}

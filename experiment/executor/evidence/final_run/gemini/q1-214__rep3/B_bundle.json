@@ -1,0 +1,77 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Diego Fontoura Ramos"
+          }
+        ],
+        "birthDate": "27/03/1965",
+        "gender": "male"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "valueBoolean": true,
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Tempo de tabagismo (anos)"
+        },
+        "valueInteger": 18,
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "valueBoolean": false,
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "valueBoolean": false,
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Duração da lesão bucal (semanas)"
+        },
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Histórico familiar de câncer de boca"
+        },
+        "valueBoolean": true,
+        "status": "final"
+      }
+    }
+  ]
+}

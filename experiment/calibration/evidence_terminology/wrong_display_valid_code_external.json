@@ -1,0 +1,27 @@
+{
+  "execution_status": "completed",
+  "conformance_status": "valid",
+  "recommended_display": "Sim",
+  "reason": null,
+  "raw_output": {
+    "resourceType": "Parameters",
+    "parameter": [
+      {
+        "name": "result",
+        "valueBoolean": true
+      },
+      {
+        "name": "message",
+        "valueString": "Concept Display \"WrongDisplayOnPurpose\" does not match expected \"Sim\" for 'http://example.org/fhir/CodeSystem/yes-no-smoke#yes' for in-memory expansion of ValueSet 'http://example.org/fhir/ValueSet/tobacco-yes-no-smoke'"
+      },
+      {
+        "name": "display",
+        "valueString": "Sim"
+      },
+      {
+        "name": "sourceDetails",
+        "valueString": "Code was validated against in-memory expansion of ValueSet: http://example.org/fhir/ValueSet/tobacco-yes-no-smoke"
+      }
+    ]
+  }
+}

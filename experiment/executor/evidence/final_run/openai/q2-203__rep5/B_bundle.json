@@ -1,0 +1,56 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Cristiane Moura Duarte"
+          }
+        ],
+        "birthDate": "1990-12-27"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "valueQuantity": {
+          "value": 118.0,
+          "unit": "mmHg"
+        },
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "valueQuantity": {
+          "value": 70.0,
+          "unit": "/min"
+        },
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "valueQuantity": {
+          "value": 36.5,
+          "unit": "Cel"
+        },
+        "status": "final"
+      }
+    }
+  ]
+}

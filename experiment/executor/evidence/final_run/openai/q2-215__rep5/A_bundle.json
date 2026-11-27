@@ -1,0 +1,70 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q2-215",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-215",
+        "name": [
+          {
+            "text": "Carolina Reis Barreto"
+          }
+        ],
+        "birthDate": "1994-06-24"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "valueQuantity": {
+          "value": 37.4,
+          "unit": "Cel"
+        },
+        "subject": {
+          "reference": "Patient/q2-215"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "valueQuantity": {
+          "value": 118,
+          "unit": "mmHg"
+        },
+        "subject": {
+          "reference": "Patient/q2-215"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/3",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "valueQuantity": {
+          "value": 75,
+          "unit": "/min"
+        },
+        "subject": {
+          "reference": "Patient/q2-215"
+        }
+      }
+    }
+  ]
+}

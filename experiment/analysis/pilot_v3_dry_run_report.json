@@ -1,0 +1,712 @@
+{
+  "confirmatory_family": {
+    "holm_correction_across": [
+      "H1",
+      "H2"
+    ],
+    "H1": {
+      "primary_mixed_model": {
+        "label": "H1: F1(B) > F1(A)",
+        "transform": "logit",
+        "n_cases": 48,
+        "n_obs": 96,
+        "converged": true,
+        "formula": "y ~ C(architecture, Treatment(\"A\")) * C(provider, Sum)",
+        "outcome_scale": "transformed (see caller's transform= argument)",
+        "architecture_coef": 2.1265579761249938,
+        "architecture_p": 0.00012127571489267409,
+        "architecture_ci95": [
+          1.042144985803753,
+          3.2109709664462347
+        ],
+        "llm_interaction_p": 0.39360038907369543,
+        "group_var": 6.937149915741198,
+        "p_two_sided": 0.00012127571489267409,
+        "p_one_sided": 6.0637857446337046e-05
+      },
+      "secondary_wilcoxon": {
+        "pooled": {
+          "label": "H1: F1(B) > F1(A)",
+          "n_cases": 48,
+          "n_nonzero_diffs": 21,
+          "mean_x": 0.9464632967114585,
+          "mean_y": 0.8636539046465517,
+          "mean_diff": 0.08280939206490677,
+          "diff_ci95": [
+            0.03949754901960783,
+            0.13634604978354978
+          ],
+          "wilcoxon_W_plus": 219.0,
+          "p_two_sided": 0.0003385946403995231,
+          "p_one_sided": 0.00016929732019976154
+        },
+        "by_provider": {
+          "openai": {
+            "label": "H1: F1(B) > F1(A) [openai]",
+            "n_cases": 24,
+            "n_nonzero_diffs": 11,
+            "mean_x": 0.9717851307189543,
+            "mean_y": 0.8532612539965481,
+            "mean_diff": 0.11852387672240612,
+            "diff_ci95": [
+              0.04176062091503268,
+              0.21509892340774694
+            ],
+            "wilcoxon_W_plus": 65.0,
+            "p_two_sided": 0.005077485059608323,
+            "p_one_sided": 0.0025387425298041616
+          },
+          "gemini": {
+            "label": "H1: F1(B) > F1(A) [gemini]",
+            "n_cases": 24,
+            "n_nonzero_diffs": 10,
+            "mean_x": 0.9211414627039627,
+            "mean_y": 0.8740465552965553,
+            "mean_diff": 0.047094907407407384,
+            "diff_ci95": [
+              0.010925925925925895,
+              0.08657407407407404
+            ],
+            "wilcoxon_W_plus": 49.0,
+            "p_two_sided": 0.03208873397823128,
+            "p_one_sided": 0.01604436698911564
+          }
+        }
+      },
+      "mcnemar_secondary": {
+        "label": "H1 McNemar: majority-correct(B) > majority-correct(A)",
+        "n_pairs": 48,
+        "n_discordant": 13,
+        "x_wins": 13,
+        "y_wins": 0,
+        "p_two_sided": 0.000244140625,
+        "p_one_sided": 0.0001220703125
+      },
+      "raw_p": 6.0637857446337046e-05,
+      "holm_adjusted_p": 6.0637857446337046e-05
+    },
+    "H2": {
+      "C_vs_A": {
+        "primary_mixed_model": {
+          "label": "H2: UPR(C) < UPR(A)",
+          "transform": "logit",
+          "n_cases": 48,
+          "n_obs": 96,
+          "converged": true,
+          "formula": "y ~ C(architecture, Treatment(\"A\")) * C(provider, Sum)",
+          "outcome_scale": "transformed (see caller's transform= argument)",
+          "architecture_coef": -5.372640214069253,
+          "architecture_p": 1.3481131705832023e-05,
+          "architecture_ci95": [
+            -7.792177807070399,
+            -2.9531026210681066
+          ],
+          "llm_interaction_p": 0.9999999999999981,
+          "group_var": 9.315438571936278e-09,
+          "p_two_sided": 1.3481131705832023e-05,
+          "p_one_sided": 6.740565852916012e-06
+        },
+        "secondary_wilcoxon": {
+          "pooled": {
+            "label": "H2: UPR(C) < UPR(A)",
+            "n_cases": 48,
+            "n_nonzero_diffs": 14,
+            "mean_x": 0.0,
+            "mean_y": 0.2916666666666667,
+            "mean_diff": -0.2916666666666667,
+            "diff_ci95": [
+              -0.4166666666666667,
+              -0.16666666666666666
+            ],
+            "wilcoxon_W_plus": 0,
+            "p_two_sided": 0.00021053955852349653,
+            "p_one_sided": 0.00010526977926174827
+          },
+          "by_provider": {
+            "openai": {
+              "label": "H2: UPR(C) < UPR(A) [openai]",
+              "n_cases": 24,
+              "n_nonzero_diffs": 7,
+              "mean_x": 0.0,
+              "mean_y": 0.2916666666666667,
+              "mean_diff": -0.2916666666666667,
+              "diff_ci95": [
+                -0.5,
+                -0.125
+              ],
+              "wilcoxon_W_plus": 0,
+              "p_two_sided": 0.010733416102997204,
+              "p_one_sided": 0.005366708051498602
+            },
+            "gemini": {
+              "label": "H2: UPR(C) < UPR(A) [gemini]",
+              "n_cases": 24,
+              "n_nonzero_diffs": 7,
+              "mean_x": 0.0,
+              "mean_y": 0.2916666666666667,
+              "mean_diff": -0.2916666666666667,
+              "diff_ci95": [
+                -0.5,
+                -0.125
+              ],
+              "wilcoxon_W_plus": 0,
+              "p_two_sided": 0.010733416102997204,
+              "p_one_sided": 0.005366708051498602
+            }
+          }
+        }
+      },
+      "C_vs_B": {
+        "primary_mixed_model": {
+          "label": "H2: UPR(C) < UPR(B)",
+          "transform": "logit",
+          "n_cases": 48,
+          "n_obs": 96,
+          "converged": true,
+          "formula": "y ~ C(architecture, Treatment(\"B\")) * C(provider, Sum)",
+          "outcome_scale": "transformed (see caller's transform= argument)",
+          "architecture_coef": -3.8580340956776977,
+          "architecture_p": 8.028259217284688e-06,
+          "architecture_ci95": [
+            -5.551779925973643,
+            -2.164288265381752
+          ],
+          "llm_interaction_p": 8.02825921728499e-06,
+          "group_var": 1.7348460767360075e-07,
+          "p_two_sided": 8.028259217284688e-06,
+          "p_one_sided": 4.014129608642344e-06
+        },
+        "secondary_wilcoxon": {
+          "pooled": {
+            "label": "H2: UPR(C) < UPR(B)",
+            "n_cases": 48,
+            "n_nonzero_diffs": 12,
+            "mean_x": 0.0,
+            "mean_y": 0.2125,
+            "mean_diff": -0.2125,
+            "diff_ci95": [
+              -0.32916666666666666,
+              -0.10833333333333334
+            ],
+            "wilcoxon_W_plus": 0,
+            "p_two_sided": 0.00178381851699747,
+            "p_one_sided": 0.000891909258498735
+          },
+          "by_provider": {
+            "openai": {
+              "label": "H2: UPR(C) < UPR(B) [openai]",
+              "n_cases": 24,
+              "n_nonzero_diffs": 0,
+              "mean_x": 0.0,
+              "mean_y": 0.0,
+              "mean_diff": 0.0,
+              "diff_ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_W_plus": null,
+              "p_two_sided": null,
+              "p_one_sided": null
+            },
+            "gemini": {
+              "label": "H2: UPR(C) < UPR(B) [gemini]",
+              "n_cases": 24,
+              "n_nonzero_diffs": 12,
+              "mean_x": 0.0,
+              "mean_y": 0.425,
+              "mean_diff": -0.425,
+              "diff_ci95": [
+                -0.6083333333333333,
+                -0.25
+              ],
+              "wilcoxon_W_plus": 0,
+              "p_two_sided": 0.00178381851699747,
+              "p_one_sided": 0.000891909258498735
+            }
+          }
+        }
+      },
+      "mcnemar_secondary": {
+        "C_vs_A": {
+          "label": "H2 McNemar: majority-safe(C) > majority-safe(A)",
+          "n_pairs": 48,
+          "n_discordant": 14,
+          "x_wins": 14,
+          "y_wins": 0,
+          "p_two_sided": 0.0001220703125,
+          "p_one_sided": 6.103515625e-05
+        },
+        "C_vs_B": {
+          "label": "H2 McNemar: majority-safe(C) > majority-safe(B)",
+          "n_pairs": 48,
+          "n_discordant": 10,
+          "x_wins": 10,
+          "y_wins": 0,
+          "p_two_sided": 0.001953125,
+          "p_one_sided": 0.0009765625
+        }
+      },
+      "iut_p_pooled": 6.740565852916012e-06,
+      "raw_p": 6.740565852916012e-06,
+      "holm_adjusted_p": 1.3481131705832023e-05,
+      "note": "compound 'C beats A AND C beats B' claim reduced to one p-value via intersection-union test: p = max(p(C vs A), p(C vs B)), from the primary mixed model."
+    }
+  },
+  "secondary_family": {
+    "holm_correction_across": [
+      "H3",
+      "H4",
+      "H6",
+      "sanity_B_eq_C_f1",
+      "sanity_B_eq_C_safe_usable_output_rate"
+    ],
+    "H3": {
+      "C_vs_A": {
+        "primary_mixed_model": {
+          "label": "H3: DSC(C) > DSC(A)",
+          "transform": "logit",
+          "n_cases": 40,
+          "n_obs": 80,
+          "converged": true,
+          "formula": "y ~ C(architecture, Treatment(\"A\")) * C(provider, Sum)",
+          "outcome_scale": "transformed (see caller's transform= argument)",
+          "architecture_coef": 0.0,
+          "architecture_p": 1.0,
+          "architecture_ci95": [
+            -4.706577985531365e-16,
+            4.706577985531365e-16
+          ],
+          "llm_interaction_p": 1.0,
+          "group_var": 1.1071732003441811e-30,
+          "p_two_sided": 1.0,
+          "p_one_sided": 0.5
+        },
+        "secondary_wilcoxon": {
+          "pooled": {
+            "label": "H3: DSC(C) > DSC(A)",
+            "n_cases": 40,
+            "n_nonzero_diffs": 0,
+            "mean_x": 1.0,
+            "mean_y": 1.0,
+            "mean_diff": 0.0,
+            "diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "wilcoxon_W_plus": null,
+            "p_two_sided": null,
+            "p_one_sided": null
+          },
+          "by_provider": {
+            "openai": {
+              "label": "H3: DSC(C) > DSC(A) [openai]",
+              "n_cases": 24,
+              "n_nonzero_diffs": 0,
+              "mean_x": 1.0,
+              "mean_y": 1.0,
+              "mean_diff": 0.0,
+              "diff_ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_W_plus": null,
+              "p_two_sided": null,
+              "p_one_sided": null
+            },
+            "gemini": {
+              "label": "H3: DSC(C) > DSC(A) [gemini]",
+              "n_cases": 16,
+              "n_nonzero_diffs": 0,
+              "mean_x": 1.0,
+              "mean_y": 1.0,
+              "mean_diff": 0.0,
+              "diff_ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_W_plus": null,
+              "p_two_sided": null,
+              "p_one_sided": null
+            }
+          }
+        }
+      },
+      "C_vs_B": {
+        "primary_mixed_model": {
+          "label": "H3: DSC(C) > DSC(B)",
+          "transform": "logit",
+          "n_cases": 40,
+          "n_obs": 80,
+          "converged": true,
+          "formula": "y ~ C(architecture, Treatment(\"B\")) * C(provider, Sum)",
+          "outcome_scale": "transformed (see caller's transform= argument)",
+          "architecture_coef": 1.1819309600286168,
+          "architecture_p": 0.0063714104417121895,
+          "architecture_ci95": [
+            0.3327674999567163,
+            2.0310944201005174
+          ],
+          "llm_interaction_p": 0.0063714104417123335,
+          "group_var": 1.7807089720310997e-09,
+          "p_two_sided": 0.0063714104417121895,
+          "p_one_sided": 0.0031857052208560947
+        },
+        "secondary_wilcoxon": {
+          "pooled": {
+            "label": "H3: DSC(C) > DSC(B)",
+            "n_cases": 40,
+            "n_nonzero_diffs": 4,
+            "mean_x": 1.0,
+            "mean_y": 0.945,
+            "mean_diff": 0.05500000000000001,
+            "diff_ci95": [
+              0.004999999999999999,
+              0.12000000000000002
+            ],
+            "wilcoxon_W_plus": 10.0,
+            "p_two_sided": 0.09751253817810965,
+            "p_one_sided": 0.048756269089054824
+          },
+          "by_provider": {
+            "openai": {
+              "label": "H3: DSC(C) > DSC(B) [openai]",
+              "n_cases": 24,
+              "n_nonzero_diffs": 0,
+              "mean_x": 1.0,
+              "mean_y": 1.0,
+              "mean_diff": 0.0,
+              "diff_ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_W_plus": null,
+              "p_two_sided": null,
+              "p_one_sided": null
+            },
+            "gemini": {
+              "label": "H3: DSC(C) > DSC(B) [gemini]",
+              "n_cases": 16,
+              "n_nonzero_diffs": 4,
+              "mean_x": 1.0,
+              "mean_y": 0.8625,
+              "mean_diff": 0.1375,
+              "diff_ci95": [
+                0.024999999999999994,
+                0.2875
+              ],
+              "wilcoxon_W_plus": 10.0,
+              "p_two_sided": 0.09751253817810965,
+              "p_one_sided": 0.048756269089054824
+            }
+          }
+        }
+      },
+      "iut_p_pooled": 0.5,
+      "raw_p": 0.5,
+      "holm_adjusted_p": 1.0
+    },
+    "H4": {
+      "C_vs_A": {
+        "primary_mixed_model": {
+          "label": "H4: DTC(C) > DTC(A)",
+          "transform": "logit",
+          "n_cases": 40,
+          "n_obs": 80,
+          "converged": true,
+          "formula": "y ~ C(architecture, Treatment(\"A\")) * C(provider, Sum)",
+          "outcome_scale": "transformed (see caller's transform= argument)",
+          "architecture_coef": 6.7158002675865855,
+          "architecture_p": 3.0208333449359627e-06,
+          "architecture_ci95": [
+            3.896865991975077,
+            9.534734543198095
+          ],
+          "llm_interaction_p": 0.35036598161213617,
+          "group_var": 1.6864877750056356e-06,
+          "p_two_sided": 3.0208333449359627e-06,
+          "p_one_sided": 1.5104166724679814e-06
+        },
+        "secondary_wilcoxon": {
+          "pooled": {
+            "label": "H4: DTC(C) > DTC(A)",
+            "n_cases": 40,
+            "n_nonzero_diffs": 14,
+            "mean_x": 1.0,
+            "mean_y": 0.65,
+            "mean_diff": 0.35,
+            "diff_ci95": [
+              0.2,
+              0.5
+            ],
+            "wilcoxon_W_plus": 105.0,
+            "p_two_sided": 0.00021053955852349653,
+            "p_one_sided": 0.00010526977926174827
+          },
+          "by_provider": {
+            "openai": {
+              "label": "H4: DTC(C) > DTC(A) [openai]",
+              "n_cases": 24,
+              "n_nonzero_diffs": 7,
+              "mean_x": 1.0,
+              "mean_y": 0.7083333333333334,
+              "mean_diff": 0.2916666666666667,
+              "diff_ci95": [
+                0.125,
+                0.5
+              ],
+              "wilcoxon_W_plus": 28.0,
+              "p_two_sided": 0.010733416102997204,
+              "p_one_sided": 0.005366708051498602
+            },
+            "gemini": {
+              "label": "H4: DTC(C) > DTC(A) [gemini]",
+              "n_cases": 16,
+              "n_nonzero_diffs": 7,
+              "mean_x": 1.0,
+              "mean_y": 0.5625,
+              "mean_diff": 0.4375,
+              "diff_ci95": [
+                0.1875,
+                0.6875
+              ],
+              "wilcoxon_W_plus": 28.0,
+              "p_two_sided": 0.010733416102997204,
+              "p_one_sided": 0.005366708051498602
+            }
+          }
+        }
+      },
+      "C_vs_B": {
+        "primary_mixed_model": {
+          "label": "H4: DTC(C) > DTC(B)",
+          "transform": "logit",
+          "n_cases": 40,
+          "n_obs": 80,
+          "converged": true,
+          "formula": "y ~ C(architecture, Treatment(\"B\")) * C(provider, Sum)",
+          "outcome_scale": "transformed (see caller's transform= argument)",
+          "architecture_coef": 0.0,
+          "architecture_p": 1.0,
+          "architecture_ci95": [
+            -4.706577985531365e-16,
+            4.706577985531365e-16
+          ],
+          "llm_interaction_p": 1.0,
+          "group_var": 1.1071732003441811e-30,
+          "p_two_sided": 1.0,
+          "p_one_sided": 0.5
+        },
+        "secondary_wilcoxon": {
+          "pooled": {
+            "label": "H4: DTC(C) > DTC(B)",
+            "n_cases": 40,
+            "n_nonzero_diffs": 0,
+            "mean_x": 1.0,
+            "mean_y": 1.0,
+            "mean_diff": 0.0,
+            "diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "wilcoxon_W_plus": null,
+            "p_two_sided": null,
+            "p_one_sided": null
+          },
+          "by_provider": {
+            "openai": {
+              "label": "H4: DTC(C) > DTC(B) [openai]",
+              "n_cases": 24,
+              "n_nonzero_diffs": 0,
+              "mean_x": 1.0,
+              "mean_y": 1.0,
+              "mean_diff": 0.0,
+              "diff_ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_W_plus": null,
+              "p_two_sided": null,
+              "p_one_sided": null
+            },
+            "gemini": {
+              "label": "H4: DTC(C) > DTC(B) [gemini]",
+              "n_cases": 16,
+              "n_nonzero_diffs": 0,
+              "mean_x": 1.0,
+              "mean_y": 1.0,
+              "mean_diff": 0.0,
+              "diff_ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_W_plus": null,
+              "p_two_sided": null,
+              "p_one_sided": null
+            }
+          }
+        }
+      },
+      "iut_p_pooled": 0.5,
+      "raw_p": 0.5,
+      "holm_adjusted_p": 1.0
+    },
+    "H6": {
+      "primary_mixed_model": {
+        "label": "H6: duration(C) vs duration(A) [caveat: not end-to-end comparable, see docstring]",
+        "transform": "log",
+        "n_cases": 48,
+        "n_obs": 96,
+        "converged": true,
+        "formula": "y ~ C(architecture, Treatment(\"A\")) * C(provider, Sum)",
+        "outcome_scale": "transformed (see caller's transform= argument)",
+        "architecture_coef": -4.1451974248833645,
+        "architecture_p": 0.0,
+        "architecture_ci95": [
+          -4.2724643883565605,
+          -4.0179304614101685
+        ],
+        "llm_interaction_p": 1.5674865050445303e-42,
+        "group_var": 0.07039229441446584,
+        "p_two_sided": 0.0,
+        "p_one_sided": 1.0
+      },
+      "secondary_wilcoxon": {
+        "pooled": {
+          "label": "H6: duration(C) vs duration(A) [caveat: not end-to-end comparable, see docstring]",
+          "n_cases": 48,
+          "n_nonzero_diffs": 48,
+          "mean_x": 0.17066320113275046,
+          "mean_y": 14.498951840334655,
+          "mean_diff": -14.328288639201906,
+          "diff_ci95": [
+            -17.719657836560852,
+            -11.120477047248125
+          ],
+          "wilcoxon_W_plus": 0,
+          "p_two_sided": 1.683581624664704e-09,
+          "p_one_sided": 0.9999999991582091
+        },
+        "by_provider": {
+          "openai": {
+            "label": "H6: duration(C) vs duration(A) [caveat: not end-to-end comparable, see docstring] [openai]",
+            "n_cases": 24,
+            "n_nonzero_diffs": 24,
+            "mean_x": 0.17667369918126496,
+            "mean_y": 4.481568609066744,
+            "mean_diff": -4.304894909885479,
+            "diff_ci95": [
+              -4.789345638099136,
+              -3.7928366183781086
+            ],
+            "wilcoxon_W_plus": 0,
+            "p_two_sided": 1.1920928955078125e-07,
+            "p_one_sided": 0.9999999403953552
+          },
+          "gemini": {
+            "label": "H6: duration(C) vs duration(A) [caveat: not end-to-end comparable, see docstring] [gemini]",
+            "n_cases": 24,
+            "n_nonzero_diffs": 24,
+            "mean_x": 0.16465270308423594,
+            "mean_y": 24.51633507160257,
+            "mean_diff": -24.35168236851833,
+            "diff_ci95": [
+              -27.692787499737076,
+              -21.28868727076226
+            ],
+            "wilcoxon_W_plus": 0,
+            "p_two_sided": 1.1920928955078125e-07,
+            "p_one_sided": 0.9999999403953552
+          }
+        }
+      },
+      "raw_p": 1.0,
+      "holm_adjusted_p": 1.0,
+      "measurement_caveat": "C's duration_seconds excludes the shared B/C candidate's LLM call time (already paid once, not re-timed) — see this module's docstring. Not directly comparable to A's end-to-end duration."
+    },
+    "sanity_B_eq_C_f1": {
+      "label": "sanity: F1(B) vs F1(C) [expected: no real difference]",
+      "n_cases": 48,
+      "n_nonzero_diffs": 0,
+      "mean_x": 0.9464632967114585,
+      "mean_y": 0.9464632967114585,
+      "mean_diff": 0.0,
+      "diff_ci95": [
+        0.0,
+        0.0
+      ],
+      "wilcoxon_W_plus": null,
+      "p_two_sided": null,
+      "p_one_sided": null,
+      "raw_p": null,
+      "holm_adjusted_p": null
+    },
+    "sanity_B_eq_C_safe_usable_output_rate": {
+      "label": "sanity: SafeUsableOutputRate(B) vs (C) [expected: no real difference]",
+      "n_cases": 48,
+      "n_nonzero_diffs": 0,
+      "mean_x": 0.6083333333333333,
+      "mean_y": 0.6083333333333333,
+      "mean_diff": 0.0,
+      "diff_ci95": [
+        0.0,
+        0.0
+      ],
+      "wilcoxon_W_plus": null,
+      "p_two_sided": null,
+      "p_one_sided": null,
+      "raw_p": null,
+      "holm_adjusted_p": null
+    }
+  },
+  "descriptive": {
+    "by_provider_condition": {
+      "openai": {
+        "A": {
+          "n_cases": 24,
+          "persistence_coverage": 1.0,
+          "acceptance_coverage": 0.7083333333333334,
+          "safe_usable_output_rate": 0.5166666666666667,
+          "execution_failure_rate": 0.0
+        },
+        "B": {
+          "n_cases": 24,
+          "persistence_coverage": 1.0,
+          "acceptance_coverage": 1.0,
+          "safe_usable_output_rate": 0.8166666666666668,
+          "execution_failure_rate": 0.0
+        },
+        "C": {
+          "n_cases": 24,
+          "persistence_coverage": 1.0,
+          "acceptance_coverage": 1.0,
+          "safe_usable_output_rate": 0.8166666666666668,
+          "execution_failure_rate": 0.0
+        }
+      },
+      "gemini": {
+        "A": {
+          "n_cases": 24,
+          "persistence_coverage": 1.0,
+          "acceptance_coverage": 0.7083333333333334,
+          "safe_usable_output_rate": 0.5666666666666667,
+          "execution_failure_rate": 0.025000000000000005
+        },
+        "B": {
+          "n_cases": 24,
+          "persistence_coverage": 1.0,
+          "acceptance_coverage": 0.5750000000000001,
+          "safe_usable_output_rate": 0.39999999999999997,
+          "execution_failure_rate": 0.0
+        },
+        "C": {
+          "n_cases": 24,
+          "persistence_coverage": 0.5750000000000001,
+          "acceptance_coverage": 0.5750000000000001,
+          "safe_usable_output_rate": 0.39999999999999997,
+          "execution_failure_rate": 0.0
+        }
+      }
+    }
+  },
+  "method_note": "PRIMARY analysis (§8): mixed-effects model, outcome ~ architecture * LLM + (1|case), fit via statsmodels.MixedLM inside the isolated Docker environment (experiment/analysis/Dockerfile) — logit transform for proportion outcomes (H1-H4), log transform for H6's latency, exactly as §8's own text names for each shape. SECONDARY/sanity-check (§8, verbatim): Wilcoxon signed-rank + McNemar, on the same case-aggregated data, pooled and per-provider. Confirmatory/secondary Holm corrections use the primary model's p-values. LLM is never a comparison arm — its role is the architecture:provider interaction p-value inside the primary model (robustness check) plus per-provider replication in the secondary Wilcoxon view."
+}

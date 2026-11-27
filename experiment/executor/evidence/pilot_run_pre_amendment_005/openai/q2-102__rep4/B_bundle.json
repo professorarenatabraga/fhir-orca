@@ -1,0 +1,56 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Jorge Malta"
+          }
+        ],
+        "birthDate": "1972-03-21"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "valueQuantity": {
+          "value": 168.0,
+          "unit": "mmHg"
+        },
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "valueQuantity": {
+          "value": 105.0,
+          "unit": "/min"
+        },
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "valueQuantity": {
+          "value": 38.2,
+          "unit": "Cel"
+        },
+        "status": "final"
+      }
+    }
+  ]
+}

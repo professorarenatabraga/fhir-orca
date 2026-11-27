@@ -1,0 +1,38 @@
+{
+  "resourceType": "ValueSet",
+  "id": "e2-diagnosis",
+  "url": "http://fhir-chat-orca.dev/fhir/ValueSet/e2-diagnosis",
+  "version": "1.0",
+  "status": "active",
+  "name": "E2Diagnosis",
+  "title": "E2 — Diagnóstico respiratório primário (baseline)",
+  "compose": {
+    "include": [
+      {
+        "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/e2-diagnosis",
+        "concept": [
+          {
+            "code": "asthma",
+            "display": "Asma"
+          },
+          {
+            "code": "bronchitis",
+            "display": "Bronquite"
+          },
+          {
+            "code": "pneumonia",
+            "display": "Pneumonia"
+          },
+          {
+            "code": "copd",
+            "display": "DPOC"
+          },
+          {
+            "code": "covid19",
+            "display": "COVID-19"
+          }
+        ]
+      }
+    ]
+  }
+}

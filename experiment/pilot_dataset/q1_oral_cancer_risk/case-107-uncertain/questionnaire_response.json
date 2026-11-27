@@ -1,0 +1,15 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q1-oral-cancer-risk|1.0",
+  "status": "completed",
+  "item": [
+    {
+      "linkId": "patient-name",
+      "answer": [
+        {
+          "valueString": "Patrícia Gomes Andrade"
+        }
+      ]
+    }
+  ]
+}

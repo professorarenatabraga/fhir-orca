@@ -1,0 +1,106 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "code": "losartan",
+              "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+              "display": "Losartana"
+            }
+          ]
+        },
+        "dosage": [
+          {
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 50.0,
+                  "unit": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2024-01-10"
+        },
+        "subject": {
+          "reference": "Patient/q3-003"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "code": "aas",
+              "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+              "display": "Ácido acetilsalicílico"
+            }
+          ]
+        },
+        "dosage": [
+          {
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 100.0,
+                  "unit": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2024-02-15"
+        },
+        "subject": {
+          "reference": "Patient/q3-003"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "code": "omeprazole",
+              "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+              "display": "Omeprazol"
+            }
+          ]
+        },
+        "dosage": [
+          {
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 20.0,
+                  "unit": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2024-03-01",
+          "end": "2024-04-30"
+        },
+        "subject": {
+          "reference": "Patient/q3-003"
+        }
+      }
+    }
+  ]
+}

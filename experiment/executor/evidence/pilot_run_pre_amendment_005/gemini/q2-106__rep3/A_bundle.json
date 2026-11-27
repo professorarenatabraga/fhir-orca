@@ -1,0 +1,52 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-106",
+        "name": [
+          {
+            "text": "Heitor Barbosa Cruz"
+          }
+        ],
+        "birthDate": "1983-11-27"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-pas",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "subject": {
+          "reference": "Patient/q2-106"
+        },
+        "valueQuantity": {
+          "value": 125,
+          "unit": "mmHg"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-fc",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "subject": {
+          "reference": "Patient/q2-106"
+        },
+        "valueQuantity": {
+          "value": 74,
+          "unit": "/min"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+case                    internal              external              semantic_agreement
+valid_observation       completed/valid      completed/valid      yes
+value_decimal           completed/invalid    completed/invalid    yes
+missing_status          completed/invalid    completed/invalid    yes
+unknown_profile         unavailable/unknown    unavailable/unknown    yes

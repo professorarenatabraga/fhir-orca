@@ -1,0 +1,271 @@
+{
+  "passed": 53,
+  "total": 53,
+  "checks": [
+    {
+      "name": "upload artefato: ValueSet",
+      "ok": true,
+      "detail": "200 {\"type\":\"ValueSet\",\"url\":\"http://example.org/fhir/ValueSet/tobacco-yes-no-smoke\",\"version\":\"1.0\",\"content\":{\"resourceType\":\"ValueSet\",\"url\":\"http://example.org/fhir/ValueSet/tobacco-yes-no-smoke\",\"version\":\"1.0\",\"status\":\"active\",\"compose\":{\"include\":[{\"system\":\"http://example.org/fhir/CodeSystem/ye"
+    },
+    {
+      "name": "upload artefato: Questionnaire",
+      "ok": true,
+      "detail": "200 {\"type\":\"Questionnaire\",\"url\":\"http://example.org/fhir/Questionnaire/rastreio-smoke\",\"version\":\"1.0\",\"content\":{\"resourceType\":\"Questionnaire\",\"url\":\"http://example.org/fhir/Questionnaire/rastreio-smoke\",\"version\":\"1.0\",\"status\":\"active\",\"item\":[{\"linkId\":\"patient-name\",\"text\":\"Qual seu nome complet"
+    },
+    {
+      "name": "upload artefato: Questionnaire (legado)",
+      "ok": true,
+      "detail": "200 {\"type\":\"Questionnaire\",\"url\":\"http://example.org/fhir/Questionnaire/rastreio-smoke-legacy\",\"version\":\"1.0\",\"content\":{\"resourceType\":\"Questionnaire\",\"url\":\"http://example.org/fhir/Questionnaire/rastreio-smoke-legacy\",\"version\":\"1.0\",\"status\":\"active\",\"item\":[{\"linkId\":\"Patient.name.text\",\"text\":\"No"
+    },
+    {
+      "name": "bootstrap terminológico: ValueSet registrada no HAPI (para $validate-code runtime)",
+      "ok": true,
+      "detail": "201 {\n  \"resourceType\": \"ValueSet\",\n  \"id\": \"1000\",\n  \"meta\": {\n    \"versionId\": \"1\",\n    \"lastUpdated\": \"2026-08-25T16:18:22.927+00:00\"\n  },\n  \"url\": \"http://example.org/fhir/ValueSet/tobacco-yes-no-smoke\",\n  \"version\": \"1.0\",\n  \"status\": \"active\",\n  \"compose\": {\n    \"include\": [ {\n      \"system\": \"htt"
+    },
+    {
+      "name": "InterviewPlan: 12 slots produzidos",
+      "ok": true,
+      "detail": "12 slots"
+    },
+    {
+      "name": "InterviewPlan: tipos primitivos fiéis (não colapsados)",
+      "ok": true,
+      "detail": "{'patient-name': 'string', 'patient-birthdate': 'date', 'patient-gender': 'choice', 'patient-consent': 'boolean', 'smoker': 'choice', 'smoking-years': 'integer', 'bp-code': 'string', 'bp-value': 'decimal', 'bp-status': 'choice', 'hr-code': 'string', 'hr-value': 'integer', 'hr-status': 'choice'}"
+    },
+    {
+      "name": "InterviewPlan: answerValueSet resolvido em answer_options",
+      "ok": true,
+      "detail": "[AnswerOption(code='yes', display='Sim', system='http://example.org/fhir/CodeSystem/yes-no-smoke'), AnswerOption(code='no', display='Não', system='http://example.org/fhir/CodeSystem/yes-no-smoke')]"
+    },
+    {
+      "name": "InterviewPlan: answer_options via $expand real do terminology server (Fase 2.3), não fallback local",
+      "ok": true,
+      "detail": "terminology-server-$expand"
+    },
+    {
+      "name": "InterviewPlan: enableWhen presente em smoking-years",
+      "ok": true,
+      "detail": "[EnableWhenCondition(question='smoker', operator='=', answer='yes')]"
+    },
+    {
+      "name": "InterviewPlan: grupos Observation com extraction_group_path distintos",
+      "ok": true,
+      "detail": "bp=['vital-signs-bp'] hr=['vital-signs-hr']"
+    },
+    {
+      "name": "InterviewPlan legado: 3 slots, sem extraction_path (fallback)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SessionState (A) recuperado via API com filled correto",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "QuestionnaireResponse (A): grupos vital-signs aninhados",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Bundle (A): 3 recursos (1 Patient + 2 Observation distintas)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Bundle (A): 'smoker' via answerValueSet vira valueCoding completo (não string crua)",
+      "ok": true,
+      "detail": "{'url': 'http://example.org/fhir/StructureDefinition/tobacco-use-smoke', 'valueCoding': {'code': 'yes', 'system': 'http://example.org/fhir/CodeSystem/yes-no-smoke', 'display': 'Sim'}}"
+    },
+    {
+      "name": "finalize_and_submit (A) OK",
+      "ok": true,
+      "detail": "200 {\"session_id\":\"smoke-A-544b42a0\",\"status\":\"submitted_to_hapi\",\"validation_mode\":\"permissive\",\"validator\":{\"validation_source\":\"hapi-$validate\",\"endpoint\":\"http://localhost:9099/fhir\",\"software_name\":\"HAPI FHIR Server\",\"software_version\":\"8.10.0\",\"fhir_version\":\"4.0.1\"},\"validation\":[{\"resource_type\""
+    },
+    {
+      "name": "finalize (A): 4 recursos persistidos (QR + Patient + 2 Observation)",
+      "ok": true,
+      "detail": "[{'resourceType': 'QuestionnaireResponse', 'id': '1001'}, {'resourceType': 'Patient', 'id': '1002'}, {'resourceType': 'Observation', 'id': '1003'}, {'resourceType': 'Observation', 'id': '1004'}]"
+    },
+    {
+      "name": "finalize (A): validation_mode default é 'permissive'",
+      "ok": true,
+      "detail": "permissive"
+    },
+    {
+      "name": "finalize (A): todos os 4 candidatos completos e conformes via HAPI $validate real",
+      "ok": true,
+      "detail": "[{'resource_type': 'QuestionnaireResponse', 'profile': None, 'validation_source': 'hapi-$validate', 'mode': None, 'execution_status': 'completed', 'conformance_status': 'valid', 'reason': None, 'issues': [{'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'TERMINOLOGY_TX_SYSTEM_NO_CODE', 'display': None}], 'diagnostics': 'A code with no system has no defined meaning, and it cannot be validated. A system should be provided', 'expression': ['QuestionnaireResponse.item[6].item[2].answer[0].value.ofType(Coding)'], 'location': ['QuestionnaireResponse.item[6].item[2].answer[0].value.ofType(Coding)', 'Line[1] Col[1283]']}, {'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'TERMINOLOGY_TX_SYSTEM_NO_CODE', 'display': None}], 'diagnostics': 'A code with no system has no defined meaning, and it cannot be validated. A system should be provided', 'expression': ['QuestionnaireResponse.item[7].item[2].answer[0].value.ofType(Coding)'], 'location': ['QuestionnaireResponse.item[7].item[2].answer[0].value.ofType(Coding)', 'Line[1] Col[1623]']}, {'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6', 'display': None}], 'diagnostics': \"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)\", 'expression': ['QuestionnaireResponse'], 'location': ['QuestionnaireResponse', 'Line[1] Col[1630]']}, {'severity': 'information', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'Questionnaire_QR_Q_NotFound', 'display': None}], 'diagnostics': \"The questionnaire 'http://example.org/fhir/Questionnaire/rastreio-smoke|1.0' could not be resolved, so no validation can be performed against the base questionnaire\", 'expression': ['QuestionnaireResponse'], 'location': ['QuestionnaireResponse', 'Line[1] Col[136]']}], 'raw_operation_outcome': {'resourceType': 'OperationOutcome', 'issue': [{'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 1283}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'TERMINOLOGY_TX_SYSTEM_NO_CODE'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'TERMINOLOGY_TX_SYSTEM_NO_CODE'}]}, 'diagnostics': 'A code with no system has no defined meaning, and it cannot be validated. A system should be provided', 'location': ['QuestionnaireResponse.item[6].item[2].answer[0].value.ofType(Coding)', 'Line[1] Col[1283]'], 'expression': ['QuestionnaireResponse.item[6].item[2].answer[0].value.ofType(Coding)']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 1623}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'TERMINOLOGY_TX_SYSTEM_NO_CODE'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'TERMINOLOGY_TX_SYSTEM_NO_CODE'}]}, 'diagnostics': 'A code with no system has no defined meaning, and it cannot be validated. A system should be provided', 'location': ['QuestionnaireResponse.item[7].item[2].answer[0].value.ofType(Coding)', 'Line[1] Col[1623]'], 'expression': ['QuestionnaireResponse.item[7].item[2].answer[0].value.ofType(Coding)']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 1630}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6'}]}, 'diagnostics': \"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)\", 'location': ['QuestionnaireResponse', 'Line[1] Col[1630]'], 'expression': ['QuestionnaireResponse']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 136}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'Questionnaire_QR_Q_NotFound'}], 'severity': 'information', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'Questionnaire_QR_Q_NotFound'}]}, 'diagnostics': \"The questionnaire 'http://example.org/fhir/Questionnaire/rastreio-smoke|1.0' could not be resolved, so no validation can be performed against the base questionnaire\", 'location': ['QuestionnaireResponse', 'Line[1] Col[136]'], 'expression': ['QuestionnaireResponse']}]}, 'duration_ms': 1187.2400200227275}, {'resource_type': 'Patient', 'profile': 'http://hl7.org/fhir/StructureDefinition/Patient', 'validation_source': 'hapi-$validate', 'mode': None, 'execution_status': 'completed', 'conformance_status': 'valid', 'reason': None, 'issues': [{'severity': 'information', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'Extension_EXT_Unknown', 'display': None}], 'diagnostics': 'Unknown extension http://example.org/fhir/StructureDefinition/data-consent-smoke', 'expression': ['Patient.extension[0]'], 'location': ['Patient.extension[0]', 'Line[1] Col[216]']}, {'severity': 'information', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'Extension_EXT_Unknown', 'display': None}], 'diagnostics': 'Unknown extension http://example.org/fhir/StructureDefinition/tobacco-use-smoke', 'expression': ['Patient.extension[1]'], 'location': ['Patient.extension[1]', 'Line[1] Col[392]']}, {'severity': 'information', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'Extension_EXT_Unknown', 'display': None}], 'diagnostics': 'Unknown extension http://example.org/fhir/StructureDefinition/tobacco-years-smoke', 'expression': ['Patient.extension[2]'], 'location': ['Patient.extension[2]', 'Line[1] Col[484]']}, {'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6', 'display': None}], 'diagnostics': \"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)\", 'expression': ['Patient'], 'location': ['Patient', 'Line[1] Col[486]']}], 'raw_operation_outcome': {'resourceType': 'OperationOutcome', 'issue': [{'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 216}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'Extension_EXT_Unknown'}], 'severity': 'information', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'Extension_EXT_Unknown'}]}, 'diagnostics': 'Unknown extension http://example.org/fhir/StructureDefinition/data-consent-smoke', 'location': ['Patient.extension[0]', 'Line[1] Col[216]'], 'expression': ['Patient.extension[0]']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 392}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'Extension_EXT_Unknown'}], 'severity': 'information', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'Extension_EXT_Unknown'}]}, 'diagnostics': 'Unknown extension http://example.org/fhir/StructureDefinition/tobacco-use-smoke', 'location': ['Patient.extension[1]', 'Line[1] Col[392]'], 'expression': ['Patient.extension[1]']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 484}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'Extension_EXT_Unknown'}], 'severity': 'information', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'Extension_EXT_Unknown'}]}, 'diagnostics': 'Unknown extension http://example.org/fhir/StructureDefinition/tobacco-years-smoke', 'location': ['Patient.extension[2]', 'Line[1] Col[484]'], 'expression': ['Patient.extension[2]']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 486}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6'}]}, 'diagnostics': \"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)\", 'location': ['Patient', 'Line[1] Col[486]'], 'expression': ['Patient']}]}, 'duration_ms': 83.99199601262808}, {'resource_type': 'Observation', 'profile': 'http://hl7.org/fhir/StructureDefinition/Observation', 'validation_source': 'hapi-$validate', 'mode': None, 'execution_status': 'completed', 'conformance_status': 'valid', 'reason': None, 'issues': [{'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6', 'display': None}], 'diagnostics': \"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)\", 'expression': ['Observation'], 'location': ['Observation', 'Line[1] Col[136]']}, {'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_a_subject', 'display': None}], 'diagnostics': 'Best Practice Recommendation: In general, all observations should have a subject', 'expression': ['Observation'], 'location': ['Observation', 'Line[1] Col[136]']}, {'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_a_performer', 'display': None}], 'diagnostics': 'Best Practice Recommendation: In general, all observations should have a performer', 'expression': ['Observation'], 'location': ['Observation', 'Line[1] Col[136]']}, {'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod', 'display': None}], 'diagnostics': 'Best Practice Recommendation: In general, all observations should have an effective[x] ()', 'expression': ['Observation'], 'location': ['Observation', 'Line[1] Col[136]']}], 'raw_operation_outcome': {'resourceType': 'OperationOutcome', 'issue': [{'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 136}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6'}]}, 'diagnostics': \"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)\", 'location': ['Observation', 'Line[1] Col[136]'], 'expression': ['Observation']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 136}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'All_observations_should_have_a_subject'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_a_subject'}]}, 'diagnostics': 'Best Practice Recommendation: In general, all observations should have a subject', 'location': ['Observation', 'Line[1] Col[136]'], 'expression': ['Observation']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 136}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'All_observations_should_have_a_performer'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_a_performer'}]}, 'diagnostics': 'Best Practice Recommendation: In general, all observations should have a performer', 'location': ['Observation', 'Line[1] Col[136]'], 'expression': ['Observation']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 136}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod'}]}, 'diagnostics': 'Best Practice Recommendation: In general, all observations should have an effective[x] ()', 'location': ['Observation', 'Line[1] Col[136]'], 'expression': ['Observation']}]}, 'duration_ms': 47.42323001846671}, {'resource_type': 'Observation', 'profile': 'http://hl7.org/fhir/StructureDefinition/Observation', 'validation_source': 'hapi-$validate', 'mode': None, 'execution_status': 'completed', 'conformance_status': 'valid', 'reason': None, 'issues': [{'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6', 'display': None}], 'diagnostics': \"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)\", 'expression': ['Observation'], 'location': ['Observation', 'Line[1] Col[104]']}, {'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_a_subject', 'display': None}], 'diagnostics': 'Best Practice Recommendation: In general, all observations should have a subject', 'expression': ['Observation'], 'location': ['Observation', 'Line[1] Col[104]']}, {'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_a_performer', 'display': None}], 'diagnostics': 'Best Practice Recommendation: In general, all observations should have a performer', 'expression': ['Observation'], 'location': ['Observation', 'Line[1] Col[104]']}, {'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod', 'display': None}], 'diagnostics': 'Best Practice Recommendation: In general, all observations should have an effective[x] ()', 'expression': ['Observation'], 'location': ['Observation', 'Line[1] Col[104]']}], 'raw_operation_outcome': {'resourceType': 'OperationOutcome', 'issue': [{'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 104}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6'}]}, 'diagnostics': \"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)\", 'location': ['Observation', 'Line[1] Col[104]'], 'expression': ['Observation']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 104}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'All_observations_should_have_a_subject'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_a_subject'}]}, 'diagnostics': 'Best Practice Recommendation: In general, all observations should have a subject', 'location': ['Observation', 'Line[1] Col[104]'], 'expression': ['Observation']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 104}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'All_observations_should_have_a_performer'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_a_performer'}]}, 'diagnostics': 'Best Practice Recommendation: In general, all observations should have a performer', 'location': ['Observation', 'Line[1] Col[104]'], 'expression': ['Observation']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 104}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod'}]}, 'diagnostics': 'Best Practice Recommendation: In general, all observations should have an effective[x] ()', 'location': ['Observation', 'Line[1] Col[104]'], 'expression': ['Observation']}]}, 'duration_ms': 27.979982900433242}]"
+    },
+    {
+      "name": "finalize (A): identidade do validador registrada (/metadata)",
+      "ok": true,
+      "detail": "{'validation_source': 'hapi-$validate', 'endpoint': 'http://localhost:9099/fhir', 'software_name': 'HAPI FHIR Server', 'software_version': '8.10.0', 'fhir_version': '4.0.1'}"
+    },
+    {
+      "name": "finalize (A): profile inferido do PRÓPRIO grupo (Fase 2.1 -> Fase 2.2)",
+      "ok": true,
+      "detail": "{'http://hl7.org/fhir/StructureDefinition/Observation'}"
+    },
+    {
+      "name": "finalize (A): \\$validate-code rodou para o código 'smoker' (ValueSet registrada de verdade)",
+      "ok": true,
+      "detail": "[{'value_set_url': 'http://example.org/fhir/ValueSet/tobacco-yes-no-smoke|1.0', 'value_set_version': None, 'system': 'http://example.org/fhir/CodeSystem/yes-no-smoke', 'code': 'yes', 'submitted_display': 'Sim', 'execution_status': 'completed', 'conformance_status': 'valid', 'reason': None, 'server_result': True, 'recommended_display': 'Sim', 'display_matches': True, 'message': None, 'validation_source': 'terminology-server-$validate-code', 'raw_response': {'resourceType': 'Parameters', 'parameter': [{'name': 'result', 'valueBoolean': True}, {'name': 'display', 'valueString': 'Sim'}, {'name': 'sourceDetails', 'valueString': 'Code was validated against in-memory expansion of ValueSet: http://example.org/fhir/ValueSet/tobacco-yes-no-smoke'}]}, 'duration_ms': 28.161670896224678}]"
+    },
+    {
+      "name": "finalize (A): código 'smoker' classificado completed+valid via terminology server real",
+      "ok": true,
+      "detail": "[{'value_set_url': 'http://example.org/fhir/ValueSet/tobacco-yes-no-smoke|1.0', 'value_set_version': None, 'system': 'http://example.org/fhir/CodeSystem/yes-no-smoke', 'code': 'yes', 'submitted_display': 'Sim', 'execution_status': 'completed', 'conformance_status': 'valid', 'reason': None, 'server_result': True, 'recommended_display': 'Sim', 'display_matches': True, 'message': None, 'validation_source': 'terminology-server-$validate-code', 'raw_response': {'resourceType': 'Parameters', 'parameter': [{'name': 'result', 'valueBoolean': True}, {'name': 'display', 'valueString': 'Sim'}, {'name': 'sourceDetails', 'valueString': 'Code was validated against in-memory expansion of ValueSet: http://example.org/fhir/ValueSet/tobacco-yes-no-smoke'}]}, 'duration_ms': 28.161670896224678}]"
+    },
+    {
+      "name": "Patient persistido no HAPI com birthDate/gender corretos",
+      "ok": true,
+      "detail": "{'resourceType': 'Patient', 'id': '1002', 'meta': {'versionId': '1', 'lastUpdated': '2026-08-25T16:18:25.009+00:00'}, 'extension': [{'url': 'http://example.org/fhir/StructureDefinition/data-consent-smoke', 'valueBoolean': True}, {'url': 'http://example.org/fhir/StructureDefinition/tobacco-use-smoke', 'valueCoding': {'system': 'http://example.org/fhir/CodeSystem/yes-no-smoke', 'code': 'yes', 'display': 'Sim'}}, {'url': 'http://example.org/fhir/StructureDefinition/tobacco-years-smoke', 'valueInteger': 12}], 'name': [{'text': 'Maria da Silva Teste'}], 'gender': 'female', 'birthDate': '1985-04-12'}"
+    },
+    {
+      "name": "Observations persistidas com os valores corretos (76, 128.5)",
+      "ok": true,
+      "detail": "[76, 128.5]"
+    },
+    {
+      "name": "finalize (B) sucesso mesmo com smoking-years ausente (enableWhen) — regressão do bug de 'pending'",
+      "ok": true,
+      "detail": "200 {\"session_id\":\"smoke-B-bd107937\",\"status\":\"submitted_to_hapi\",\"validation_mode\":\"permissive\",\"validator\":{\"validation_source\":\"hapi-$validate\",\"endpoint\":\"http://localhost:9099/fhir\",\"software_name\":\"HAPI FHIR Server\",\"software_version\":\"8.10.0\",\"fhir_version\":\"4.0.1\"},\"validation\":[{\"resource_type\""
+    },
+    {
+      "name": "finalize (C) falha corretamente quando falta campo obrigatório real",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "name": "finalize (D, legado) OK via fallback linkId-como-path",
+      "ok": true,
+      "detail": "200 {\"session_id\":\"smoke-D-70b1cd3e\",\"status\":\"submitted_to_hapi\",\"validation_mode\":\"permissive\",\"validator\":{\"validation_source\":\"hapi-$validate\",\"endpoint\":\"http://localhost:9099/fhir\",\"software_name\":\"HAPI FHIR Server\",\"software_version\":\"8.10.0\",\"fhir_version\":\"4.0.1\"},\"validation\":[{\"resource_type\""
+    },
+    {
+      "name": "Patient legado persistido com name.text/birthDate/gender corretos",
+      "ok": true,
+      "detail": "{'resourceType': 'Patient', 'id': '1010', 'meta': {'versionId': '1', 'lastUpdated': '2026-08-25T16:18:25.815+00:00'}, 'name': [{'text': 'João Legado'}], 'gender': 'male', 'birthDate': '1970-01-01'}"
+    },
+    {
+      "name": "upload artefato: Questionnaire (definition inválida)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "build do InterviewPlan REJEITA Observation.valueDecimal (Fase 2)",
+      "ok": true,
+      "detail": "Item 'bp-value': 'Observation.value[x]' não aceita o tipo 'decimal' — tipos permitidos pelo FHIR: ['CodeableConcept', 'Period', 'Quantity', 'Range', 'Ratio', 'SampledData', 'boolean', 'dateTime', 'integer', 'string', 'time']."
+    },
+    {
+      "name": "upload artefato: Questionnaire (sem Observation.status)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "finalize (F) REJEITA Observation sem status via $validate real, antes do POST",
+      "ok": true,
+      "detail": "400 {\"detail\":{\"message\":\"Validação de instância FHIR falhou (modo=permissive): Observation: inválido (1 issue(s) bloqueante(s), profile=http://hl7.org/fhir/StructureDefinition/Observation) — Observation.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Observation|4.0.1); Observation: inválido (1 issue(s) bloqueante(s), profile=http://hl7.org/fhir/StructureD"
+    },
+    {
+      "name": "finalize (F): QuestionnaireResponse/trace/validation preservados no corpo da rejeição (nada é persistido, mas os artefatos científicos não somem)",
+      "ok": true,
+      "detail": "['message', 'validation_mode', 'reasons', 'questionnaire_response', 'trace', 'validation', 'terminology_validation']"
+    },
+    {
+      "name": "upload artefato: StructureDefinition customizada (não registrada no HAPI)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upload artefato: Questionnaire (profile customizado)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "InterviewPlan: group_target_profile aponta pro profile customizado (Fase 2.1 resolveu)",
+      "ok": true,
+      "detail": "http://example.org/fhir/StructureDefinition/custom-observation-smoke"
+    },
+    {
+      "name": "finalize (G) sucede em modo permissive mesmo com profile indisponível (unavailable != invalid)",
+      "ok": true,
+      "detail": "200 {\"session_id\":\"smoke-G-25ff4001\",\"status\":\"submitted_to_hapi\",\"validation_mode\":\"permissive\",\"validator\":{\"validation_source\":\"hapi-$validate\",\"endpoint\":\"http://localhost:9099/fhir\",\"software_name\":\"HAPI FHIR Server\",\"software_version\":\"8.10.0\",\"fhir_version\":\"4.0.1\"},\"validation\":[{\"resource_type\""
+    },
+    {
+      "name": "finalize (G): Observation com profile customizado classificada como execution_status='unavailable'",
+      "ok": true,
+      "detail": "{'resource_type': 'Observation', 'profile': 'http://example.org/fhir/StructureDefinition/custom-observation-smoke', 'validation_source': 'hapi-$validate', 'mode': None, 'execution_status': 'unavailable', 'conformance_status': 'unknown', 'reason': 'unknown_profile', 'issues': [{'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6', 'display': None}], 'diagnostics': \"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)\", 'expression': ['Observation'], 'location': ['Observation', 'Line[1] Col[228]']}, {'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_a_subject', 'display': None}], 'diagnostics': 'Best Practice Recommendation: In general, all observations should have a subject', 'expression': ['Observation'], 'location': ['Observation', 'Line[1] Col[228]']}, {'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_a_performer', 'display': None}], 'diagnostics': 'Best Practice Recommendation: In general, all observations should have a performer', 'expression': ['Observation'], 'location': ['Observation', 'Line[1] Col[228]']}, {'severity': 'warning', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod', 'display': None}], 'diagnostics': 'Best Practice Recommendation: In general, all observations should have an effective[x] ()', 'expression': ['Observation'], 'location': ['Observation', 'Line[1] Col[228]']}, {'severity': 'error', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'VALIDATION_VAL_PROFILE_UNKNOWN_NOT_POLICY', 'display': None}], 'diagnostics': \"Profile reference 'http://example.org/fhir/StructureDefinition/custom-observation-smoke' has not been checked because it could not be found, and the validator is set to not fetch unknown profiles\", 'expression': ['Observation.meta.profile[0]'], 'location': ['Observation.meta.profile[0]', 'Line[1] Col[228]']}, {'severity': 'error', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'Validation_VAL_Profile_Unknown', 'display': None}], 'diagnostics': 'Invalid profile. Failed to retrieve profile with url=http://example.org/fhir/StructureDefinition/custom-observation-smoke', 'expression': [], 'location': ['Line[0] Col[0]']}, {'severity': 'error', 'code': 'processing', 'details_text': None, 'details_codings': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'Validation_VAL_Profile_Unknown', 'display': None}], 'diagnostics': 'Invalid profile. Failed to retrieve profile with url=http://example.org/fhir/StructureDefinition/custom-observation-smoke', 'expression': [], 'location': ['Line[0] Col[0]']}], 'raw_operation_outcome': {'resourceType': 'OperationOutcome', 'issue': [{'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 228}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6'}]}, 'diagnostics': \"Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)\", 'location': ['Observation', 'Line[1] Col[228]'], 'expression': ['Observation']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 228}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'All_observations_should_have_a_subject'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_a_subject'}]}, 'diagnostics': 'Best Practice Recommendation: In general, all observations should have a subject', 'location': ['Observation', 'Line[1] Col[228]'], 'expression': ['Observation']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 228}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'All_observations_should_have_a_performer'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_a_performer'}]}, 'diagnostics': 'Best Practice Recommendation: In general, all observations should have a performer', 'location': ['Observation', 'Line[1] Col[228]'], 'expression': ['Observation']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 228}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod'}], 'severity': 'warning', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod'}]}, 'diagnostics': 'Best Practice Recommendation: In general, all observations should have an effective[x] ()', 'location': ['Observation', 'Line[1] Col[228]'], 'expression': ['Observation']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 1}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 228}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'VALIDATION_VAL_PROFILE_UNKNOWN_NOT_POLICY'}], 'severity': 'error', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'VALIDATION_VAL_PROFILE_UNKNOWN_NOT_POLICY'}]}, 'diagnostics': \"Profile reference 'http://example.org/fhir/StructureDefinition/custom-observation-smoke' has not been checked because it could not be found, and the validator is set to not fetch unknown profiles\", 'location': ['Observation.meta.profile[0]', 'Line[1] Col[228]'], 'expression': ['Observation.meta.profile[0]']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 0}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 0}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'Validation_VAL_Profile_Unknown'}], 'severity': 'error', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'Validation_VAL_Profile_Unknown'}]}, 'diagnostics': 'Invalid profile. Failed to retrieve profile with url=http://example.org/fhir/StructureDefinition/custom-observation-smoke', 'location': ['Line[0] Col[0]']}, {'extension': [{'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line', 'valueInteger': 0}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col', 'valueInteger': 0}, {'url': 'http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id', 'valueString': 'Validation_VAL_Profile_Unknown'}], 'severity': 'error', 'code': 'processing', 'details': {'coding': [{'system': 'http://hl7.org/fhir/java-core-messageId', 'code': 'Validation_VAL_Profile_Unknown'}]}, 'diagnostics': 'Invalid profile. Failed to retrieve profile with url=http://example.org/fhir/StructureDefinition/custom-observation-smoke', 'location': ['Line[0] Col[0]']}]}, 'duration_ms': 34.04969605617225}"
+    },
+    {
+      "name": "validador indisponível (conexão) classificado como execution_status='failed'",
+      "ok": true,
+      "detail": "resource_type='Patient' profile=None validation_source='hapi-$validate' mode=None execution_status='failed' conformance_status='unknown' reason='connection_error' issues=[] raw_operation_outcome=None duration_ms=17.5826019840315"
+    },
+    {
+      "name": "upload artefato: Questionnaire (smoker como open-choice)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "finalize (M) REJEITA código fora do ValueSet via \\$validate-code real, antes do POST (checagem local de open-choice não bloqueia por si só)",
+      "ok": true,
+      "detail": "400 {\"detail\":{\"message\":\"Validação de instância FHIR falhou (modo=permissive): código 'maybe' (system=http://example.org/fhir/CodeSystem/yes-no-smoke) não pertence ao ValueSet 'http://example.org/fhir/ValueSet/tobacco-yes-no-smoke|1.0' — Unknown code 'http://example.org/fhir/CodeSystem/yes-no-smoke#maybe' for in-memory expansion of ValueSet 'http://example.org/fhir/ValueSet/tobacco-yes-no-smoke'\",\"va"
+    },
+    {
+      "name": "upload artefato: ValueSet não registrada no terminology server (só no nosso artifact store)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upload artefato: Questionnaire (ValueSet não registrada)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "InterviewPlan (N): \\$expand funcionou via fallback inline mesmo sem registro no HAPI",
+      "ok": true,
+      "detail": "([AnswerOption(code='yes', display='Sim', system='http://example.org/fhir/CodeSystem/yes-no-unregistered-smoke'), AnswerOption(code='no', display='Não', system='http://example.org/fhir/CodeSystem/yes-no-unregistered-smoke')], 'terminology-server-$expand-inline')"
+    },
+    {
+      "name": "finalize (N) sucede em modo permissive mesmo com terminologia indisponível em runtime",
+      "ok": true,
+      "detail": "200 {\"session_id\":\"smoke-N-868f9966\",\"status\":\"submitted_to_hapi\",\"validation_mode\":\"permissive\",\"validator\":{\"validation_source\":\"hapi-$validate\",\"endpoint\":\"http://localhost:9099/fhir\",\"software_name\":\"HAPI FHIR Server\",\"software_version\":\"8.10.0\",\"fhir_version\":\"4.0.1\"},\"validation\":[{\"resource_type\""
+    },
+    {
+      "name": "finalize (N): validação terminológica de 'smoker' classificada como execution_status='unavailable'",
+      "ok": true,
+      "detail": "{'value_set_url': 'http://example.org/fhir/ValueSet/tobacco-yes-no-unregistered-smoke', 'value_set_version': None, 'system': 'http://example.org/fhir/CodeSystem/yes-no-unregistered-smoke', 'code': 'yes', 'submitted_display': 'Sim', 'execution_status': 'unavailable', 'conformance_status': 'unknown', 'reason': 'unknown_codesystem_or_valueset', 'server_result': False, 'recommended_display': None, 'display_matches': None, 'message': \"CodeSystem is unknown and can't be validated: http://example.org/fhir/CodeSystem/yes-no-unregistered-smoke for 'http://example.org/fhir/CodeSystem/yes-no-unregistered-smoke#yes'\", 'validation_source': 'terminology-server-$validate-code', 'raw_response': {'resourceType': 'Parameters', 'parameter': [{'name': 'result', 'valueBoolean': False}, {'name': 'message', 'valueString': \"CodeSystem is unknown and can't be validated: http://example.org/fhir/CodeSystem/yes-no-unregistered-smoke for 'http://example.org/fhir/CodeSystem/yes-no-unregistered-smoke#yes'\"}]}, 'duration_ms': 17.784714000299573}"
+    },
+    {
+      "name": "validate_code (O): display divergente ainda é conformance_status='valid', com recommended_display",
+      "ok": true,
+      "detail": "value_set_url='http://example.org/fhir/ValueSet/tobacco-yes-no-smoke|1.0' value_set_version=None system='http://example.org/fhir/CodeSystem/yes-no-smoke' code='yes' submitted_display='Yes (errado de propósito)' execution_status='completed' conformance_status='valid' reason=None server_result=True recommended_display='Sim' display_matches=False message='Concept Display \"Yes (errado de propósito)\" does not match expected \"Sim\" for \\'http://example.org/fhir/CodeSystem/yes-no-smoke#yes\\' for in-memory expansion of ValueSet \\'http://example.org/fhir/ValueSet/tobacco-yes-no-smoke\\'' validation_source='terminology-server-$validate-code' raw_response={'resourceType': 'Parameters', 'parameter': [{'name': 'result', 'valueBoolean': True}, {'name': 'message', 'valueString': 'Concept Display \"Yes (errado de propósito)\" does not match expected \"Sim\" for \\'http://example.org/fhir/CodeSystem/yes-no-smoke#yes\\' for in-memory expansion of ValueSet \\'http://example.org/fhir/ValueSet/tobacco-yes-no-smoke\\''}, {'name': 'display', 'valueString': 'Sim'}, {'name': 'sourceDetails', 'valueString': 'Code was validated against in-memory expansion of ValueSet: http://example.org/fhir/ValueSet/tobacco-yes-no-smoke'}]} duration_ms=22.638123016804457"
+    },
+    {
+      "name": "upload artefato: Questionnaire (sdc-questionnaire-definitionExtract real)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "InterviewPlan (SDC): 100% dos slots com extraction_semantics='sdc-definition-extract'",
+      "ok": true,
+      "detail": "{'sdc-definition-extract'}"
+    },
+    {
+      "name": "finalize (P) SUCEDE em modo strict com extração 100% SDC-alinhada (\"experimental questionnaires used standards-aligned SDC extraction semantics\")",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "finalize (P): 4 recursos persistidos (QR + Patient + 2 Observation)",
+      "ok": true,
+      "detail": "[{'resourceType': 'QuestionnaireResponse', 'id': '1019'}, {'resourceType': 'Patient', 'id': '1020'}, {'resourceType': 'Observation', 'id': '1021'}, {'resourceType': 'Observation', 'id': '1022'}]"
+    },
+    {
+      "name": "finalize (Q) REJEITA em modo strict quando a extração usa fallback legado (motivo cita 'legacy-definition-guided')",
+      "ok": true,
+      "detail": "[\"um ou mais recursos foram extraídos via convenção legada (extraction_semantics='legacy-definition-guided') ou dependem de uma sub-extensão SDC não suportada (fullUrl/ifNoneMatch/ifModifiedSince/ifMatch/ifNoneExist) — modo strict exige sdc-questionnaire-definitionExtract puro (Fase 2.4)\"]"
+    }
+  ]
+}

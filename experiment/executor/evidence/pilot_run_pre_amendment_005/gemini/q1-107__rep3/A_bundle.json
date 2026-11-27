@@ -1,0 +1,47 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:patient-1",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q1-107",
+        "name": [
+          {
+            "text": "Patrícia Gomes Andrade"
+          }
+        ],
+        "gender": "female"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:obs-1",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "subject": {
+          "reference": "Patient/q1-107"
+        },
+        "valueBoolean": true
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:obs-2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "subject": {
+          "reference": "Patient/q1-107"
+        },
+        "valueBoolean": true
+      }
+    }
+  ]
+}

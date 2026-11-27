@@ -1,0 +1,229 @@
+{
+  "resourceType": "Questionnaire",
+  "url": "http://example.org/fhir/Questionnaire/q2-vital-signs",
+  "version": "1.0",
+  "status": "active",
+  "title": "Q2 — Sinais vitais e fatores de risco",
+  "subjectType": [
+    "Patient"
+  ],
+  "item": [
+    {
+      "linkId": "patient-name",
+      "type": "string",
+      "text": "Nome do paciente",
+      "required": true,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.name.text"
+    },
+    {
+      "linkId": "patient-birthdate",
+      "type": "date",
+      "text": "Data de nascimento",
+      "required": true,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.birthDate"
+    },
+    {
+      "linkId": "vital-signs-bp",
+      "type": "group",
+      "text": "Pressão arterial sistólica",
+      "item": [
+        {
+          "linkId": "bp-code",
+          "type": "string",
+          "text": "Código do exame",
+          "initial": [
+            {
+              "valueString": "Pressão arterial sistólica"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text"
+        },
+        {
+          "linkId": "bp-value",
+          "type": "decimal",
+          "text": "Valor (mmHg)",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.value"
+        },
+        {
+          "linkId": "bp-unit",
+          "type": "string",
+          "text": "Unidade",
+          "initial": [
+            {
+              "valueString": "mmHg"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.unit"
+        },
+        {
+          "linkId": "bp-status",
+          "type": "choice",
+          "text": "Status da observação",
+          "required": true,
+          "initial": [
+            {
+              "valueString": "final"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+          "answerOption": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [
+            {
+              "url": "definition",
+              "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Observation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "vital-signs-hr",
+      "type": "group",
+      "text": "Frequência cardíaca",
+      "item": [
+        {
+          "linkId": "hr-code",
+          "type": "string",
+          "text": "Código do exame",
+          "initial": [
+            {
+              "valueString": "Frequência cardíaca"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text"
+        },
+        {
+          "linkId": "hr-value",
+          "type": "decimal",
+          "text": "Valor (bpm)",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.value"
+        },
+        {
+          "linkId": "hr-unit",
+          "type": "string",
+          "text": "Unidade",
+          "initial": [
+            {
+              "valueString": "/min"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.unit"
+        },
+        {
+          "linkId": "hr-status",
+          "type": "choice",
+          "text": "Status da observação",
+          "required": true,
+          "initial": [
+            {
+              "valueString": "final"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+          "answerOption": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [
+            {
+              "url": "definition",
+              "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Observation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "vital-signs-temp",
+      "type": "group",
+      "text": "Temperatura corporal",
+      "item": [
+        {
+          "linkId": "temp-code",
+          "type": "string",
+          "text": "Código do exame",
+          "initial": [
+            {
+              "valueString": "Temperatura corporal"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text"
+        },
+        {
+          "linkId": "temp-value",
+          "type": "decimal",
+          "text": "Valor (°C)",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.value"
+        },
+        {
+          "linkId": "temp-unit",
+          "type": "string",
+          "text": "Unidade",
+          "initial": [
+            {
+              "valueString": "Cel"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.unit"
+        },
+        {
+          "linkId": "temp-status",
+          "type": "choice",
+          "text": "Status da observação",
+          "required": true,
+          "initial": [
+            {
+              "valueString": "final"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+          "answerOption": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [
+            {
+              "url": "definition",
+              "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Observation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+      "extension": [
+        {
+          "url": "definition",
+          "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Patient"
+        }
+      ]
+    }
+  ]
+}

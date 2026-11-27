@@ -1,0 +1,95 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nUM recurso MedicationStatement por medicamento mencionado na narrativa (zero,\num, ou vários — nunca invente um medicamento não mencionado). Cada\nMedicationStatement: status (code: active|completed|stopped),\nmedicationCodeableConcept.coding[0] {system: \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\ncode, display}, dosage[0].doseAndRate[0].doseQuantity {value, unit},\neffectivePeriod {start (YYYY-MM-DD), end se mencionado}, subject.reference\n(copie literalmente o valor fornecido abaixo).\n\nsubject.reference a usar (quando aplicável): \"Patient/q3-108\"\n\nNarrativa clínica:\n\"\"\"\npaciente, uh, Felipe... Felipe Xavier Moraes, toma, ééé, Losartana [ruído]\n50mg, ativa, desde, hum, 10 01 2024. e também Ácido acetilsalicílico, isso,\n100mg, ativa também, desde 15 02 2024.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationStatement\",\n        \"status\": \"active\",\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\n              \"code\": \"losartana\",\n              \"display\": \"Losartana\"\n            }\n          ]\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q3-108\"\n        },\n        \"effectivePeriod\": {\n          \"start\": \"2024-01-10\"\n        },\n        \"dosage\": [\n          {\n            \"doseAndRate\": [\n              {\n                \"doseQuantity\": {\n                  \"value\": 50,\n                  \"unit\": \"mg\"\n                }\n              }\n            ]\n          }\n        ]\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationStatement\",\n        \"status\": \"active\",\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\n              \"code\": \"acido-acetilsalicilico\",\n              \"display\": \"Ácido acetilsalicílico\"\n            }\n          ]\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q3-108\"\n        },\n        \"effectivePeriod\": {\n          \"start\": \"2024-02-15\"\n        },\n        \"dosage\": [\n          {\n            \"doseAndRate\": [\n              {\n                \"doseQuantity\": {\n                  \"value\": 100,\n                  \"unit\": \"mg\"\n                }\n              }\n            ]\n          }\n        ]\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "MedicationStatement",
+            "status": "active",
+            "medicationCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                  "code": "losartana",
+                  "display": "Losartana"
+                }
+              ]
+            },
+            "subject": {
+              "reference": "Patient/q3-108"
+            },
+            "effectivePeriod": {
+              "start": "2024-01-10"
+            },
+            "dosage": [
+              {
+                "doseAndRate": [
+                  {
+                    "doseQuantity": {
+                      "value": 50,
+                      "unit": "mg"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "MedicationStatement",
+            "status": "active",
+            "medicationCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                  "code": "acido-acetilsalicilico",
+                  "display": "Ácido acetilsalicílico"
+                }
+              ]
+            },
+            "subject": {
+              "reference": "Patient/q3-108"
+            },
+            "effectivePeriod": {
+              "start": "2024-02-15"
+            },
+            "dosage": [
+              {
+                "doseAndRate": [
+                  {
+                    "doseQuantity": {
+                      "value": 100,
+                      "unit": "mg"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 326,
+      "candidatesTokenCount": 472,
+      "totalTokenCount": 2211,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 326
+        }
+      ],
+      "thoughtsTokenCount": 1413,
+      "serviceTier": "standard"
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

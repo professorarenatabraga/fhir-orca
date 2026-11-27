@@ -1,0 +1,93 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até três recursos Observation. Patient:\nname[0].text, birthDate (YYYY-MM-DD). Cada Observation mencionada: code.text\n(um destes textos exatos: \"Pressão arterial sistólica\", \"Frequência cardíaca\",\n\"Temperatura corporal\"), status \"final\", valueQuantity {value, unit} (mmHg,\n/min, Cel respectivamente).\n\nsubject.reference a usar (quando aplicável): \"Patient/q2-104\"\n\nNarrativa clínica:\n\"\"\"\nWellington Souza Alves, nascido em 09/09/1980. A pressão não está alta,\nestá normal, 118 mmHg. O coração não está acelerado, 70 batimentos por\nminuto. Não há febre, temperatura em 36,3.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"fullUrl\": \"urn:uuid:patient-1\",\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q2-104\",\n        \"name\": [\n          {\n            \"text\": \"Wellington Souza Alves\"\n          }\n        ],\n        \"birthDate\": \"1980-09-09\"\n      }\n    },\n    {\n      \"fullUrl\": \"urn:uuid:obs-1\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Pressão arterial sistólica\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-104\"\n        },\n        \"valueQuantity\": {\n          \"value\": 118,\n          \"unit\": \"mmHg\"\n        }\n      }\n    },\n    {\n      \"fullUrl\": \"urn:uuid:obs-2\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Frequência cardíaca\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-104\"\n        },\n        \"valueQuantity\": {\n          \"value\": 70,\n          \"unit\": \"/min\"\n        }\n      }\n    },\n    {\n      \"fullUrl\": \"urn:uuid:obs-3\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Temperatura corporal\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-104\"\n        },\n        \"valueQuantity\": {\n          \"value\": 36.3,\n          \"unit\": \"Cel\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "fullUrl": "urn:uuid:patient-1",
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q2-104",
+            "name": [
+              {
+                "text": "Wellington Souza Alves"
+              }
+            ],
+            "birthDate": "1980-09-09"
+          }
+        },
+        {
+          "fullUrl": "urn:uuid:obs-1",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Pressão arterial sistólica"
+            },
+            "subject": {
+              "reference": "Patient/q2-104"
+            },
+            "valueQuantity": {
+              "value": 118,
+              "unit": "mmHg"
+            }
+          }
+        },
+        {
+          "fullUrl": "urn:uuid:obs-2",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Frequência cardíaca"
+            },
+            "subject": {
+              "reference": "Patient/q2-104"
+            },
+            "valueQuantity": {
+              "value": 70,
+              "unit": "/min"
+            }
+          }
+        },
+        {
+          "fullUrl": "urn:uuid:obs-3",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Temperatura corporal"
+            },
+            "subject": {
+              "reference": "Patient/q2-104"
+            },
+            "valueQuantity": {
+              "value": 36.3,
+              "unit": "Cel"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 270,
+      "candidatesTokenCount": 482,
+      "totalTokenCount": 1962,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 270
+        }
+      ],
+      "thoughtsTokenCount": 1210,
+      "serviceTier": "standard"
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

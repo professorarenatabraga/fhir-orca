@@ -1,0 +1,62 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q3-medication-history|1.0",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/q3-case-001"
+  },
+  "item": [
+    {
+      "linkId": "medications",
+      "item": [
+        {
+          "linkId": "med-status",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://hl7.org/fhir/CodeSystem/medication-statement-status",
+                "code": "active"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "med-name",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                "code": "losartan",
+                "display": "Losartana"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "med-dose-value",
+          "answer": [
+            {
+              "valueDecimal": 50
+            }
+          ]
+        },
+        {
+          "linkId": "med-dose-unit",
+          "answer": [
+            {
+              "valueString": "mg"
+            }
+          ]
+        },
+        {
+          "linkId": "med-start",
+          "answer": [
+            {
+              "valueDate": "2024-03-01"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

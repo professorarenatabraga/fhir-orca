@@ -1,0 +1,69 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q2-105",
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Adriana Melo Pinto"
+          }
+        ],
+        "birthDate": "1977-01-03"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "valueQuantity": {
+          "value": 130,
+          "unit": "mmHg"
+        },
+        "subject": {
+          "reference": "Patient/q2-105"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "valueQuantity": {
+          "value": 82,
+          "unit": "/min"
+        },
+        "subject": {
+          "reference": "Patient/q2-105"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/3",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "valueQuantity": {
+          "value": 36.9,
+          "unit": "Cel"
+        },
+        "subject": {
+          "reference": "Patient/q2-105"
+        }
+      }
+    }
+  ]
+}

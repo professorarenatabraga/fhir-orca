@@ -1,0 +1,30 @@
+[
+  {
+    "system_prompt": "Você é um extrator de dados clínicos estruturados. Leia a narrativa clínica fornecida e extraia SOMENTE informações explicitamente afirmadas nela — nunca invente, infira além do texto, ou preencha um campo que a narrativa não sustenta. Responda em JSON, e SOMENTE em JSON, exatamente na forma descrita.",
+    "user_prompt": "Narrativa clínica:\n\"\"\"\nLeandro Nascimento Souza, nascido em 02/03/1979, veio para aferição rápida. Pressão arterial sistólica de 124 mmHg. Frequência cardíaca de 71 batimentos por minuto.\n\"\"\"\n\nExtraia os seguintes campos, respondendo em JSON com exatamente esta forma:\n{\n  \"patient-name\": <valor ou null se não mencionado>,\n  \"patient-birthdate\": <valor ou null se não mencionado>,\n  \"bp-value\": <valor ou null se não mencionado>,\n  \"hr-value\": <valor ou null se não mencionado>,\n  \"temp-value\": <valor ou null se não mencionado>,\n}\n\nDescrição de cada campo:\n- \"patient-name\" (string): Nome do paciente\n- \"patient-birthdate\" (date): Data de nascimento\n- \"bp-value\" (decimal): Valor (mmHg)\n- \"hr-value\" (decimal): Valor (bpm)\n- \"temp-value\" (decimal): Valor (°C)\n\nSe um campo (ou um grupo inteiro) não for mencionado na narrativa, omita-o do JSON (ou use null/lista vazia) — nunca invente um valor.",
+    "raw_response_text": "{\n  \"patient-name\": \"Leandro Nascimento Souza\",\n  \"patient-birthdate\": \"02/03/1979\",\n  \"bp-value\": 124,\n  \"hr-value\": 71,\n  \"temp-value\": null\n}",
+    "parsed": {
+      "patient-name": "Leandro Nascimento Souza",
+      "patient-birthdate": "02/03/1979",
+      "bp-value": 124,
+      "hr-value": 71,
+      "temp-value": null
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 342,
+      "candidatesTokenCount": 67,
+      "totalTokenCount": 1169,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 342
+        }
+      ],
+      "thoughtsTokenCount": 760,
+      "serviceTier": "standard"
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

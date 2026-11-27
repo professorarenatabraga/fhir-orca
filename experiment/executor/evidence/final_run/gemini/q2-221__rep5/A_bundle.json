@@ -1,0 +1,66 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-221",
+        "name": [
+          {
+            "text": "Luciana Ferraz Andrade"
+          }
+        ],
+        "birthDate": "1998-10-12"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "subject": {
+          "reference": "Patient/q2-221"
+        },
+        "valueQuantity": {
+          "value": 116,
+          "unit": "mmHg"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "subject": {
+          "reference": "Patient/q2-221"
+        },
+        "valueQuantity": {
+          "value": 73,
+          "unit": "/min"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "subject": {
+          "reference": "Patient/q2-221"
+        },
+        "valueQuantity": {
+          "value": 36.4,
+          "unit": "Cel"
+        }
+      }
+    }
+  ]
+}

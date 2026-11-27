@@ -1,0 +1,58 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q1-218",
+        "name": [
+          {
+            "text": "Guilherme Sales Moraes"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1962-01-19"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "subject": {
+          "reference": "Patient/q1-218"
+        },
+        "valueBoolean": true
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Duração da lesão bucal (semanas)"
+        },
+        "subject": {
+          "reference": "Patient/q1-218"
+        },
+        "valueInteger": 4
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Histórico familiar de câncer de boca"
+        },
+        "subject": {
+          "reference": "Patient/q1-218"
+        },
+        "valueBoolean": true
+      }
+    }
+  ]
+}

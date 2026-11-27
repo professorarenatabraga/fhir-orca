@@ -1,0 +1,70 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q2-202",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-202",
+        "name": [
+          {
+            "text": "Anderson Ribeiro Sales"
+          }
+        ],
+        "birthDate": "1981-09-04"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "valueQuantity": {
+          "value": 142,
+          "unit": "mmHg"
+        },
+        "subject": {
+          "reference": "Patient/q2-202"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "valueQuantity": {
+          "value": 88,
+          "unit": "/min"
+        },
+        "subject": {
+          "reference": "Patient/q2-202"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/3",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "valueQuantity": {
+          "value": 37.1,
+          "unit": "Cel"
+        },
+        "subject": {
+          "reference": "Patient/q2-202"
+        }
+      }
+    }
+  ]
+}

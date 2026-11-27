@@ -1,0 +1,129 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nUM recurso MedicationStatement por medicamento mencionado na narrativa (zero,\num, ou vários — nunca invente um medicamento não mencionado). Cada\nMedicationStatement: status (code: active|completed|stopped),\nmedicationCodeableConcept.coding[0] {system: \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\ncode, display}, dosage[0].doseAndRate[0].doseQuantity {value, unit},\neffectivePeriod {start (YYYY-MM-DD), end se mencionado}, subject.reference\n(copie literalmente o valor fornecido abaixo).\n\nsubject.reference a usar (quando aplicável): \"Patient/q3-103\"\n\nNarrativa clínica:\n\"\"\"\nBeatriz Lemos Fonseca está em acompanhamento há anos. Toma Metformina\n500mg, ativa, desde junho de 2021 — já são mais de 3 anos de uso contínuo.\nTambém usa Ácido acetilsalicílico 100mg, ativa, desde o início deste ano,\nem janeiro de 2024. E tomou Omeprazol 20mg de março a maio de 2024, quando\nfoi suspenso.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationStatement\",\n        \"status\": \"active\",\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\n              \"code\": \"metformina\",\n              \"display\": \"Metformina\"\n            }\n          ]\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q3-103\"\n        },\n        \"effectivePeriod\": {\n          \"start\": \"2021-06-01\"\n        },\n        \"dosage\": [\n          {\n            \"doseAndRate\": [\n              {\n                \"doseQuantity\": {\n                  \"value\": 500,\n                  \"unit\": \"mg\"\n                }\n              }\n            ]\n          }\n        ]\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationStatement\",\n        \"status\": \"active\",\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\n              \"code\": \"acido-acetilsalicilico\",\n              \"display\": \"Ácido acetilsalicílico\"\n            }\n          ]\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q3-103\"\n        },\n        \"effectivePeriod\": {\n          \"start\": \"2024-01-01\"\n        },\n        \"dosage\": [\n          {\n            \"doseAndRate\": [\n              {\n                \"doseQuantity\": {\n                  \"value\": 100,\n                  \"unit\": \"mg\"\n                }\n              }\n            ]\n          }\n        ]\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationStatement\",\n        \"status\": \"stopped\",\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\n              \"code\": \"omeprazol\",\n              \"display\": \"Omeprazol\"\n            }\n          ]\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q3-103\"\n        },\n        \"effectivePeriod\": {\n          \"start\": \"2024-03-01\",\n          \"end\": \"2024-05-31\"\n        },\n        \"dosage\": [\n          {\n            \"doseAndRate\": [\n              {\n                \"doseQuantity\": {\n                  \"value\": 20,\n                  \"unit\": \"mg\"\n                }\n              }\n            ]\n          }\n        ]\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "MedicationStatement",
+            "status": "active",
+            "medicationCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                  "code": "metformina",
+                  "display": "Metformina"
+                }
+              ]
+            },
+            "subject": {
+              "reference": "Patient/q3-103"
+            },
+            "effectivePeriod": {
+              "start": "2021-06-01"
+            },
+            "dosage": [
+              {
+                "doseAndRate": [
+                  {
+                    "doseQuantity": {
+                      "value": 500,
+                      "unit": "mg"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "MedicationStatement",
+            "status": "active",
+            "medicationCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                  "code": "acido-acetilsalicilico",
+                  "display": "Ácido acetilsalicílico"
+                }
+              ]
+            },
+            "subject": {
+              "reference": "Patient/q3-103"
+            },
+            "effectivePeriod": {
+              "start": "2024-01-01"
+            },
+            "dosage": [
+              {
+                "doseAndRate": [
+                  {
+                    "doseQuantity": {
+                      "value": 100,
+                      "unit": "mg"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "MedicationStatement",
+            "status": "stopped",
+            "medicationCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                  "code": "omeprazol",
+                  "display": "Omeprazol"
+                }
+              ]
+            },
+            "subject": {
+              "reference": "Patient/q3-103"
+            },
+            "effectivePeriod": {
+              "start": "2024-03-01",
+              "end": "2024-05-31"
+            },
+            "dosage": [
+              {
+                "doseAndRate": [
+                  {
+                    "doseQuantity": {
+                      "value": 20,
+                      "unit": "mg"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 355,
+      "candidatesTokenCount": 707,
+      "totalTokenCount": 2892,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 355
+        }
+      ],
+      "thoughtsTokenCount": 1830,
+      "serviceTier": "standard"
+    },
+    "attempt": 2,
+    "error": null
+  }
+]

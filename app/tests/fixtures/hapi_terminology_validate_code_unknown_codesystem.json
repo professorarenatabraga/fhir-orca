@@ -1,0 +1,10 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [ {
+    "name": "result",
+    "valueBoolean": false
+  }, {
+    "name": "message",
+    "valueString": "CodeSystem is unknown and can't be validated: http://example.org/fhir/CodeSystem/yes-no-probe for 'http://example.org/fhir/CodeSystem/yes-no-probe#yes'"
+  } ]
+}

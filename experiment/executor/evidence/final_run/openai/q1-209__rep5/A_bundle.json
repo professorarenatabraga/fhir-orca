@@ -1,0 +1,89 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q1-209",
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Camila Duarte Ribeiro"
+          }
+        ],
+        "birthDate": "1995-02-17",
+        "gender": "female"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-209"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-209"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/3",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-209"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/4",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Duração da lesão bucal (semanas)"
+        },
+        "valueInteger": 7,
+        "subject": {
+          "reference": "Patient/q1-209"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/5",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Histórico familiar de câncer de boca"
+        },
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-209"
+        }
+      }
+    }
+  ]
+}

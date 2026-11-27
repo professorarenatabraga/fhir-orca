@@ -1,0 +1,22 @@
+{
+  "resourceType" : "OperationOutcome",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>OperationOutcome </b></p><table class=\"grid\"><tr><td><b>Gravidade</b></td><td><b>Localização</b></td><td><b>Código</b></td><td><b>Detalhes</b></td><td><b>Diagnóstico</b></td><td><b>Fonte</b></td></tr><tr><td>Fatal</td><td/><td>Invalid Content</td><td>Erro ao analisar JSON: Error parsing JSON source: One or more parenthesis were not closed: [{] at Line 2 (path=[/final])</td><td/><td>InstanceValidator</td></tr></table></div>"
+  },
+  "extension" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
+    "valueString" : "malformed.json"
+  }],
+  "issue" : [{
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+      "valueString" : "InstanceValidator"
+    }],
+    "severity" : "fatal",
+    "code" : "invalid",
+    "details" : {
+      "text" : "Erro ao analisar JSON: Error parsing JSON source: One or more parenthesis were not closed: [{] at Line 2 (path=[/final])"
+    }
+  }]
+}

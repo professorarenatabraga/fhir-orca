@@ -1,0 +1,95 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q1-202",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q1-202",
+        "name": [
+          {
+            "text": "Ricardo Nunes Barbosa"
+          }
+        ],
+        "birthDate": "1955-11-02",
+        "gender": "male"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "1",
+        "status": "final",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-202"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "2",
+        "status": "final",
+        "code": {
+          "text": "Tempo de tabagismo (anos)"
+        },
+        "valueInteger": 40,
+        "subject": {
+          "reference": "Patient/q1-202"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/3",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "3",
+        "status": "final",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-202"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/4",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "4",
+        "status": "final",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-202"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/5",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "5",
+        "status": "final",
+        "code": {
+          "text": "Histórico familiar de câncer de boca"
+        },
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-202"
+        }
+      }
+    }
+  ]
+}

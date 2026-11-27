@@ -1,0 +1,66 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-213",
+        "name": [
+          {
+            "text": "Simone Karla Aragão"
+          }
+        ],
+        "birthDate": "1983-02-06"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "subject": {
+          "reference": "Patient/q2-213"
+        },
+        "valueQuantity": {
+          "value": 132,
+          "unit": "mmHg"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "subject": {
+          "reference": "Patient/q2-213"
+        },
+        "valueQuantity": {
+          "value": 90,
+          "unit": "/min"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "subject": {
+          "reference": "Patient/q2-213"
+        },
+        "valueQuantity": {
+          "value": 37.3,
+          "unit": "Cel"
+        }
+      }
+    }
+  ]
+}

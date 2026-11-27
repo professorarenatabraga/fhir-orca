@@ -1,0 +1,97 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nUM recurso MedicationStatement por medicamento mencionado na narrativa (zero,\num, ou vários — nunca invente um medicamento não mencionado). Cada\nMedicationStatement: status (code: active|completed|stopped),\nmedicationCodeableConcept.coding[0] {system: \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\ncode, display}, dosage[0].doseAndRate[0].doseQuantity {value, unit},\neffectivePeriod {start (YYYY-MM-DD), end se mencionado}, subject.reference\n(copie literalmente o valor fornecido abaixo).\n\nsubject.reference a usar (quando aplicável): \"Patient/q3-223\"\n\nNarrativa clínica:\n\"\"\"\nhum, toma a Metformina [pausa] 850mg, ativa, desde março [ruído] de 2020. toma também, éé, Omeprazol 20mg, ativo, desde 2022.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationStatement\",\n        \"status\": \"active\",\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\n              \"code\": \"metformina\",\n              \"display\": \"Metformina\"\n            }\n          ]\n        },\n        \"dosage\": [\n          {\n            \"doseAndRate\": [\n              {\n                \"doseQuantity\": {\n                  \"value\": 850,\n                  \"unit\": \"mg\"\n                }\n              }\n            ]\n          }\n        ],\n        \"effectivePeriod\": {\n          \"start\": \"2020-03-01\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q3-223\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationStatement\",\n        \"status\": \"active\",\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\n              \"code\": \"omeprazol\",\n              \"display\": \"Omeprazol\"\n            }\n          ]\n        },\n        \"dosage\": [\n          {\n            \"doseAndRate\": [\n              {\n                \"doseQuantity\": {\n                  \"value\": 20,\n                  \"unit\": \"mg\"\n                }\n              }\n            ]\n          }\n        ],\n        \"effectivePeriod\": {\n          \"start\": \"2022-01-01\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q3-223\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "MedicationStatement",
+            "status": "active",
+            "medicationCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                  "code": "metformina",
+                  "display": "Metformina"
+                }
+              ]
+            },
+            "dosage": [
+              {
+                "doseAndRate": [
+                  {
+                    "doseQuantity": {
+                      "value": 850,
+                      "unit": "mg"
+                    }
+                  }
+                ]
+              }
+            ],
+            "effectivePeriod": {
+              "start": "2020-03-01"
+            },
+            "subject": {
+              "reference": "Patient/q3-223"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "MedicationStatement",
+            "status": "active",
+            "medicationCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                  "code": "omeprazol",
+                  "display": "Omeprazol"
+                }
+              ]
+            },
+            "dosage": [
+              {
+                "doseAndRate": [
+                  {
+                    "doseQuantity": {
+                      "value": 20,
+                      "unit": "mg"
+                    }
+                  }
+                ]
+              }
+            ],
+            "effectivePeriod": {
+              "start": "2022-01-01"
+            },
+            "subject": {
+              "reference": "Patient/q3-223"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gpt-4o-mini-2024-07-18",
+    "usage": {
+      "prompt_tokens": 286,
+      "completion_tokens": 376,
+      "total_tokens": 662,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

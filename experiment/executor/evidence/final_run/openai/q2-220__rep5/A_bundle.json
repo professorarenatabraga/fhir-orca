@@ -1,0 +1,70 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q2-220",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-220",
+        "name": [
+          {
+            "text": "Gustavo Henrique Toledo"
+          }
+        ],
+        "birthDate": "1963-01-25"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "valueQuantity": {
+          "value": 148,
+          "unit": "mmHg"
+        },
+        "subject": {
+          "reference": "Patient/q2-220"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "valueQuantity": {
+          "value": 96,
+          "unit": "/min"
+        },
+        "subject": {
+          "reference": "Patient/q2-220"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/3",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "valueQuantity": {
+          "value": 37.2,
+          "unit": "Cel"
+        },
+        "subject": {
+          "reference": "Patient/q2-220"
+        }
+      }
+    }
+  ]
+}

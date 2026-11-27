@@ -1,0 +1,19 @@
+{
+  "execution_status": "unavailable",
+  "conformance_status": "unknown",
+  "recommended_display": null,
+  "reason": "unknown_codesystem_or_valueset",
+  "raw_output": {
+    "resourceType": "Parameters",
+    "parameter": [
+      {
+        "name": "result",
+        "valueBoolean": false
+      },
+      {
+        "name": "message",
+        "valueString": "CodeSystem is unknown and can't be validated: http://example.org/fhir/CodeSystem/yes-no-smoke for 'http://example.org/fhir/CodeSystem/yes-no-smoke#yes'"
+      }
+    ]
+  }
+}

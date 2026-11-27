@@ -1,0 +1,79 @@
+{
+  "resourceType": "Questionnaire",
+  "url": "http://example.org/fhir/Questionnaire/q3-medication-history",
+  "version": "1.0",
+  "status": "active",
+  "title": "Q3 — Histórico medicamentoso",
+  "subjectType": ["Patient"],
+  "item": [
+    {
+      "linkId": "medications",
+      "type": "group",
+      "repeats": true,
+      "text": "Medicamento em uso",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [
+            {"url": "definition", "valueCanonical": "http://hl7.org/fhir/StructureDefinition/MedicationStatement"}
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtractValue",
+          "extension": [
+            {"url": "definition", "valueString": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.subject"},
+            {"url": "expression", "valueExpression": {"language": "text/fhirpath", "expression": "%resource.subject"}}
+          ]
+        }
+      ],
+      "item": [
+        {
+          "linkId": "med-status",
+          "type": "choice",
+          "text": "Status do uso",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.status",
+          "answerOption": [
+            {"valueCoding": {"system": "http://hl7.org/fhir/CodeSystem/medication-statement-status", "code": "active", "display": "Active"}},
+            {"valueCoding": {"system": "http://hl7.org/fhir/CodeSystem/medication-statement-status", "code": "completed", "display": "Completed"}},
+            {"valueCoding": {"system": "http://hl7.org/fhir/CodeSystem/medication-statement-status", "code": "stopped", "display": "Stopped"}}
+          ]
+        },
+        {
+          "linkId": "med-name",
+          "type": "choice",
+          "text": "Qual medicamento?",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.medicationCodeableConcept",
+          "answerValueSet": "http://fhir-chat-orca.dev/fhir/ValueSet/q3-medications|1.0"
+        },
+        {
+          "linkId": "med-dose-value",
+          "type": "decimal",
+          "text": "Dose (valor)",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.dosage.doseAndRate.doseQuantity.value"
+        },
+        {
+          "linkId": "med-dose-unit",
+          "type": "string",
+          "text": "Dose (unidade)",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.dosage.doseAndRate.doseQuantity.unit"
+        },
+        {
+          "linkId": "med-start",
+          "type": "date",
+          "text": "Desde quando?",
+          "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.effectivePeriod.start"
+        },
+        {
+          "linkId": "med-end",
+          "type": "date",
+          "text": "Até quando (se já parou)?",
+          "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.effectivePeriod.end"
+        }
+      ]
+    }
+  ]
+}

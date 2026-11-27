@@ -1,0 +1,317 @@
+{
+  "session_id": "smoke-D-70b1cd3e",
+  "status": "submitted_to_hapi",
+  "validation_mode": "permissive",
+  "validator": {
+    "validation_source": "hapi-$validate",
+    "endpoint": "http://localhost:9099/fhir",
+    "software_name": "HAPI FHIR Server",
+    "software_version": "8.10.0",
+    "fhir_version": "4.0.1"
+  },
+  "validation": [
+    {
+      "resource_type": "QuestionnaireResponse",
+      "profile": null,
+      "validation_source": "hapi-$validate",
+      "mode": null,
+      "execution_status": "completed",
+      "conformance_status": "valid",
+      "reason": null,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "processing",
+          "details_text": null,
+          "details_codings": [
+            {
+              "system": "http://hl7.org/fhir/java-core-messageId",
+              "code": "TERMINOLOGY_TX_SYSTEM_NO_CODE",
+              "display": null
+            }
+          ],
+          "diagnostics": "A code with no system has no defined meaning, and it cannot be validated. A system should be provided",
+          "expression": [
+            "QuestionnaireResponse.item[2].answer[0].value.ofType(Coding)"
+          ],
+          "location": [
+            "QuestionnaireResponse.item[2].answer[0].value.ofType(Coding)",
+            "Line[1] Col[488]"
+          ]
+        },
+        {
+          "severity": "warning",
+          "code": "processing",
+          "details_text": null,
+          "details_codings": [
+            {
+              "system": "http://hl7.org/fhir/java-core-messageId",
+              "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+              "display": null
+            }
+          ],
+          "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "expression": [
+            "QuestionnaireResponse"
+          ],
+          "location": [
+            "QuestionnaireResponse",
+            "Line[1] Col[493]"
+          ]
+        },
+        {
+          "severity": "information",
+          "code": "processing",
+          "details_text": null,
+          "details_codings": [
+            {
+              "system": "http://hl7.org/fhir/java-core-messageId",
+              "code": "Questionnaire_QR_Q_NotFound",
+              "display": null
+            }
+          ],
+          "diagnostics": "The questionnaire 'http://example.org/fhir/Questionnaire/rastreio-smoke-legacy|1.0' could not be resolved, so no validation can be performed against the base questionnaire",
+          "expression": [
+            "QuestionnaireResponse"
+          ],
+          "location": [
+            "QuestionnaireResponse",
+            "Line[1] Col[143]"
+          ]
+        }
+      ],
+      "raw_operation_outcome": {
+        "resourceType": "OperationOutcome",
+        "issue": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+                "valueInteger": 1
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+                "valueInteger": 488
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueString": "TERMINOLOGY_TX_SYSTEM_NO_CODE"
+              }
+            ],
+            "severity": "warning",
+            "code": "processing",
+            "details": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/java-core-messageId",
+                  "code": "TERMINOLOGY_TX_SYSTEM_NO_CODE"
+                }
+              ]
+            },
+            "diagnostics": "A code with no system has no defined meaning, and it cannot be validated. A system should be provided",
+            "location": [
+              "QuestionnaireResponse.item[2].answer[0].value.ofType(Coding)",
+              "Line[1] Col[488]"
+            ],
+            "expression": [
+              "QuestionnaireResponse.item[2].answer[0].value.ofType(Coding)"
+            ]
+          },
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+                "valueInteger": 1
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+                "valueInteger": 493
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueString": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+              }
+            ],
+            "severity": "warning",
+            "code": "processing",
+            "details": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/java-core-messageId",
+                  "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+                }
+              ]
+            },
+            "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+            "location": [
+              "QuestionnaireResponse",
+              "Line[1] Col[493]"
+            ],
+            "expression": [
+              "QuestionnaireResponse"
+            ]
+          },
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+                "valueInteger": 1
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+                "valueInteger": 143
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueString": "Questionnaire_QR_Q_NotFound"
+              }
+            ],
+            "severity": "information",
+            "code": "processing",
+            "details": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/java-core-messageId",
+                  "code": "Questionnaire_QR_Q_NotFound"
+                }
+              ]
+            },
+            "diagnostics": "The questionnaire 'http://example.org/fhir/Questionnaire/rastreio-smoke-legacy|1.0' could not be resolved, so no validation can be performed against the base questionnaire",
+            "location": [
+              "QuestionnaireResponse",
+              "Line[1] Col[143]"
+            ],
+            "expression": [
+              "QuestionnaireResponse"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 35.653357044793665
+    },
+    {
+      "resource_type": "Patient",
+      "profile": null,
+      "validation_source": "hapi-$validate",
+      "mode": null,
+      "execution_status": "completed",
+      "conformance_status": "valid",
+      "reason": null,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "processing",
+          "details_text": null,
+          "details_codings": [
+            {
+              "system": "http://hl7.org/fhir/java-core-messageId",
+              "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+              "display": null
+            }
+          ],
+          "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "expression": [
+            "Patient"
+          ],
+          "location": [
+            "Patient",
+            "Line[1] Col[100]"
+          ]
+        }
+      ],
+      "raw_operation_outcome": {
+        "resourceType": "OperationOutcome",
+        "issue": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+                "valueInteger": 1
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+                "valueInteger": 100
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+                "valueString": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+              }
+            ],
+            "severity": "warning",
+            "code": "processing",
+            "details": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/java-core-messageId",
+                  "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+                }
+              ]
+            },
+            "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+            "location": [
+              "Patient",
+              "Line[1] Col[100]"
+            ],
+            "expression": [
+              "Patient"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 32.67034899909049
+    }
+  ],
+  "terminology_validation": [],
+  "created_resources": [
+    {
+      "resourceType": "QuestionnaireResponse",
+      "id": "1009"
+    },
+    {
+      "resourceType": "Patient",
+      "id": "1010"
+    }
+  ],
+  "trace": [
+    {
+      "slot_id": "Patient.name.text",
+      "definition": null,
+      "resource_type": "Patient",
+      "path": "name.text",
+      "used_fallback": true,
+      "element_id": null,
+      "verified": false,
+      "source": null,
+      "extraction_group_path": [],
+      "structure_definition_url": null,
+      "extraction_semantics": "legacy-definition-guided"
+    },
+    {
+      "slot_id": "Patient.birthDate",
+      "definition": null,
+      "resource_type": "Patient",
+      "path": "birthDate",
+      "used_fallback": true,
+      "element_id": null,
+      "verified": false,
+      "source": null,
+      "extraction_group_path": [],
+      "structure_definition_url": null,
+      "extraction_semantics": "legacy-definition-guided"
+    },
+    {
+      "slot_id": "Patient.gender",
+      "definition": null,
+      "resource_type": "Patient",
+      "path": "gender",
+      "used_fallback": true,
+      "element_id": null,
+      "verified": false,
+      "source": null,
+      "extraction_group_path": [],
+      "structure_definition_url": null,
+      "extraction_semantics": "legacy-definition-guided"
+    }
+  ],
+  "hapi_endpoint": "http://localhost:9099/fhir"
+}

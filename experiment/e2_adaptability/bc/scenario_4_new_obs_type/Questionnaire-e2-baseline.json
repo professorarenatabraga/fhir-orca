@@ -1,0 +1,183 @@
+{
+  "resourceType": "Questionnaire",
+  "url": "http://fhir-chat-orca.dev/fhir/Questionnaire/e2-adaptability-baseline",
+  "version": "1.0",
+  "status": "active",
+  "title": "E2 — Triagem respiratória (baseline de adaptabilidade)",
+  "subjectType": [
+    "Patient"
+  ],
+  "item": [
+    {
+      "linkId": "cough-present",
+      "type": "group",
+      "text": "Presença de tosse",
+      "item": [
+        {
+          "linkId": "cough-present-code",
+          "type": "string",
+          "text": "Código",
+          "initial": [
+            {
+              "valueString": "Presença de tosse"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text"
+        },
+        {
+          "linkId": "cough-present-value",
+          "type": "boolean",
+          "text": "Paciente apresenta tosse?",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueBoolean"
+        },
+        {
+          "linkId": "cough-present-status",
+          "type": "choice",
+          "text": "Status",
+          "required": true,
+          "initial": [
+            {
+              "valueString": "final"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+          "answerOption": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [
+            {
+              "url": "definition",
+              "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Observation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "primary-diagnosis",
+      "type": "group",
+      "text": "Diagnóstico respiratório primário",
+      "item": [
+        {
+          "linkId": "primary-diagnosis-code",
+          "type": "string",
+          "text": "Código",
+          "initial": [
+            {
+              "valueString": "Diagnóstico respiratório primário"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text"
+        },
+        {
+          "linkId": "primary-diagnosis-value",
+          "type": "choice",
+          "text": "Diagnóstico",
+          "required": true,
+          "answerValueSet": "http://fhir-chat-orca.dev/fhir/ValueSet/e2-diagnosis|1.0",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueCodeableConcept"
+        },
+        {
+          "linkId": "primary-diagnosis-status",
+          "type": "choice",
+          "text": "Status",
+          "required": true,
+          "initial": [
+            {
+              "valueString": "final"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+          "answerOption": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [
+            {
+              "url": "definition",
+              "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Observation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "oxygen-saturation",
+      "type": "group",
+      "text": "Saturação de oxigênio",
+      "item": [
+        {
+          "linkId": "oxygen-saturation-code",
+          "type": "string",
+          "text": "Código",
+          "initial": [
+            {
+              "valueString": "Saturação de oxigênio"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text"
+        },
+        {
+          "linkId": "oxygen-saturation-value",
+          "type": "decimal",
+          "text": "SpO2 (%)",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.value"
+        },
+        {
+          "linkId": "oxygen-saturation-unit",
+          "type": "string",
+          "text": "Unidade",
+          "initial": [
+            {
+              "valueString": "%"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.unit"
+        },
+        {
+          "linkId": "oxygen-saturation-status",
+          "type": "choice",
+          "text": "Status",
+          "required": true,
+          "initial": [
+            {
+              "valueString": "final"
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+          "answerOption": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [
+            {
+              "url": "definition",
+              "valueCanonical": "http://hl7.org/fhir/StructureDefinition/Observation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

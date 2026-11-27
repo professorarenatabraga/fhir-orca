@@ -1,0 +1,160 @@
+{
+  "generated_at_utc": "2026-08-28T14:58:25.643400+00:00",
+  "baseline": {
+    "app_commit": "4efca84f9e0fdaca2530305801c4c5c23329c303",
+    "app_commit_short": "4efca84",
+    "baseline_tag": "research-baseline-v5",
+    "app_tree_identical_to_tag": true
+  },
+  "protocol": {
+    "document": "EXPERIMENT_PROTOCOL.md",
+    "repetitions_per_case_per_condition": 5
+  },
+  "models": {
+    "openai": {
+      "provider": "openai",
+      "requested_model": "gpt-4o-mini"
+    },
+    "gemini": {
+      "provider": "gemini",
+      "requested_model": "gemini-3.6-flash"
+    }
+  },
+  "execution_config": {
+    "temperature": 0.0,
+    "seed": 1,
+    "max_retries": 2,
+    "timeout_seconds": 60.0,
+    "retry_backoff_base_seconds": 2.0,
+    "retry_backoff_max_seconds": 60.0,
+    "prompt_version": "pilot-1",
+    "requests_per_minute": {
+      "openai": null,
+      "gemini": 15.0
+    }
+  },
+  "prompt_source_hashes": {
+    "experiment/executor/narrative_extractor.py": "68a0d98598c789d0736007c18163bf8e3f7a75723619d0a75925b56b764e43b7",
+    "experiment/executor/direct_fhir.py": "dfa632c44ca55de0de5de265f636e30917ace428248e381c1bc1be6ce84e28f7"
+  },
+  "validators": {
+    "external_structural_hl7_validator_cli": {
+      "name": "HL7 FHIR Validator CLI",
+      "artifact": "validator_cli.jar",
+      "source_repo": "hapifhir/org.hl7.fhir.core",
+      "release_tag": "6.10.2",
+      "download_url": "https://github.com/hapifhir/org.hl7.fhir.core/releases/download/6.10.2/validator_cli.jar",
+      "sha256": "a3addadfa18dfa23146a0a243b6ede68eaad92157a5407738c468bb3d7e4ccd6",
+      "size_bytes": 187697077,
+      "recorded_on": "2026-08-25",
+      "fhir_version_validated_against": "4.0.1",
+      "ig_packages_pinned": [
+        "hl7.terminology#7.3.0",
+        "hl7.fhir.uv.extensions#5.3.0"
+      ],
+      "notes": "Pin this EXACT release_tag/sha256, never resolve 'latest' (EXPERIMENT_PROTOCOL.md §5.7a freeze list). Verified live in Phase E-eval: -no-http-access blocks network access but the validator still resolves companion package VERSIONS from whatever is already in the local FHIR package cache ('latest version found locally') unless -ig <package>#<version> pins them explicitly, which is why ig_packages_pinned above must be passed via HL7ValidatorConfig.ig_packages, not left to cache resolution."
+    },
+    "internal_hapi_gate_condition_c": {
+      "base_url_env": "HAPI_BASE",
+      "software": {
+        "name": "HAPI FHIR Server",
+        "version": "8.10.0"
+      },
+      "fhirVersion": "4.0.1",
+      "docker_image_id": "sha256:55213612779ab3eeec919226b7bad378f0061ade823393a61d7dd46dd5087a3d"
+    },
+    "external_terminology_isolated_instance": {
+      "base_url_env": "TX_EVAL_BASE",
+      "software": {
+        "name": "HAPI FHIR Server",
+        "version": "8.10.0"
+      },
+      "fhirVersion": "4.0.1",
+      "docker_image_id": "sha256:55213612779ab3eeec919226b7bad378f0061ade823393a61d7dd46dd5087a3d"
+    }
+  },
+  "pilot_dataset": {
+    "root": "experiment/pilot_dataset",
+    "case_counts": {
+      "q1_oral_cancer_risk": 8,
+      "q2_vital_signs": 8,
+      "q3_medication_history": 8
+    },
+    "total_cases": 24,
+    "aggregate_sha256": "162ffdb568fa8a92ca46b499ca5900e9ea523f59f30f2328a001e30118a0fe7f",
+    "per_file_sha256": {
+      "q1_oral_cancer_risk/case-101-explicit/ground_truth.json": "f2cf54f73d6e10d15aa4ff5be5330a55a4c2ab55c4dcd2922bccb8f33ae0c089",
+      "q1_oral_cancer_risk/case-101-explicit/narrative.txt": "f24ad7b3da44c3bf8277e7f73035d40e56cb2fe7f7ebbfdfff79f6dce8aa7ac2",
+      "q1_oral_cancer_risk/case-101-explicit/questionnaire_response.json": "1ac1fc22afd5bd641cd878ea3f68b5e8ca11cf95421f991812a0fb79d5ea934c",
+      "q1_oral_cancer_risk/case-102-colloquial/ground_truth.json": "d4a8d0a260b1d97c5f5b499420d19cae9ba5ed1f01b47a00503d309744caae9d",
+      "q1_oral_cancer_risk/case-102-colloquial/narrative.txt": "5d144fef47ad277ac9950dfee750057258e7d74d36b47b760ddb31860ef1650c",
+      "q1_oral_cancer_risk/case-102-colloquial/questionnaire_response.json": "ce98b65b295d275f9943230d05fa044ad3128a3f44078b2780d0ef0939b0e2af",
+      "q1_oral_cancer_risk/case-103-temporal/ground_truth.json": "5b1d8c98fbb1f742f26c8ca28f85ce89b24e935a85538486fda16d119275b8cf",
+      "q1_oral_cancer_risk/case-103-temporal/narrative.txt": "dcd09d01add2c5240806bfb10c6992622a66d2307e965f0f56e6470ab8a2065f",
+      "q1_oral_cancer_risk/case-103-temporal/questionnaire_response.json": "634f2b1aff15bb63f2b0e40d0864bbc300230d076ad985b4c6f6c432f0d33a01",
+      "q1_oral_cancer_risk/case-104-negation/ground_truth.json": "9716f04747044d52a94a89cb623a6644aee77df6336ff0420c10a252ad5290df",
+      "q1_oral_cancer_risk/case-104-negation/narrative.txt": "309e6ef68baead2a0971529306c074e55baf3a3095ad3cd9bdbe4b30e0bca838",
+      "q1_oral_cancer_risk/case-104-negation/questionnaire_response.json": "c57e2684992475f86fbc436f85e186f1a8db76ef002310bf601b630f5e6bcd36",
+      "q1_oral_cancer_risk/case-105-self-correction/ground_truth.json": "560148e38e124145ec248a850ae828a3fdd8ee03dca6841e64147c897d637227",
+      "q1_oral_cancer_risk/case-105-self-correction/narrative.txt": "a9f2dbe903e5df54491c9c4e820d90fc598b1799c01421014c1997fdf26c4ed9",
+      "q1_oral_cancer_risk/case-105-self-correction/questionnaire_response.json": "b37a5b0f4a50b8dd3ae2d02f16984b7849af2117a3150d06f7de5e6c61ddebcc",
+      "q1_oral_cancer_risk/case-106-absent/ground_truth.json": "7dacdc956295d59fb87a5cd9d5a7374f440876ad55a1449089758bd0306a7b48",
+      "q1_oral_cancer_risk/case-106-absent/narrative.txt": "59ac3b14f0712e52ab4df5ad83eb79d006da38cd23396efc4be893606491c3ea",
+      "q1_oral_cancer_risk/case-106-absent/questionnaire_response.json": "926f0b48313b65f7bc20a4f6fdd1c26f976ea334ca7a020f8bce1513e1c9e4a6",
+      "q1_oral_cancer_risk/case-107-uncertain/ground_truth.json": "a87ad7290547873aced3242d6dbbcd3175db9a979f6258c34cd2ecd1f1b9259f",
+      "q1_oral_cancer_risk/case-107-uncertain/narrative.txt": "48c4a3f6933bf38f06e7978cc642c4be8bc16598db656cbe1a9e29c9a2655aea",
+      "q1_oral_cancer_risk/case-107-uncertain/questionnaire_response.json": "ca6cc183a2d69e22dd64cf2c7f54682c56caa0f6efcbc122132b15f5ddced9e5",
+      "q1_oral_cancer_risk/case-108-noisy/ground_truth.json": "99ad3f1244f942564538027f1b4086f78b7ee4860e4ce1b564ce030e8c606d5d",
+      "q1_oral_cancer_risk/case-108-noisy/narrative.txt": "e5f38673066d10322c7ee711fe7e6478d5c89938ff46fad454d1fdb4318f3b4b",
+      "q1_oral_cancer_risk/case-108-noisy/questionnaire_response.json": "cda87da470d528b6740aee2c3207e6eaf847ecafd343ab341989b317b15b7f16",
+      "q2_vital_signs/case-101-explicit/ground_truth.json": "7446992f8d771e4c38d65e574a60bed840806408f362798e9309ead0e50e27fd",
+      "q2_vital_signs/case-101-explicit/narrative.txt": "374e2b498e7a771c0d471826fb15abc65f2ac56fb451cc73fb12b2bafe32b66b",
+      "q2_vital_signs/case-101-explicit/questionnaire_response.json": "2776c3a57e5a6c874b5a278c8ac8391334edac6c6826ddfc17a27f6446811484",
+      "q2_vital_signs/case-102-colloquial/ground_truth.json": "e642480dbcdad1737a583767b29520953fc317017539ca7044e371a80051096d",
+      "q2_vital_signs/case-102-colloquial/narrative.txt": "c37b23f7fdaf209ba194491de712900666057309175cac9ebf70792ef24c4e6b",
+      "q2_vital_signs/case-102-colloquial/questionnaire_response.json": "589be7f1e8afeb29ad2d8e924af4a44a083a1cdc8fcfb7a80c20f28820927ac1",
+      "q2_vital_signs/case-103-temporal/ground_truth.json": "742996bc2c29a48dd91c47f3d52b881d3c7a4e034936ac6cee8726143530f658",
+      "q2_vital_signs/case-103-temporal/narrative.txt": "ed10e673f7ec16778e4bc425c512f5036b157d4fb6dcb2f7d05b0ee180e559e5",
+      "q2_vital_signs/case-103-temporal/questionnaire_response.json": "88e833392c50e4cc64144de49950b0a730c2d4df87dc3f6c5dc5b814c3dfc981",
+      "q2_vital_signs/case-104-negation/ground_truth.json": "12cffba2da37b4d3fee1a969786176de30473f4428413c1933b92678efe6e61c",
+      "q2_vital_signs/case-104-negation/narrative.txt": "6d694bf371a4fbe903ab938efd30002f39ff16f95e9fd471fcdd3b4a981a7ae8",
+      "q2_vital_signs/case-104-negation/questionnaire_response.json": "26114963c043e068ccc02352986683e38e9f41f5335c48330c22e76800e32f35",
+      "q2_vital_signs/case-105-self-correction/ground_truth.json": "c244aa6bd4f7cec8afebfdeff0ae02f834a554d298bd8c19aca3fe5e4155b68a",
+      "q2_vital_signs/case-105-self-correction/narrative.txt": "d133f79cdade122ef61cc05f14de86553a0b2c35e7c989d5754ac8d8ad4c33c9",
+      "q2_vital_signs/case-105-self-correction/questionnaire_response.json": "cc886fd0b20d6ef6df4055e022718cd8dc56e2aaf5fa05c5d6f95441529a95aa",
+      "q2_vital_signs/case-106-absent/ground_truth.json": "0ebcf9cb76c46e85225afccce94fd09c28228f53a1f053335a320205c770ef53",
+      "q2_vital_signs/case-106-absent/narrative.txt": "8ed42717ff534b9a76bf485421332ae078c1a9436ba4fb6b31b0715fb634f4f6",
+      "q2_vital_signs/case-106-absent/questionnaire_response.json": "9058a99228bba46f5d55924bc440f32762ccd35f4e23ab9721208bb4a7a30528",
+      "q2_vital_signs/case-107-uncertain/ground_truth.json": "15118420197f8120b42c51358aca0fafc2d8a63be4d98fbd5be0b6bd6e9aad3a",
+      "q2_vital_signs/case-107-uncertain/narrative.txt": "7ab33982c1c65c0a3021365be4108589e5f151e136ff3fb64f785718f5aaffaa",
+      "q2_vital_signs/case-107-uncertain/questionnaire_response.json": "3fa6f26ca4fa2dc7dca219fe59a31dc5689a151f50393cf047802ce04a7a6903",
+      "q2_vital_signs/case-108-noisy/ground_truth.json": "8d653aabf23b983cf40a3e8e186fd5a21c78732aa91f2d592890efdc1ca4cc33",
+      "q2_vital_signs/case-108-noisy/narrative.txt": "3d1d20a4c658c839597c05a5b00abc79edbac95bb3f1a792d19c98beaa3bcefb",
+      "q2_vital_signs/case-108-noisy/questionnaire_response.json": "b5f459301b85f079c20764c3cc5294d94e631c0a2b4a5054543e327c8a9cd272",
+      "q3_medication_history/case-101-explicit/ground_truth.json": "724a6b0df33783029115a7241f448bec076bc8086762cf6aea476debd48e33c0",
+      "q3_medication_history/case-101-explicit/narrative.txt": "d888b1b062990f514bf932e7135b1524d11738d75a23b71096d1b4881637b8dd",
+      "q3_medication_history/case-101-explicit/questionnaire_response.json": "f10b8a62cab3c410e573f6026b0379d2ba2f5122174f1805188d91a020a1cb79",
+      "q3_medication_history/case-102-colloquial/ground_truth.json": "df19dd7b051c489a9f6b637d766e858ece006ceac2ec808b3ccb9aa60961846d",
+      "q3_medication_history/case-102-colloquial/narrative.txt": "2594e94d4ad384fcd84a8669e7df94d464c88bbf3d84d5193a0ffa085bf3d443",
+      "q3_medication_history/case-102-colloquial/questionnaire_response.json": "d51b1a63d8f96c9c3d3fd9f92aa59fbd7fc287536f531a59edc3a67fe2a3e82f",
+      "q3_medication_history/case-103-temporal/ground_truth.json": "6771a86e17637ace1af1293940ce488f8dad7387ff8e6df4f1d4800efc647ad8",
+      "q3_medication_history/case-103-temporal/narrative.txt": "d37a923bbdddecd103d92f098df1c1c1087f1afdf85db7d57688a18a2be655f4",
+      "q3_medication_history/case-103-temporal/questionnaire_response.json": "9d998efdcb3a70ca581a04d249e96026f4dd97f6a63ed7097f7e010df52efcae",
+      "q3_medication_history/case-104-negation/ground_truth.json": "7e716e8b75f8a329e66b8ab7fc7f93ff4af0c4196418e7a8ed37cd5f8a8a8a2e",
+      "q3_medication_history/case-104-negation/narrative.txt": "02e522c3af7e1cb4e078992a86031a69d265116284880869ada4e5711bdb5531",
+      "q3_medication_history/case-104-negation/questionnaire_response.json": "61199afb0caeddf059fb934ba3dd31d00b87e04aea76fbeae11ce1d1563eab81",
+      "q3_medication_history/case-105-self-correction/ground_truth.json": "5e0ddc29eb18b2f728d5966c2ce0d9dcccd0029874f9832d835585c06d72ef32",
+      "q3_medication_history/case-105-self-correction/narrative.txt": "de54a314d9ed81a930c6853e6ab8ffbe283dabb4d3f8e2b0372caf81e63b5597",
+      "q3_medication_history/case-105-self-correction/questionnaire_response.json": "bf206bd4167c13b7ca4d599d3568c90a573fe37715300d3f86936992f0ded81a",
+      "q3_medication_history/case-106-absent/ground_truth.json": "501be914e02788d1cdb9e1f1ca581120159e1435871820ad7270d75a858a3856",
+      "q3_medication_history/case-106-absent/narrative.txt": "6d19aa51afa8a55da86f3791de2d7d6a3b45058f0815a7c8a5da2208d0cf7e62",
+      "q3_medication_history/case-106-absent/questionnaire_response.json": "91727f4b5a6144ad03f8c51b6f4a32c9a9434ea9d2c542218d66072088f831c0",
+      "q3_medication_history/case-107-uncertain/ground_truth.json": "d3c96d4c2caf3d5f5417fb49e14f728dfbb71eafb3b1375ce9b84c2af21531c6",
+      "q3_medication_history/case-107-uncertain/narrative.txt": "ae010704abc1bd737cdce92b06e5552bd836bbea8356c631450a2f97715c588b",
+      "q3_medication_history/case-107-uncertain/questionnaire_response.json": "59e4e02cae3a0cc273340860d5048128086c511a22234af180f1b89b2aa84f9a",
+      "q3_medication_history/case-108-noisy/ground_truth.json": "af2b95c2b6d923b813abeee1914d93b80e8586e42bbfd7d8f9a5f6670c4ccfb9",
+      "q3_medication_history/case-108-noisy/narrative.txt": "15cdbf1d3217ff3548bc16cd6f5fb3a9d995784e1c9963261152bfbaa6216848",
+      "q3_medication_history/case-108-noisy/questionnaire_response.json": "d428e5c5ec1058292b56d8541654aa75b2e71da90db3b68b286561cf479850d7"
+    }
+  }
+}

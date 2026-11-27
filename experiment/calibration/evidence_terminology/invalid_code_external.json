@@ -1,0 +1,19 @@
+{
+  "execution_status": "completed",
+  "conformance_status": "invalid",
+  "recommended_display": null,
+  "reason": null,
+  "raw_output": {
+    "resourceType": "Parameters",
+    "parameter": [
+      {
+        "name": "result",
+        "valueBoolean": false
+      },
+      {
+        "name": "message",
+        "valueString": "Unknown code 'http://example.org/fhir/CodeSystem/yes-no-smoke#maybe' for in-memory expansion of ValueSet 'http://example.org/fhir/ValueSet/tobacco-yes-no-smoke'"
+      }
+    ]
+  }
+}

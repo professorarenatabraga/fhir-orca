@@ -1,0 +1,97 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q1-101",
+        "name": [
+          {
+            "text": "Renata Duarte Pires"
+          }
+        ],
+        "birthDate": "1970-09-12",
+        "gender": "female"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-101"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Tempo de tabagismo (anos)"
+        },
+        "valueInteger": 25,
+        "subject": {
+          "reference": "Patient/q1-101"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-101"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-101"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Duração da lesão bucal (semanas)"
+        },
+        "valueInteger": 6,
+        "subject": {
+          "reference": "Patient/q1-101"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Histórico familiar de câncer de boca"
+        },
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-101"
+        }
+      }
+    }
+  ]
+}

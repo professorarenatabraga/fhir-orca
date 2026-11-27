@@ -1,0 +1,33 @@
+{
+  "resourceType": "Patient",
+  "id": "1002",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2026-08-25T16:18:25.009+00:00"
+  },
+  "extension": [
+    {
+      "url": "http://example.org/fhir/StructureDefinition/data-consent-smoke",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://example.org/fhir/StructureDefinition/tobacco-use-smoke",
+      "valueCoding": {
+        "system": "http://example.org/fhir/CodeSystem/yes-no-smoke",
+        "code": "yes",
+        "display": "Sim"
+      }
+    },
+    {
+      "url": "http://example.org/fhir/StructureDefinition/tobacco-years-smoke",
+      "valueInteger": 12
+    }
+  ],
+  "name": [
+    {
+      "text": "Maria da Silva Teste"
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1985-04-12"
+}

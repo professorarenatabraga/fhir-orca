@@ -1,0 +1,13 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [ {
+    "name": "result",
+    "valueBoolean": true
+  }, {
+    "name": "display",
+    "valueString": "Sim"
+  }, {
+    "name": "sourceDetails",
+    "valueString": "Code was validated against in-memory expansion of ValueSet: http://example.org/fhir/ValueSet/yes-no-probe"
+  } ]
+}

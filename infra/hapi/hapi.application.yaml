@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://orcadb:5432/${HAPI_DB_NAME}
+    username: ${HAPI_DB_USER}
+    password: ${HAPI_DB_PASS}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: hapi
+
+# Configurações adicionais do HAPI
+hapi:
+  fhir:
+    version: R4
+    server:
+      path: /fhir/*
+    rest:
+      server_name: HAPI FHIR Server
+      server_version: 8.4.0

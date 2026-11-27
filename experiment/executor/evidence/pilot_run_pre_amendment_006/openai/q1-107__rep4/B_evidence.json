@@ -1,0 +1,245 @@
+{
+  "trace": [
+    {
+      "slot_id": "patient-name",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.name.text",
+      "resource_type": "Patient",
+      "path": "name.text",
+      "used_fallback": false,
+      "element_id": "Patient.name",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [],
+      "occurrence_key": [],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Patient",
+      "extraction_semantics": "legacy-definition-guided"
+    },
+    {
+      "slot_id": "tobacco-use-code",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "resource_type": "Observation",
+      "path": "code.text",
+      "used_fallback": false,
+      "element_id": "Observation.code",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "tobacco-use"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "tobacco-use-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "resource_type": "Observation",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "Observation.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "tobacco-use"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "tobacco-years-code",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "resource_type": "Observation",
+      "path": "code.text",
+      "used_fallback": false,
+      "element_id": "Observation.code",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "tobacco-years"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "tobacco-years-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "resource_type": "Observation",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "Observation.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "tobacco-years"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "alcohol-use-code",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "resource_type": "Observation",
+      "path": "code.text",
+      "used_fallback": false,
+      "element_id": "Observation.code",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "alcohol-use"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "alcohol-use-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "resource_type": "Observation",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "Observation.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "alcohol-use"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "oral-lesion-code",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "resource_type": "Observation",
+      "path": "code.text",
+      "used_fallback": false,
+      "element_id": "Observation.code",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "oral-lesion"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "oral-lesion-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "resource_type": "Observation",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "Observation.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "oral-lesion"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "lesion-duration-code",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "resource_type": "Observation",
+      "path": "code.text",
+      "used_fallback": false,
+      "element_id": "Observation.code",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "lesion-duration"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "lesion-duration-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "resource_type": "Observation",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "Observation.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "lesion-duration"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "family-history-code",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "resource_type": "Observation",
+      "path": "code.text",
+      "used_fallback": false,
+      "element_id": "Observation.code",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "family-history"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "family-history-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "resource_type": "Observation",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "Observation.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "family-history"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    }
+  ],
+  "candidate_id": "q1-107__openai__gpt-4o-mini__BC",
+  "pre_gate_hash": "5b62a974d29abc15a6b86ccaad632a8deaa3f3608f3449d4e95f42dac70e2b40",
+  "external_structural": [],
+  "external_terminology": [],
+  "element_score_records": [
+    {
+      "element_id": "patient-name",
+      "element_type": "text",
+      "verdict": "true_positive"
+    }
+  ]
+}

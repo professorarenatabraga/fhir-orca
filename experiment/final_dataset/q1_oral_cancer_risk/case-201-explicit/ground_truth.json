@@ -1,0 +1,71 @@
+{
+  "case_id": "q1-201",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q1-oral-cancer-risk|1.0",
+  "stratum": "explicit",
+  "language": "pt-BR",
+  "elements": [
+    {
+      "element_id": "patient-name",
+      "element_type": "text",
+      "value": "Patricia Alves Monteiro",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "patient-birthdate",
+      "element_type": "date",
+      "value": "1968-03-14",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "patient-gender",
+      "element_type": "text",
+      "value": "female",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "tobacco-use",
+      "element_type": "boolean",
+      "value": true,
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "tobacco-years",
+      "element_type": "numeric",
+      "value": 30,
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "alcohol-use",
+      "element_type": "boolean",
+      "value": false,
+      "state": "explicit-negation",
+      "expected_absent": false
+    },
+    {
+      "element_id": "oral-lesion-present",
+      "element_type": "boolean",
+      "value": true,
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "lesion-duration-weeks",
+      "element_type": "numeric",
+      "value": 4,
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "family-history-oral-cancer",
+      "element_type": "boolean",
+      "value": false,
+      "state": "explicit-negation",
+      "expected_absent": false
+    }
+  ]
+}

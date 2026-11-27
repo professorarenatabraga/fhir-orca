@@ -1,0 +1,10 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [ {
+    "name": "result",
+    "valueBoolean": false
+  }, {
+    "name": "message",
+    "valueString": "Unknown code 'http://example.org/fhir/CodeSystem/yes-no-probe#maybe' for in-memory expansion of ValueSet 'http://example.org/fhir/ValueSet/yes-no-probe'"
+  } ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "HL7 FHIR Validator CLI",
+  "artifact": "validator_cli.jar",
+  "source_repo": "hapifhir/org.hl7.fhir.core",
+  "release_tag": "6.10.2",
+  "download_url": "https://github.com/hapifhir/org.hl7.fhir.core/releases/download/6.10.2/validator_cli.jar",
+  "sha256": "a3addadfa18dfa23146a0a243b6ede68eaad92157a5407738c468bb3d7e4ccd6",
+  "size_bytes": 187697077,
+  "recorded_on": "2026-08-25",
+  "fhir_version_validated_against": "4.0.1",
+  "ig_packages_pinned": [
+    "hl7.terminology#7.3.0",
+    "hl7.fhir.uv.extensions#5.3.0"
+  ],
+  "notes": "Pin this EXACT release_tag/sha256, never resolve 'latest' (EXPERIMENT_PROTOCOL.md §5.7a freeze list). Verified live in Phase E-eval: -no-http-access blocks network access but the validator still resolves companion package VERSIONS from whatever is already in the local FHIR package cache ('latest version found locally') unless -ig <package>#<version> pins them explicitly, which is why ig_packages_pinned above must be passed via HL7ValidatorConfig.ig_packages, not left to cache resolution."
+}

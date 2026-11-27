@@ -1,0 +1,77 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Priscila Amaral Duarte"
+          }
+        ],
+        "birthDate": "1978-04-11"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "valueBoolean": true,
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Tempo de tabagismo (anos)"
+        },
+        "valueInteger": 20,
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "valueBoolean": true,
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "valueBoolean": true,
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Duração da lesão bucal (semanas)"
+        },
+        "valueInteger": 5,
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Histórico familiar de câncer de boca"
+        },
+        "valueBoolean": false,
+        "status": "final"
+      }
+    }
+  ]
+}

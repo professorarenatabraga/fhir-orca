@@ -1,0 +1,23 @@
+{
+  "execution_status": "completed",
+  "conformance_status": "valid",
+  "recommended_display": "Sim",
+  "reason": null,
+  "raw_output": {
+    "resourceType": "Parameters",
+    "parameter": [
+      {
+        "name": "result",
+        "valueBoolean": true
+      },
+      {
+        "name": "display",
+        "valueString": "Sim"
+      },
+      {
+        "name": "sourceDetails",
+        "valueString": "Code was validated against in-memory expansion of ValueSet: http://example.org/fhir/ValueSet/tobacco-yes-no-smoke"
+      }
+    ]
+  }
+}

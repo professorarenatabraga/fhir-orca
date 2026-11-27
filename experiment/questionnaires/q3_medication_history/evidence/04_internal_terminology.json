@@ -1,0 +1,68 @@
+[
+  {
+    "value_set_url": "http://fhir-chat-orca.dev/fhir/ValueSet/q3-medications|1.0",
+    "value_set_version": null,
+    "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+    "code": "losartan",
+    "submitted_display": "Losartana",
+    "execution_status": "completed",
+    "conformance_status": "valid",
+    "reason": null,
+    "server_result": true,
+    "recommended_display": "Losartana",
+    "display_matches": true,
+    "message": null,
+    "validation_source": "terminology-server-$validate-code",
+    "raw_response": {
+      "resourceType": "Parameters",
+      "parameter": [
+        {
+          "name": "result",
+          "valueBoolean": true
+        },
+        {
+          "name": "display",
+          "valueString": "Losartana"
+        },
+        {
+          "name": "sourceDetails",
+          "valueString": "Code validation occurred using a ValueSet expansion that was pre-calculated at 2026-08-28T12:22:30.018+00:00"
+        }
+      ]
+    },
+    "duration_ms": 29.41652201116085
+  },
+  {
+    "value_set_url": "http://fhir-chat-orca.dev/fhir/ValueSet/q3-medications|1.0",
+    "value_set_version": null,
+    "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+    "code": "metformin",
+    "submitted_display": "Metformina",
+    "execution_status": "completed",
+    "conformance_status": "valid",
+    "reason": null,
+    "server_result": true,
+    "recommended_display": "Metformina",
+    "display_matches": true,
+    "message": null,
+    "validation_source": "terminology-server-$validate-code",
+    "raw_response": {
+      "resourceType": "Parameters",
+      "parameter": [
+        {
+          "name": "result",
+          "valueBoolean": true
+        },
+        {
+          "name": "display",
+          "valueString": "Metformina"
+        },
+        {
+          "name": "sourceDetails",
+          "valueString": "Code validation occurred using a ValueSet expansion that was pre-calculated at 2026-08-28T12:22:30.018+00:00"
+        }
+      ]
+    },
+    "duration_ms": 23.56671800953336
+  }
+]

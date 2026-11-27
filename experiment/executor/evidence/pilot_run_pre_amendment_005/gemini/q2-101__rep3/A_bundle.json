@@ -1,0 +1,67 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q2-101",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-101",
+        "name": [
+          {
+            "text": "Fernanda Costa Ribeiro"
+          }
+        ],
+        "birthDate": "1965-05-08"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "subject": {
+          "reference": "Patient/q2-101"
+        },
+        "valueQuantity": {
+          "value": 150,
+          "unit": "mmHg"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "subject": {
+          "reference": "Patient/q2-101"
+        },
+        "valueQuantity": {
+          "value": 92,
+          "unit": "/min"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "subject": {
+          "reference": "Patient/q2-101"
+        },
+        "valueQuantity": {
+          "value": 37.8,
+          "unit": "Cel"
+        }
+      }
+    }
+  ]
+}

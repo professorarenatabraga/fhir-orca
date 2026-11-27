@@ -1,0 +1,73 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até três recursos Observation. Patient:\nname[0].text, birthDate (YYYY-MM-DD). Cada Observation mencionada: code.text\n(um destes textos exatos: \"Pressão arterial sistólica\", \"Frequência cardíaca\",\n\"Temperatura corporal\"), status \"final\", valueQuantity {value, unit} (mmHg,\n/min, Cel respectivamente).\n\nsubject.reference a usar (quando aplicável): \"Patient/q2-216\"\n\nNarrativa clínica:\n\"\"\"\nLeandro Nascimento Souza, nascido em 02/03/1979, veio para aferição rápida. Pressão arterial sistólica de 124 mmHg. Frequência cardíaca de 71 batimentos por minuto.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q2-216\",\n        \"name\": [\n          {\n            \"text\": \"Leandro Nascimento Souza\"\n          }\n        ],\n        \"birthDate\": \"1979-03-02\"\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Pressão arterial sistólica\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-216\"\n        },\n        \"valueQuantity\": {\n          \"value\": 124,\n          \"unit\": \"mmHg\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Frequência cardíaca\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-216\"\n        },\n        \"valueQuantity\": {\n          \"value\": 71,\n          \"unit\": \"/min\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q2-216",
+            "name": [
+              {
+                "text": "Leandro Nascimento Souza"
+              }
+            ],
+            "birthDate": "1979-03-02"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Pressão arterial sistólica"
+            },
+            "subject": {
+              "reference": "Patient/q2-216"
+            },
+            "valueQuantity": {
+              "value": 124,
+              "unit": "mmHg"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Frequência cardíaca"
+            },
+            "subject": {
+              "reference": "Patient/q2-216"
+            },
+            "valueQuantity": {
+              "value": 71,
+              "unit": "/min"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 255,
+      "candidatesTokenCount": 319,
+      "totalTokenCount": 1766,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 255
+        }
+      ],
+      "thoughtsTokenCount": 1192,
+      "serviceTier": "standard"
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

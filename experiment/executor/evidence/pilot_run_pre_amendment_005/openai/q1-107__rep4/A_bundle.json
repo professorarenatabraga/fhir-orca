@@ -1,0 +1,61 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q1-107",
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Patrícia Gomes Andrade"
+          }
+        ],
+        "birthDate": "1982-01-01",
+        "gender": "female"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-107"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-107"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/3",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-107"
+        }
+      }
+    }
+  ]
+}

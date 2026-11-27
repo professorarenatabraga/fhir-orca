@@ -1,0 +1,9 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q3-medication-history|1.0",
+  "status": "completed",
+  "item": [],
+  "subject": {
+    "reference": "Patient/q3-pilot-104"
+  }
+}

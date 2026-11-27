@@ -1,0 +1,36 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "status": "active",
+        "subject": {
+          "reference": "Patient/q3-107"
+        },
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+              "code": "metformina",
+              "display": "Metformina"
+            }
+          ]
+        },
+        "dosage": [
+          {
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 500,
+                  "unit": "mg"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

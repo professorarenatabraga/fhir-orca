@@ -1,0 +1,57 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q1-oral-cancer-risk|1.0",
+  "status": "completed",
+  "item": [
+    {
+      "linkId": "patient-name",
+      "answer": [
+        {
+          "valueString": "Silvia Regina Nascimento"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-birthdate",
+      "answer": [
+        {
+          "valueDate": "1985-08-22"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-gender",
+      "answer": [
+        {
+          "valueString": "female"
+        }
+      ]
+    },
+    {
+      "linkId": "tobacco-use",
+      "item": [
+        {
+          "linkId": "tobacco-use-value",
+          "answer": [
+            {
+              "valueBoolean": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "alcohol-use",
+      "item": [
+        {
+          "linkId": "alcohol-use-value",
+          "answer": [
+            {
+              "valueBoolean": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

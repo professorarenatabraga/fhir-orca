@@ -1,0 +1,94 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até seis recursos Observation, um por fator de\nrisco mencionado na narrativa. Patient: name[0].text, birthDate (YYYY-MM-DD),\ngender (male|female|other|unknown). Cada Observation mencionada:\ncode.text (um destes textos exatos: \"Uso de tabaco\", \"Tempo de tabagismo (anos)\",\n\"Uso de álcool\", \"Lesão bucal persistente\", \"Duração da lesão bucal (semanas)\",\n\"Histórico familiar de câncer de boca\"), status \"final\", e valueBoolean (para os\nquatro primeiros) ou valueInteger (para os dois de tempo/duração).\n\nsubject.reference a usar (quando aplicável): \"Patient/q1-216\"\n\nNarrativa clínica:\n\"\"\"\nOtavio Peixoto Braga, nascido em 13/06/1970, veio para avaliação de rotina odontológica. Fuma meio maço por dia há 12 anos. Apresenta uma lesão esbranquiçada na gengiva há 6 semanas.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q1-216\",\n        \"name\": [\n          {\n            \"text\": \"Otavio Peixoto Braga\"\n          }\n        ],\n        \"gender\": \"male\",\n        \"birthDate\": \"1970-06-13\"\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Uso de tabaco\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-216\"\n        },\n        \"valueBoolean\": true\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Tempo de tabagismo (anos)\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-216\"\n        },\n        \"valueInteger\": 12\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Lesão bucal persistente\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-216\"\n        },\n        \"valueBoolean\": true\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Duração da lesão bucal (semanas)\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-216\"\n        },\n        \"valueInteger\": 6\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q1-216",
+            "name": [
+              {
+                "text": "Otavio Peixoto Braga"
+              }
+            ],
+            "gender": "male",
+            "birthDate": "1970-06-13"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Uso de tabaco"
+            },
+            "subject": {
+              "reference": "Patient/q1-216"
+            },
+            "valueBoolean": true
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Tempo de tabagismo (anos)"
+            },
+            "subject": {
+              "reference": "Patient/q1-216"
+            },
+            "valueInteger": 12
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Lesão bucal persistente"
+            },
+            "subject": {
+              "reference": "Patient/q1-216"
+            },
+            "valueBoolean": true
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Duração da lesão bucal (semanas)"
+            },
+            "subject": {
+              "reference": "Patient/q1-216"
+            },
+            "valueInteger": 6
+          }
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 330,
+      "candidatesTokenCount": 468,
+      "totalTokenCount": 2070,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 330
+        }
+      ],
+      "thoughtsTokenCount": 1272,
+      "serviceTier": "standard"
+    },
+    "attempt": 2,
+    "error": null
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q1-224",
+        "name": [
+          {
+            "text": "Jorge Luiz Pimentel"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1959-05-31"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "subject": {
+          "reference": "Patient/q1-224"
+        },
+        "valueBoolean": true
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "subject": {
+          "reference": "Patient/q1-224"
+        },
+        "valueBoolean": true
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "subject": {
+          "reference": "Patient/q1-224"
+        },
+        "valueBoolean": true
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Duração da lesão bucal (semanas)"
+        },
+        "subject": {
+          "reference": "Patient/q1-224"
+        },
+        "valueInteger": 3
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Histórico familiar de câncer de boca"
+        },
+        "subject": {
+          "reference": "Patient/q1-224"
+        },
+        "valueBoolean": true
+      }
+    }
+  ]
+}

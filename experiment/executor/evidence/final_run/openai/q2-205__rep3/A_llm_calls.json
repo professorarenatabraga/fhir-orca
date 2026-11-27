@@ -1,0 +1,94 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até três recursos Observation. Patient:\nname[0].text, birthDate (YYYY-MM-DD). Cada Observation mencionada: code.text\n(um destes textos exatos: \"Pressão arterial sistólica\", \"Frequência cardíaca\",\n\"Temperatura corporal\"), status \"final\", valueQuantity {value, unit} (mmHg,\n/min, Cel respectivamente).\n\nsubject.reference a usar (quando aplicável): \"Patient/q2-205\"\n\nNarrativa clínica:\n\"\"\"\nVeio a Dona Iracema Bezerra aqui, nasceu 22 03 1945. A pressão dela tá boa, 122. O coraçãozinho tá tranquilo, 68 batimentos. Sem febre, 36,3 graus.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"fullUrl\": \"Patient/q2-205\",\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"name\": [\n          {\n            \"text\": \"Dona Iracema Bezerra\"\n          }\n        ],\n        \"birthDate\": \"1945-03-22\"\n      }\n    },\n    {\n      \"fullUrl\": \"Observation/1\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Pressão arterial sistólica\"\n        },\n        \"valueQuantity\": {\n          \"value\": 122,\n          \"unit\": \"mmHg\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-205\"\n        }\n      }\n    },\n    {\n      \"fullUrl\": \"Observation/2\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Frequência cardíaca\"\n        },\n        \"valueQuantity\": {\n          \"value\": 68,\n          \"unit\": \"/min\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-205\"\n        }\n      }\n    },\n    {\n      \"fullUrl\": \"Observation/3\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Temperatura corporal\"\n        },\n        \"valueQuantity\": {\n          \"value\": 36.3,\n          \"unit\": \"Cel\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-205\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "fullUrl": "Patient/q2-205",
+          "resource": {
+            "resourceType": "Patient",
+            "name": [
+              {
+                "text": "Dona Iracema Bezerra"
+              }
+            ],
+            "birthDate": "1945-03-22"
+          }
+        },
+        {
+          "fullUrl": "Observation/1",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Pressão arterial sistólica"
+            },
+            "valueQuantity": {
+              "value": 122,
+              "unit": "mmHg"
+            },
+            "subject": {
+              "reference": "Patient/q2-205"
+            }
+          }
+        },
+        {
+          "fullUrl": "Observation/2",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Frequência cardíaca"
+            },
+            "valueQuantity": {
+              "value": 68,
+              "unit": "/min"
+            },
+            "subject": {
+              "reference": "Patient/q2-205"
+            }
+          }
+        },
+        {
+          "fullUrl": "Observation/3",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Temperatura corporal"
+            },
+            "valueQuantity": {
+              "value": 36.3,
+              "unit": "Cel"
+            },
+            "subject": {
+              "reference": "Patient/q2-205"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gpt-4o-mini-2024-07-18",
+    "usage": {
+      "prompt_tokens": 250,
+      "completion_tokens": 376,
+      "total_tokens": 626,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

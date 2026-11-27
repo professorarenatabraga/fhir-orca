@@ -1,0 +1,89 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q1-oral-cancer-risk|1.0",
+  "status": "completed",
+  "item": [
+    {
+      "linkId": "patient-name",
+      "answer": [
+        {
+          "valueString": "Antônio Ribeiro"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-birthdate",
+      "answer": [
+        {
+          "valueDate": "1952-07-22"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-gender",
+      "answer": [
+        {
+          "valueString": "male"
+        }
+      ]
+    },
+    {
+      "linkId": "tobacco-use",
+      "item": [
+        {
+          "linkId": "tobacco-use-code",
+          "answer": [
+            {
+              "valueString": "Uso de tabaco"
+            }
+          ]
+        },
+        {
+          "linkId": "tobacco-use-value",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        },
+        {
+          "linkId": "tobacco-use-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "alcohol-use",
+      "item": [
+        {
+          "linkId": "alcohol-use-code",
+          "answer": [
+            {
+              "valueString": "Uso de álcool"
+            }
+          ]
+        },
+        {
+          "linkId": "alcohol-use-value",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        },
+        {
+          "linkId": "alcohol-use-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

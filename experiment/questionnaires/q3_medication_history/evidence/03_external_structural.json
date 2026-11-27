@@ -1,0 +1,50 @@
+[
+  {
+    "execution_status": "completed",
+    "conformance_status": "valid",
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "not-found",
+        "location": [],
+        "expression": [
+          "MedicationStatement.medication.ofType(CodeableConcept).coding[0].system"
+        ],
+        "message": "Não foi possível encontrar uma definição para o CodeSystem 'http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications', pelo que o código não pode ser validado"
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "location": [],
+        "expression": [
+          "MedicationStatement"
+        ],
+        "message": "A restrição falhou: dom-6 (definido em A resource should have narrative for robust management) (Best Practice Recommendation)"
+      }
+    ]
+  },
+  {
+    "execution_status": "completed",
+    "conformance_status": "valid",
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "not-found",
+        "location": [],
+        "expression": [
+          "MedicationStatement.medication.ofType(CodeableConcept).coding[0].system"
+        ],
+        "message": "Não foi possível encontrar uma definição para o CodeSystem 'http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications', pelo que o código não pode ser validado"
+      },
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "location": [],
+        "expression": [
+          "MedicationStatement"
+        ],
+        "message": "A restrição falhou: dom-6 (definido em A resource should have narrative for robust management) (Best Practice Recommendation)"
+      }
+    ]
+  }
+]

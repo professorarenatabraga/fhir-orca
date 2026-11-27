@@ -1,0 +1,69 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "status": "stopped",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "code": "aas",
+              "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+              "display": "Ácido acetilsalicílico"
+            }
+          ]
+        },
+        "dosage": [
+          {
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 100.0,
+                  "unit": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/q3-215"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "code": "losartan",
+              "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+              "display": "Losartana"
+            }
+          ]
+        },
+        "dosage": [
+          {
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 100.0,
+                  "unit": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2020"
+        },
+        "subject": {
+          "reference": "Patient/q3-215"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "system_prompt": "Você é um extrator de dados clínicos estruturados. Leia a narrativa clínica fornecida e extraia SOMENTE informações explicitamente afirmadas nela — nunca invente, infira além do texto, ou preencha um campo que a narrativa não sustenta. Responda em JSON, e SOMENTE em JSON, exatamente na forma descrita.",
+    "user_prompt": "Narrativa clínica:\n\"\"\"\nToma o Omeprazol, 20mg, direto, desde março do ano passado.\n\"\"\"\n\nExtraia os seguintes campos, respondendo em JSON com exatamente esta forma:\n{\n  \"medications\": [ { ... }, ... ]  // uma entrada por ocorrência mencionada na narrativa\n}\n\nDescrição de cada campo:\n\nCada objeto da lista \"medications\" deve ter estas chaves:\n- \"med-status\" (choice): Status do uso\n  opções válidas: active (Active), completed (Completed), stopped (Stopped)\n- \"med-name\" (choice): Qual medicamento?\n  opções válidas: losartan (Losartana), metformin (Metformina), simvastatin (Sinvastatina), aas (Ácido acetilsalicílico), omeprazole (Omeprazol)\n- \"med-dose-value\" (decimal): Dose (valor)\n- \"med-dose-unit\" (string): Dose (unidade)\n- \"med-start\" (date): Desde quando?\n- \"med-end\" (date): Até quando (se já parou)?\n\nSe um campo (ou um grupo inteiro) não for mencionado na narrativa, omita-o do JSON (ou use null/lista vazia) — nunca invente um valor.",
+    "raw_response_text": "{\n  \"medications\": [\n    {\n      \"med-status\": \"active\",\n      \"med-name\": \"omeprazole\",\n      \"med-dose-value\": 20,\n      \"med-dose-unit\": \"mg\",\n      \"med-start\": \"2022-03-01\"\n    }\n  ]\n}",
+    "parsed": {
+      "medications": [
+        {
+          "med-status": "active",
+          "med-name": "omeprazole",
+          "med-dose-value": 20,
+          "med-dose-unit": "mg",
+          "med-start": "2022-03-01"
+        }
+      ]
+    },
+    "model": "gpt-4o-mini-2024-07-18",
+    "usage": {
+      "prompt_tokens": 342,
+      "completion_tokens": 64,
+      "total_tokens": 406,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

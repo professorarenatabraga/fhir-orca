@@ -1,0 +1,29 @@
+{
+  "value_set_url": "http://example.org/fhir/ValueSet/tobacco-yes-no-smoke",
+  "value_set_version": null,
+  "system": "http://example.org/fhir/CodeSystem/yes-no-smoke",
+  "code": "maybe",
+  "submitted_display": null,
+  "execution_status": "completed",
+  "conformance_status": "invalid",
+  "reason": null,
+  "server_result": false,
+  "recommended_display": null,
+  "display_matches": null,
+  "message": "Unknown code 'http://example.org/fhir/CodeSystem/yes-no-smoke#maybe' for in-memory expansion of ValueSet 'http://example.org/fhir/ValueSet/tobacco-yes-no-smoke'",
+  "validation_source": "terminology-server-$validate-code",
+  "raw_response": {
+    "resourceType": "Parameters",
+    "parameter": [
+      {
+        "name": "result",
+        "valueBoolean": false
+      },
+      {
+        "name": "message",
+        "valueString": "Unknown code 'http://example.org/fhir/CodeSystem/yes-no-smoke#maybe' for in-memory expansion of ValueSet 'http://example.org/fhir/ValueSet/tobacco-yes-no-smoke'"
+      }
+    ]
+  },
+  "duration_ms": 20.725606940686703
+}

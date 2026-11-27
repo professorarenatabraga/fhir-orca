@@ -1,0 +1,134 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q2-vital-signs|1.0",
+  "status": "completed",
+  "item": [
+    {
+      "linkId": "patient-name",
+      "answer": [
+        {
+          "valueString": "Wagner Luis Cerqueira"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-birthdate",
+      "answer": [
+        {
+          "valueDate": "1961-09-13"
+        }
+      ]
+    },
+    {
+      "linkId": "vital-signs-bp",
+      "item": [
+        {
+          "linkId": "bp-code",
+          "answer": [
+            {
+              "valueString": "Pressão arterial sistólica"
+            }
+          ]
+        },
+        {
+          "linkId": "bp-value",
+          "answer": [
+            {
+              "valueDecimal": 140
+            }
+          ]
+        },
+        {
+          "linkId": "bp-unit",
+          "answer": [
+            {
+              "valueString": "mmHg"
+            }
+          ]
+        },
+        {
+          "linkId": "bp-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "vital-signs-hr",
+      "item": [
+        {
+          "linkId": "hr-code",
+          "answer": [
+            {
+              "valueString": "Frequência cardíaca"
+            }
+          ]
+        },
+        {
+          "linkId": "hr-value",
+          "answer": [
+            {
+              "valueDecimal": 92
+            }
+          ]
+        },
+        {
+          "linkId": "hr-unit",
+          "answer": [
+            {
+              "valueString": "/min"
+            }
+          ]
+        },
+        {
+          "linkId": "hr-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "vital-signs-temp",
+      "item": [
+        {
+          "linkId": "temp-code",
+          "answer": [
+            {
+              "valueString": "Temperatura corporal"
+            }
+          ]
+        },
+        {
+          "linkId": "temp-value",
+          "answer": [
+            {
+              "valueDecimal": 36.9
+            }
+          ]
+        },
+        {
+          "linkId": "temp-unit",
+          "answer": [
+            {
+              "valueString": "Cel"
+            }
+          ]
+        },
+        {
+          "linkId": "temp-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

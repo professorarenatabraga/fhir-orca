@@ -1,0 +1,57 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q1-oral-cancer-risk|1.0",
+  "status": "completed",
+  "item": [
+    {
+      "linkId": "patient-name",
+      "answer": [
+        {
+          "valueString": "Eduardo Nogueira Farias"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-birthdate",
+      "answer": [
+        {
+          "valueDate": "1975-02-02"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-gender",
+      "answer": [
+        {
+          "valueString": "male"
+        }
+      ]
+    },
+    {
+      "linkId": "tobacco-use",
+      "item": [
+        {
+          "linkId": "tobacco-use-value",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "tobacco-years",
+      "item": [
+        {
+          "linkId": "tobacco-years-value",
+          "answer": [
+            {
+              "valueInteger": 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

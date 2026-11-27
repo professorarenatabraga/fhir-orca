@@ -1,0 +1,69 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+              "code": "metformina",
+              "display": "Metformina"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/q3-205"
+        },
+        "effectivePeriod": {
+          "start": "2021-01-01"
+        },
+        "dosage": [
+          {
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 500,
+                  "unit": "mg"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+              "code": "aas",
+              "display": "AAS"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/q3-205"
+        },
+        "dosage": [
+          {
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 100,
+                  "unit": "mg"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

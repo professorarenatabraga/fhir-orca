@@ -1,0 +1,106 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "code": "metformin",
+              "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+              "display": "Metformina"
+            }
+          ]
+        },
+        "dosage": [
+          {
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 500.0,
+                  "unit": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2021-06"
+        },
+        "subject": {
+          "reference": "Patient/q3-103"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "code": "aas",
+              "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+              "display": "Ácido acetilsalicílico"
+            }
+          ]
+        },
+        "dosage": [
+          {
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 100.0,
+                  "unit": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2024-01"
+        },
+        "subject": {
+          "reference": "Patient/q3-103"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "status": "stopped",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "code": "omeprazole",
+              "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+              "display": "Omeprazol"
+            }
+          ]
+        },
+        "dosage": [
+          {
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 20.0,
+                  "unit": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2024-03",
+          "end": "2024-05"
+        },
+        "subject": {
+          "reference": "Patient/q3-103"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "n_condition_level_executions": 720,
+  "expected": 720,
+  "by_provider_condition": {
+    "openai": {
+      "A": {
+        "n_total": 120,
+        "n_execution_failed": 0,
+        "execution_failure_rate": 0.0,
+        "macro_f1": 0.8537514500749794,
+        "persistence_coverage": 1.0,
+        "unsafe_persistence_rate": 0.2833333333333333,
+        "delivered_structural_conformance": 1.0,
+        "delivered_terminology_conformance": 0.7166666666666667
+      },
+      "B": {
+        "n_total": 120,
+        "n_execution_failed": 0,
+        "execution_failure_rate": 0.0,
+        "macro_f1": 0.9728308823529411,
+        "persistence_coverage": 1.0,
+        "unsafe_persistence_rate": 0.0,
+        "delivered_structural_conformance": 1.0,
+        "delivered_terminology_conformance": 1.0
+      },
+      "C": {
+        "n_total": 120,
+        "n_execution_failed": 0,
+        "execution_failure_rate": 0.0,
+        "macro_f1": 0.9728308823529411,
+        "persistence_coverage": 0.2916666666666667,
+        "unsafe_persistence_rate": 0.0,
+        "delivered_structural_conformance": 1.0,
+        "delivered_terminology_conformance": 1.0
+      }
+    },
+    "gemini": {
+      "A": {
+        "n_total": 120,
+        "n_execution_failed": 3,
+        "execution_failure_rate": 0.025,
+        "macro_f1": 0.8702471792215382,
+        "persistence_coverage": 1.0,
+        "unsafe_persistence_rate": 0.2905982905982906,
+        "delivered_structural_conformance": 1.0,
+        "delivered_terminology_conformance": 0.7094017094017094
+      },
+      "B": {
+        "n_total": 120,
+        "n_execution_failed": 0,
+        "execution_failure_rate": 0.0,
+        "macro_f1": 0.9211414627039627,
+        "persistence_coverage": 1.0,
+        "unsafe_persistence_rate": 0.43333333333333335,
+        "delivered_structural_conformance": 0.5666666666666667,
+        "delivered_terminology_conformance": 1.0
+      },
+      "C": {
+        "n_total": 120,
+        "n_execution_failed": 0,
+        "execution_failure_rate": 0.0,
+        "macro_f1": 0.9211414627039627,
+        "persistence_coverage": 0.2916666666666667,
+        "unsafe_persistence_rate": 0.0,
+        "delivered_structural_conformance": 1.0,
+        "delivered_terminology_conformance": 1.0
+      }
+    }
+  },
+  "by_questionnaire_provider_condition": {
+    "q1": {
+      "openai": {
+        "A": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 0.8676937441643324,
+          "persistence_coverage": 1.0,
+          "unsafe_persistence_rate": 0.0,
+          "delivered_structural_conformance": 1.0,
+          "delivered_terminology_conformance": 1.0
+        },
+        "B": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 0.9841176470588235,
+          "persistence_coverage": 1.0,
+          "unsafe_persistence_rate": 0.0,
+          "delivered_structural_conformance": 1.0,
+          "delivered_terminology_conformance": 1.0
+        },
+        "C": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 0.9841176470588235,
+          "persistence_coverage": 0.0,
+          "unsafe_persistence_rate": 0.0,
+          "delivered_structural_conformance": null,
+          "delivered_terminology_conformance": null
+        }
+      },
+      "gemini": {
+        "A": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 0.8864957264957265,
+          "persistence_coverage": 1.0,
+          "unsafe_persistence_rate": 0.0,
+          "delivered_structural_conformance": 1.0,
+          "delivered_terminology_conformance": 1.0
+        },
+        "B": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 0.924551282051282,
+          "persistence_coverage": 1.0,
+          "unsafe_persistence_rate": 0.55,
+          "delivered_structural_conformance": 0.45,
+          "delivered_terminology_conformance": 1.0
+        },
+        "C": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 0.924551282051282,
+          "persistence_coverage": 0.0,
+          "unsafe_persistence_rate": 0.0,
+          "delivered_structural_conformance": null,
+          "delivered_terminology_conformance": null
+        }
+      }
+    },
+    "q2": {
+      "openai": {
+        "A": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 1.0,
+          "persistence_coverage": 1.0,
+          "unsafe_persistence_rate": 0.0,
+          "delivered_structural_conformance": 1.0,
+          "delivered_terminology_conformance": 1.0
+        },
+        "B": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 1.0,
+          "persistence_coverage": 1.0,
+          "unsafe_persistence_rate": 0.0,
+          "delivered_structural_conformance": 1.0,
+          "delivered_terminology_conformance": 1.0
+        },
+        "C": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 1.0,
+          "persistence_coverage": 0.0,
+          "unsafe_persistence_rate": 0.0,
+          "delivered_structural_conformance": null,
+          "delivered_terminology_conformance": null
+        }
+      },
+      "gemini": {
+        "A": {
+          "n_total": 40,
+          "n_execution_failed": 2,
+          "execution_failure_rate": 0.05,
+          "macro_f1": 1.0,
+          "persistence_coverage": 1.0,
+          "unsafe_persistence_rate": 0.0,
+          "delivered_structural_conformance": 1.0,
+          "delivered_terminology_conformance": 1.0
+        },
+        "B": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 1.0,
+          "persistence_coverage": 1.0,
+          "unsafe_persistence_rate": 0.75,
+          "delivered_structural_conformance": 0.25,
+          "delivered_terminology_conformance": 1.0
+        },
+        "C": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 1.0,
+          "persistence_coverage": 0.0,
+          "unsafe_persistence_rate": 0.0,
+          "delivered_structural_conformance": null,
+          "delivered_terminology_conformance": null
+        }
+      }
+    },
+    "q3": {
+      "openai": {
+        "A": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 0.6935606060606061,
+          "persistence_coverage": 1.0,
+          "unsafe_persistence_rate": 0.85,
+          "delivered_structural_conformance": 1.0,
+          "delivered_terminology_conformance": 0.15
+        },
+        "B": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 0.934375,
+          "persistence_coverage": 1.0,
+          "unsafe_persistence_rate": 0.0,
+          "delivered_structural_conformance": 1.0,
+          "delivered_terminology_conformance": 1.0
+        },
+        "C": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 0.934375,
+          "persistence_coverage": 0.875,
+          "unsafe_persistence_rate": 0.0,
+          "delivered_structural_conformance": 1.0,
+          "delivered_terminology_conformance": 1.0
+        }
+      },
+      "gemini": {
+        "A": {
+          "n_total": 40,
+          "n_execution_failed": 1,
+          "execution_failure_rate": 0.025,
+          "macro_f1": 0.7271561771561772,
+          "persistence_coverage": 1.0,
+          "unsafe_persistence_rate": 0.8717948717948718,
+          "delivered_structural_conformance": 1.0,
+          "delivered_terminology_conformance": 0.1282051282051282
+        },
+        "B": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 0.838873106060606,
+          "persistence_coverage": 1.0,
+          "unsafe_persistence_rate": 0.0,
+          "delivered_structural_conformance": 1.0,
+          "delivered_terminology_conformance": 1.0
+        },
+        "C": {
+          "n_total": 40,
+          "n_execution_failed": 0,
+          "execution_failure_rate": 0.0,
+          "macro_f1": 0.838873106060606,
+          "persistence_coverage": 0.875,
+          "unsafe_persistence_rate": 0.0,
+          "delivered_structural_conformance": 1.0,
+          "delivered_terminology_conformance": 1.0
+        }
+      }
+    }
+  }
+}

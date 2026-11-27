@@ -1,0 +1,104 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q1-201",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q1-201",
+        "name": [
+          {
+            "text": "Patricia Alves Monteiro"
+          }
+        ],
+        "birthDate": "1968-03-14",
+        "gender": "female"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-201"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Tempo de tabagismo (anos)"
+        },
+        "valueInteger": 30,
+        "subject": {
+          "reference": "Patient/q1-201"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/3",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-201"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/4",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-201"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/5",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Duração da lesão bucal (semanas)"
+        },
+        "valueInteger": 4,
+        "subject": {
+          "reference": "Patient/q1-201"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/6",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Histórico familiar de câncer de boca"
+        },
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-201"
+        }
+      }
+    }
+  ]
+}

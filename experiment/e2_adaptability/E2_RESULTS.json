@@ -1,0 +1,273 @@
+{
+  "scenarios": {
+    "scenario_1_new_question": {
+      "A": {
+        "files_changed": 1,
+        "loc_added": 8,
+        "loc_removed": 4,
+        "artifacts_affected": [
+          "experiment/e2_adaptability/a/scenario_1_new_question.py (hand-written instructions + extractor — condition A's entire per-form implementation)"
+        ],
+        "tests_affected": [],
+        "application_code_changed": true,
+        "build_test_success": true,
+        "operational_noise": {
+          "hapi_reseed_needed": false,
+          "note": "no live server involved for condition A at all"
+        }
+      },
+      "B": {
+        "files_changed": 1,
+        "loc_added": 53,
+        "loc_removed": 0,
+        "artifacts_affected": [
+          "Questionnaire-e2-baseline.json"
+        ],
+        "tests_affected": [
+          "questionnaire_response_scenario.json"
+        ],
+        "application_code_changed": false,
+        "build_test_success": true,
+        "operational_noise": {
+          "hapi_reseed_needed": false,
+          "note": "offline-only check, no live server started for this sub-study"
+        }
+      },
+      "C": {
+        "files_changed": 1,
+        "loc_added": 53,
+        "loc_removed": 0,
+        "artifacts_affected": [
+          "Questionnaire-e2-baseline.json"
+        ],
+        "tests_affected": [
+          "questionnaire_response_scenario.json"
+        ],
+        "application_code_changed": false,
+        "build_test_success": true,
+        "operational_noise": {
+          "hapi_reseed_needed": false,
+          "note": "offline-only check, no live server started for this sub-study"
+        }
+      }
+    },
+    "scenario_2_valueset_swap": {
+      "A": {
+        "files_changed": 1,
+        "loc_added": 5,
+        "loc_removed": 2,
+        "artifacts_affected": [
+          "experiment/e2_adaptability/a/scenario_2_valueset_swap.py (hand-written instructions + extractor — condition A's entire per-form implementation)"
+        ],
+        "tests_affected": [],
+        "application_code_changed": true,
+        "build_test_success": true,
+        "operational_noise": {
+          "hapi_reseed_needed": false,
+          "note": "no live server involved for condition A at all"
+        }
+      },
+      "B": {
+        "files_changed": 1,
+        "loc_added": 8,
+        "loc_removed": 0,
+        "artifacts_affected": [
+          "ValueSet-e2-diagnosis.json"
+        ],
+        "tests_affected": [
+          "questionnaire_response_scenario.json"
+        ],
+        "application_code_changed": false,
+        "build_test_success": true,
+        "operational_noise": {
+          "hapi_reseed_needed": false,
+          "note": "offline-only check, no live server started for this sub-study"
+        }
+      },
+      "C": {
+        "files_changed": 1,
+        "loc_added": 8,
+        "loc_removed": 0,
+        "artifacts_affected": [
+          "ValueSet-e2-diagnosis.json"
+        ],
+        "tests_affected": [
+          "questionnaire_response_scenario.json"
+        ],
+        "application_code_changed": false,
+        "build_test_success": true,
+        "operational_noise": {
+          "hapi_reseed_needed": false,
+          "note": "offline-only check, no live server started for this sub-study"
+        }
+      }
+    },
+    "scenario_3_enablewhen": {
+      "A": {
+        "files_changed": 1,
+        "loc_added": 20,
+        "loc_removed": 8,
+        "artifacts_affected": [
+          "experiment/e2_adaptability/a/scenario_3_enablewhen.py (hand-written instructions + extractor — condition A's entire per-form implementation)"
+        ],
+        "tests_affected": [],
+        "application_code_changed": true,
+        "build_test_success": true,
+        "operational_noise": {
+          "hapi_reseed_needed": false,
+          "note": "no live server involved for condition A at all"
+        }
+      },
+      "B": {
+        "files_changed": 1,
+        "loc_added": 8,
+        "loc_removed": 1,
+        "artifacts_affected": [
+          "Questionnaire-e2-baseline.json"
+        ],
+        "tests_affected": [
+          "questionnaire_response_scenario.json"
+        ],
+        "application_code_changed": false,
+        "build_test_success": true,
+        "operational_noise": {
+          "hapi_reseed_needed": false,
+          "note": "offline-only check, no live server started for this sub-study"
+        }
+      },
+      "C": {
+        "files_changed": 1,
+        "loc_added": 8,
+        "loc_removed": 1,
+        "artifacts_affected": [
+          "Questionnaire-e2-baseline.json"
+        ],
+        "tests_affected": [
+          "questionnaire_response_scenario.json"
+        ],
+        "application_code_changed": false,
+        "build_test_success": true,
+        "operational_noise": {
+          "hapi_reseed_needed": false,
+          "note": "offline-only check, no live server started for this sub-study"
+        }
+      }
+    },
+    "scenario_4_new_obs_type": {
+      "A": {
+        "files_changed": 1,
+        "loc_added": 13,
+        "loc_removed": 5,
+        "artifacts_affected": [
+          "experiment/e2_adaptability/a/scenario_4_new_obs_type.py (hand-written instructions + extractor — condition A's entire per-form implementation)"
+        ],
+        "tests_affected": [],
+        "application_code_changed": true,
+        "build_test_success": true,
+        "operational_noise": {
+          "hapi_reseed_needed": false,
+          "note": "no live server involved for condition A at all"
+        }
+      },
+      "B": {
+        "files_changed": 1,
+        "loc_added": 64,
+        "loc_removed": 0,
+        "artifacts_affected": [
+          "Questionnaire-e2-baseline.json"
+        ],
+        "tests_affected": [
+          "questionnaire_response_scenario.json"
+        ],
+        "application_code_changed": false,
+        "build_test_success": true,
+        "operational_noise": {
+          "hapi_reseed_needed": false,
+          "note": "offline-only check, no live server started for this sub-study"
+        }
+      },
+      "C": {
+        "files_changed": 1,
+        "loc_added": 64,
+        "loc_removed": 0,
+        "artifacts_affected": [
+          "Questionnaire-e2-baseline.json"
+        ],
+        "tests_affected": [
+          "questionnaire_response_scenario.json"
+        ],
+        "application_code_changed": false,
+        "build_test_success": true,
+        "operational_noise": {
+          "hapi_reseed_needed": false,
+          "note": "offline-only check, no live server started for this sub-study"
+        }
+      }
+    },
+    "scenario_5_profile_swap": {
+      "A": {
+        "files_changed": 1,
+        "loc_added": 15,
+        "loc_removed": 14,
+        "artifacts_affected": [
+          "experiment/e2_adaptability/a/scenario_5_profile_swap.py (hand-written instructions + extractor — condition A's entire per-form implementation)"
+        ],
+        "tests_affected": [],
+        "application_code_changed": true,
+        "build_test_success": true,
+        "operational_noise": {
+          "hapi_reseed_needed": false,
+          "note": "no live server involved for condition A at all"
+        }
+      },
+      "B": {
+        "files_changed": 1,
+        "loc_added": 6,
+        "loc_removed": 6,
+        "artifacts_affected": [
+          "Questionnaire-e2-baseline.json"
+        ],
+        "tests_affected": [
+          "questionnaire_response_scenario.json"
+        ],
+        "application_code_changed": false,
+        "build_test_success": true,
+        "operational_noise": {
+          "hapi_reseed_needed": false,
+          "note": "offline-only check, no live server started for this sub-study"
+        }
+      },
+      "C": {
+        "files_changed": 1,
+        "loc_added": 6,
+        "loc_removed": 6,
+        "artifacts_affected": [
+          "Questionnaire-e2-baseline.json"
+        ],
+        "tests_affected": [
+          "questionnaire_response_scenario.json"
+        ],
+        "application_code_changed": false,
+        "build_test_success": true,
+        "operational_noise": {
+          "hapi_reseed_needed": false,
+          "note": "offline-only check, no live server started for this sub-study"
+        }
+      }
+    }
+  },
+  "summary": {
+    "A": {
+      "code_changed_count": 5,
+      "n": 5
+    },
+    "B": {
+      "code_changed_count": 0,
+      "n": 5
+    },
+    "C": {
+      "code_changed_count": 0,
+      "n": 5
+    }
+  }
+}

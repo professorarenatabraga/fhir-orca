@@ -1,0 +1,114 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q3-medication-history|1.0",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/q3-202"
+  },
+  "item": [
+    {
+      "linkId": "medications",
+      "item": [
+        {
+          "linkId": "med-status",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://hl7.org/fhir/CodeSystem/medication-statement-status",
+                "code": "active"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "med-name",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                "code": "metformin",
+                "display": "Metformina"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "med-dose-value",
+          "answer": [
+            {
+              "valueDecimal": 850
+            }
+          ]
+        },
+        {
+          "linkId": "med-dose-unit",
+          "answer": [
+            {
+              "valueString": "mg"
+            }
+          ]
+        },
+        {
+          "linkId": "med-start",
+          "answer": [
+            {
+              "valueDate": "2019-06-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "medications",
+      "item": [
+        {
+          "linkId": "med-status",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://hl7.org/fhir/CodeSystem/medication-statement-status",
+                "code": "active"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "med-name",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                "code": "simvastatin",
+                "display": "Sinvastatina"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "med-dose-value",
+          "answer": [
+            {
+              "valueDecimal": 40
+            }
+          ]
+        },
+        {
+          "linkId": "med-dose-unit",
+          "answer": [
+            {
+              "valueString": "mg"
+            }
+          ]
+        },
+        {
+          "linkId": "med-start",
+          "answer": [
+            {
+              "valueDate": "2020-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

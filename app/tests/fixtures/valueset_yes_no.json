@@ -1,0 +1,17 @@
+{
+  "resourceType": "ValueSet",
+  "url": "http://example.org/fhir/ValueSet/yes-no",
+  "version": "1.0",
+  "status": "active",
+  "compose": {
+    "include": [
+      {
+        "system": "http://example.org/fhir/CodeSystem/yes-no",
+        "concept": [
+          {"code": "yes", "display": "Sim"},
+          {"code": "no", "display": "Não"}
+        ]
+      }
+    ]
+  }
+}

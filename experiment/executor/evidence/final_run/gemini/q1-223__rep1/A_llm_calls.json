@@ -1,0 +1,94 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até seis recursos Observation, um por fator de\nrisco mencionado na narrativa. Patient: name[0].text, birthDate (YYYY-MM-DD),\ngender (male|female|other|unknown). Cada Observation mencionada:\ncode.text (um destes textos exatos: \"Uso de tabaco\", \"Tempo de tabagismo (anos)\",\n\"Uso de álcool\", \"Lesão bucal persistente\", \"Duração da lesão bucal (semanas)\",\n\"Histórico familiar de câncer de boca\"), status \"final\", e valueBoolean (para os\nquatro primeiros) ou valueInteger (para os dois de tempo/duração).\n\nsubject.reference a usar (quando aplicável): \"Patient/q1-223\"\n\nNarrativa clínica:\n\"\"\"\npaciente, éé, Debora... Debora Martins Cunha, nasceu [inaudível] 15 11 1997, hum, não fuma [ruído] nunca fumou. não bebe [pausa] álcool também não. não tem, éé, nenhuma lesão na boca. família, hum, ninguém teve câncer de boca.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q1-223\",\n        \"name\": [\n          {\n            \"text\": \"Debora Martins Cunha\"\n          }\n        ],\n        \"gender\": \"female\",\n        \"birthDate\": \"1997-11-15\"\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Uso de tabaco\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-223\"\n        },\n        \"valueBoolean\": false\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Uso de álcool\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-223\"\n        },\n        \"valueBoolean\": false\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Lesão bucal persistente\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-223\"\n        },\n        \"valueBoolean\": false\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Histórico familiar de câncer de boca\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-223\"\n        },\n        \"valueBoolean\": false\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q1-223",
+            "name": [
+              {
+                "text": "Debora Martins Cunha"
+              }
+            ],
+            "gender": "female",
+            "birthDate": "1997-11-15"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Uso de tabaco"
+            },
+            "subject": {
+              "reference": "Patient/q1-223"
+            },
+            "valueBoolean": false
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Uso de álcool"
+            },
+            "subject": {
+              "reference": "Patient/q1-223"
+            },
+            "valueBoolean": false
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Lesão bucal persistente"
+            },
+            "subject": {
+              "reference": "Patient/q1-223"
+            },
+            "valueBoolean": false
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Histórico familiar de câncer de boca"
+            },
+            "subject": {
+              "reference": "Patient/q1-223"
+            },
+            "valueBoolean": false
+          }
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 345,
+      "candidatesTokenCount": 457,
+      "totalTokenCount": 1562,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 345
+        }
+      ],
+      "thoughtsTokenCount": 760,
+      "serviceTier": "standard"
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

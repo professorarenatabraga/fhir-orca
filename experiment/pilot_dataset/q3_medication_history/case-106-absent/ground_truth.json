@@ -1,0 +1,54 @@
+{
+  "case_id": "q3-106",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q3-medication-history|1.0",
+  "stratum": "absent",
+  "language": "pt-BR",
+  "elements": [
+    {
+      "element_id": "med-status[0]",
+      "element_type": "text",
+      "value": "active",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-name[0]",
+      "element_type": "coding",
+      "value": {
+        "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+        "code": "losartan"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-dose-value[0]",
+      "element_type": "numeric",
+      "value": 50,
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-dose-unit[0]",
+      "element_type": "text",
+      "value": "mg",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-start[0]",
+      "element_type": "date",
+      "value": null,
+      "state": "not-mentioned",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-end[0]",
+      "element_type": "date",
+      "value": null,
+      "state": "not-mentioned",
+      "expected_absent": false
+    }
+  ],
+  "medication_count": 1
+}

@@ -1,0 +1,140 @@
+version: "3.8"
+
+services:
+  orcadb:
+    image: postgres:15.5-alpine3.19
+    container_name: orcadb
+    env_file:
+      - .env
+    # As variáveis abaixo são para o SUPERUSUÁRIO do Postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    networks:
+      - networks_orca
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+
+  fhir:
+    image: hapiproject/hapi:latest
+    container_name: cb-hapi
+    env_file:
+      - .env
+    depends_on:
+      orcadb:
+        condition: service_healthy
+    volumes:
+      - ./hapi/hapi.application.yaml:/app/config/application.yaml:ro
+    ports:
+      - "${HAPI_PORT:-9080}:8080"
+    networks:
+      - networks_orca
+
+  mongo:
+    image: mongo:7
+    container_name: cb-mongo
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    networks:
+      - networks_orca
+
+  redis:
+    image: redis:alpine
+    container_name: infra_redis_1
+    restart: always
+    ports:
+      - "6380:6379"
+    networks:
+      - networks_orca
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  evolution-api:
+    image: atendai/evolution-api:v2.1.1
+    container_name: evolution-api
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      orcadb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - lab_evolution_instances:/lab_evolution/instances
+    ports:
+      - "${EVOLUTION_PORT:-8081}:8080"
+    networks:
+      - networks_orca
+    environment:
+      CONFIG_SESSION_PHONE_VERSION: "2.3000.1023204200"
+      CONFIG_SESSION_PHONE_LINK: "true"
+      TZ: "America/Sao_Paulo"
+
+  api:
+    build:
+      context: ../app
+      dockerfile: Dockerfile
+    container_name: cb-api
+    env_file:
+      - .env
+    depends_on:
+      - mongo
+      - fhir
+      - evolution-api
+    volumes:
+      - ../app:/app:rw
+    ports:
+      - "${API_PORT:-8000}:8000"
+    networks:
+      - networks_orca
+    environment:
+      - EVOLUTION_URL=${EVOLUTION_URL}
+      - AUTHENTICATION_API_KEY=${AUTHENTICATION_API_KEY}
+      - PYTHONPATH=/app:/app/src
+    command: >
+      uvicorn main:app
+      --host 0.0.0.0
+      --port 8000
+      --log-level info
+      --reload
+
+  ui:
+    build:
+      context: ../app
+      dockerfile: ui.Dockerfile
+    container_name: cb-ui
+    env_file:
+      - .env
+    depends_on:
+      - api
+    volumes:
+      - ../app:/app:rw
+    ports:
+      - "${UI_PORT:-8501}:8501"
+    networks:
+      - networks_orca
+
+networks:
+  networks_orca:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  mongo_data:
+  lab_evolution_instances:

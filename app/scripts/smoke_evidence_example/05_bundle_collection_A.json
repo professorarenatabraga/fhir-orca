@@ -1,0 +1,58 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Maria da Silva Teste"
+          }
+        ],
+        "birthDate": "1985-04-12",
+        "gender": "female",
+        "extension": [
+          {
+            "url": "http://example.org/fhir/StructureDefinition/data-consent-smoke",
+            "valueBoolean": true
+          },
+          {
+            "url": "http://example.org/fhir/StructureDefinition/tobacco-use-smoke",
+            "valueCoding": {
+              "code": "yes",
+              "system": "http://example.org/fhir/CodeSystem/yes-no-smoke",
+              "display": "Sim"
+            }
+          },
+          {
+            "url": "http://example.org/fhir/StructureDefinition/tobacco-years-smoke",
+            "valueInteger": 12
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Pressão arterial sistólica/diastólica"
+        },
+        "valueQuantity": {
+          "value": 128.5
+        },
+        "status": "final"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "valueInteger": 76,
+        "status": "final"
+      }
+    }
+  ]
+}

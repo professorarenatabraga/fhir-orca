@@ -1,0 +1,224 @@
+{
+  "trace": [
+    {
+      "slot_id": "tobacco-use-code",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "resource_type": "Observation",
+      "path": "code.text",
+      "used_fallback": false,
+      "element_id": "Observation.code",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "tobacco-use"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "tobacco-use-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "resource_type": "Observation",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "Observation.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "tobacco-use"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "tobacco-years-code",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "resource_type": "Observation",
+      "path": "code.text",
+      "used_fallback": false,
+      "element_id": "Observation.code",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "tobacco-years"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "tobacco-years-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "resource_type": "Observation",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "Observation.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "tobacco-years"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "alcohol-use-code",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "resource_type": "Observation",
+      "path": "code.text",
+      "used_fallback": false,
+      "element_id": "Observation.code",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "alcohol-use"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "alcohol-use-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "resource_type": "Observation",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "Observation.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "alcohol-use"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "oral-lesion-code",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "resource_type": "Observation",
+      "path": "code.text",
+      "used_fallback": false,
+      "element_id": "Observation.code",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "oral-lesion"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "oral-lesion-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "resource_type": "Observation",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "Observation.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "oral-lesion"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "lesion-duration-code",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "resource_type": "Observation",
+      "path": "code.text",
+      "used_fallback": false,
+      "element_id": "Observation.code",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "lesion-duration"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "lesion-duration-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "resource_type": "Observation",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "Observation.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "lesion-duration"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "family-history-code",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "resource_type": "Observation",
+      "path": "code.text",
+      "used_fallback": false,
+      "element_id": "Observation.code",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "family-history"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "family-history-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "resource_type": "Observation",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "Observation.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "family-history"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    }
+  ],
+  "candidate_id": "q1-211__gemini__gemini-3.6-flash__BC",
+  "pre_gate_hash": "4f1c171c1feb272f6b50d3bec13dab6c34f150cc9d1e4c1a1ec652686a1bbd4e",
+  "execution_failed": true,
+  "execution_failure_reason": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+}

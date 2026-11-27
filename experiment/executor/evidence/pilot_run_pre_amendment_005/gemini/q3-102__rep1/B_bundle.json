@@ -1,0 +1,36 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "code": "losartan",
+              "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+              "display": "Losartana"
+            }
+          ]
+        },
+        "dosage": [
+          {
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 50.0,
+                  "unit": "miligrama"
+                }
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/q3-102"
+        }
+      }
+    }
+  ]
+}

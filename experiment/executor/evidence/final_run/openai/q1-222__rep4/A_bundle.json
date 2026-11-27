@@ -1,0 +1,97 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q1-222",
+        "name": [
+          {
+            "text": "Paulo Cesar Siqueira"
+          }
+        ],
+        "birthDate": "1966-02-09",
+        "gender": "male"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "status": "final",
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-222"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Tempo de tabagismo (anos)"
+        },
+        "status": "final",
+        "valueInteger": 22,
+        "subject": {
+          "reference": "Patient/q1-222"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "status": "final",
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-222"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "status": "final",
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-222"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Duração da lesão bucal (semanas)"
+        },
+        "status": "final",
+        "valueInteger": 6,
+        "subject": {
+          "reference": "Patient/q1-222"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Histórico familiar de câncer de boca"
+        },
+        "status": "final",
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-222"
+        }
+      }
+    }
+  ]
+}

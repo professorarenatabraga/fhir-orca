@@ -1,0 +1,73 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q2-219",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-219",
+        "name": [
+          {
+            "text": "Renata Cunha Salviano"
+          }
+        ],
+        "birthDate": "1974-08-08"
+      }
+    },
+    {
+      "fullUrl": "Observation/obs-pas",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-pas",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "subject": {
+          "reference": "Patient/q2-219"
+        },
+        "valueQuantity": {
+          "value": 128,
+          "unit": "mmHg"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/obs-fc",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-fc",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "subject": {
+          "reference": "Patient/q2-219"
+        },
+        "valueQuantity": {
+          "value": 79,
+          "unit": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/obs-temp",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-temp",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "subject": {
+          "reference": "Patient/q2-219"
+        },
+        "valueQuantity": {
+          "value": 36.8,
+          "unit": "Cel"
+        }
+      }
+    }
+  ]
+}

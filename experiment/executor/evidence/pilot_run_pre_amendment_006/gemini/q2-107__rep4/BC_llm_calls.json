@@ -1,0 +1,30 @@
+[
+  {
+    "system_prompt": "Você é um extrator de dados clínicos estruturados. Leia a narrativa clínica fornecida e extraia SOMENTE informações explicitamente afirmadas nela — nunca invente, infira além do texto, ou preencha um campo que a narrativa não sustenta. Responda em JSON, e SOMENTE em JSON, exatamente na forma descrita.",
+    "user_prompt": "Narrativa clínica:\n\"\"\"\nLarissa Ferreira Santos, nascida em 14/02/1992. A pressão, se não me\nengano, ficou em uns 135, por aí. A frequência cardíaca acho que foi\nperto de 88. A temperatura, aproximadamente, uns 37 graus.\n\"\"\"\n\nExtraia os seguintes campos, respondendo em JSON com exatamente esta forma:\n{\n  \"patient-name\": <valor ou null se não mencionado>,\n  \"patient-birthdate\": <valor ou null se não mencionado>,\n  \"bp-value\": <valor ou null se não mencionado>,\n  \"hr-value\": <valor ou null se não mencionado>,\n  \"temp-value\": <valor ou null se não mencionado>,\n}\n\nDescrição de cada campo:\n- \"patient-name\" (string): Nome do paciente\n- \"patient-birthdate\" (date): Data de nascimento\n- \"bp-value\" (decimal): Valor (mmHg)\n- \"hr-value\" (decimal): Valor (bpm)\n- \"temp-value\" (decimal): Valor (°C)\n\nSe um campo (ou um grupo inteiro) não for mencionado na narrativa, omita-o do JSON (ou use null/lista vazia) — nunca invente um valor.",
+    "raw_response_text": "{\n  \"patient-name\": \"Larissa Ferreira Santos\",\n  \"patient-birthdate\": \"14/02/1992\",\n  \"bp-value\": 135,\n  \"hr-value\": 88,\n  \"temp-value\": 37\n}",
+    "parsed": {
+      "patient-name": "Larissa Ferreira Santos",
+      "patient-birthdate": "14/02/1992",
+      "bp-value": 135,
+      "hr-value": 88,
+      "temp-value": 37
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 357,
+      "candidatesTokenCount": 69,
+      "totalTokenCount": 1270,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 357
+        }
+      ],
+      "thoughtsTokenCount": 844,
+      "serviceTier": "standard"
+    },
+    "attempt": 2,
+    "error": null
+  }
+]

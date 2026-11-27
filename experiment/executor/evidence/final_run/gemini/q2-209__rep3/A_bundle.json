@@ -1,0 +1,66 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-209",
+        "name": [
+          {
+            "text": "Vanessa Cordeiro Lacerda"
+          }
+        ],
+        "birthDate": "1988-10-21"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "subject": {
+          "reference": "Patient/q2-209"
+        },
+        "valueQuantity": {
+          "value": 115,
+          "unit": "mmHg"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "subject": {
+          "reference": "Patient/q2-209"
+        },
+        "valueQuantity": {
+          "value": 72,
+          "unit": "/min"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "subject": {
+          "reference": "Patient/q2-209"
+        },
+        "valueQuantity": {
+          "value": 36.6,
+          "unit": "Cel"
+        }
+      }
+    }
+  ]
+}

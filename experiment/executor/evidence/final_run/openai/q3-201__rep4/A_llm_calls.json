@@ -1,0 +1,64 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nUM recurso MedicationStatement por medicamento mencionado na narrativa (zero,\num, ou vários — nunca invente um medicamento não mencionado). Cada\nMedicationStatement: status (code: active|completed|stopped),\nmedicationCodeableConcept.coding[0] {system: \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\ncode, display}, dosage[0].doseAndRate[0].doseQuantity {value, unit},\neffectivePeriod {start (YYYY-MM-DD), end se mencionado}, subject.reference\n(copie literalmente o valor fornecido abaixo).\n\nsubject.reference a usar (quando aplicável): \"Patient/q3-201\"\n\nNarrativa clínica:\n\"\"\"\nMarcelo Andrade Costa faz uso de Losartana 50mg, ativa, desde março de 2021.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationStatement\",\n        \"status\": \"active\",\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\n              \"code\": \"losartana\",\n              \"display\": \"Losartana\"\n            }\n          ]\n        },\n        \"dosage\": [\n          {\n            \"doseAndRate\": [\n              {\n                \"doseQuantity\": {\n                  \"value\": 50,\n                  \"unit\": \"mg\"\n                }\n              }\n            ]\n          }\n        ],\n        \"effectivePeriod\": {\n          \"start\": \"2021-03-01\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q3-201\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "MedicationStatement",
+            "status": "active",
+            "medicationCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                  "code": "losartana",
+                  "display": "Losartana"
+                }
+              ]
+            },
+            "dosage": [
+              {
+                "doseAndRate": [
+                  {
+                    "doseQuantity": {
+                      "value": 50,
+                      "unit": "mg"
+                    }
+                  }
+                ]
+              }
+            ],
+            "effectivePeriod": {
+              "start": "2021-03-01"
+            },
+            "subject": {
+              "reference": "Patient/q3-201"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gpt-4o-mini-2024-07-18",
+    "usage": {
+      "prompt_tokens": 260,
+      "completion_tokens": 199,
+      "total_tokens": 459,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

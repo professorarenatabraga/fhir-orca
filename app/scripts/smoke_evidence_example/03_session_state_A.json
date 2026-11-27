@@ -1,0 +1,33 @@
+{
+  "session_id": "smoke-A-544b42a0",
+  "profile_url": "http://example.org/fhir/Questionnaire/rastreio-smoke|1.0",
+  "filled": {
+    "patient-name": "Maria da Silva Teste",
+    "patient-birthdate": "1985-04-12",
+    "patient-gender": "female",
+    "patient-consent": true,
+    "smoker": "yes",
+    "smoking-years": 12,
+    "bp-code": "Pressão arterial sistólica/diastólica",
+    "bp-value": 128.5,
+    "bp-status": "final",
+    "hr-code": "Frequência cardíaca",
+    "hr-value": 76,
+    "hr-status": "final"
+  },
+  "pending": [
+    "patient-name",
+    "patient-birthdate",
+    "patient-gender",
+    "patient-consent",
+    "smoker",
+    "smoking-years",
+    "bp-code",
+    "bp-value",
+    "bp-status",
+    "hr-code",
+    "hr-value",
+    "hr-status"
+  ],
+  "history": []
+}

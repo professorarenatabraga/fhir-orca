@@ -1,0 +1,73 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q2-203",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-203",
+        "name": [
+          {
+            "text": "Cristiane Moura Duarte"
+          }
+        ],
+        "birthDate": "1990-12-27"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "1",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "valueQuantity": {
+          "value": 118,
+          "unit": "mmHg"
+        },
+        "subject": {
+          "reference": "Patient/q2-203"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "2",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "valueQuantity": {
+          "value": 70,
+          "unit": "/min"
+        },
+        "subject": {
+          "reference": "Patient/q2-203"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/3",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "3",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "valueQuantity": {
+          "value": 36.5,
+          "unit": "Cel"
+        },
+        "subject": {
+          "reference": "Patient/q2-203"
+        }
+      }
+    }
+  ]
+}

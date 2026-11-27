@@ -1,0 +1,30 @@
+{
+  "resourceType": "Questionnaire",
+  "url": "http://example.org/fhir/Questionnaire/rastreio-smoke-legacy",
+  "version": "1.0",
+  "status": "active",
+  "item": [
+    {
+      "linkId": "Patient.name.text",
+      "text": "Nome completo",
+      "type": "string",
+      "required": true
+    },
+    {
+      "linkId": "Patient.birthDate",
+      "text": "Data de nascimento",
+      "type": "date",
+      "required": true
+    },
+    {
+      "linkId": "Patient.gender",
+      "text": "Sexo",
+      "type": "choice",
+      "required": true,
+      "answerOption": [
+        {"valueString": "male"},
+        {"valueString": "female"}
+      ]
+    }
+  ]
+}

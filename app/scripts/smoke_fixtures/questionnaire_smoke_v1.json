@@ -1,0 +1,146 @@
+{
+  "resourceType": "Questionnaire",
+  "url": "http://example.org/fhir/Questionnaire/rastreio-smoke",
+  "version": "1.0",
+  "status": "active",
+  "item": [
+    {
+      "linkId": "patient-name",
+      "text": "Qual seu nome completo?",
+      "type": "string",
+      "required": true,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.name.text"
+    },
+    {
+      "linkId": "patient-birthdate",
+      "text": "Data de nascimento",
+      "type": "date",
+      "required": true,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.birthDate"
+    },
+    {
+      "linkId": "patient-gender",
+      "text": "Sexo",
+      "type": "choice",
+      "required": true,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.gender",
+      "answerOption": [
+        {
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "code": "male",
+            "display": "Masculino"
+          }
+        },
+        {
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "code": "female",
+            "display": "Feminino"
+          }
+        },
+        {
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "code": "other",
+            "display": "Outro"
+          }
+        }
+      ]
+    },
+    {
+      "linkId": "patient-consent",
+      "text": "Você consente com o uso dos dados para o rastreamento?",
+      "type": "boolean",
+      "required": true,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.extension('http://example.org/fhir/StructureDefinition/data-consent-smoke').valueBoolean"
+    },
+    {
+      "linkId": "smoker",
+      "text": "Você fuma?",
+      "type": "choice",
+      "required": true,
+      "answerValueSet": "http://example.org/fhir/ValueSet/tobacco-yes-no-smoke|1.0",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.extension('http://example.org/fhir/StructureDefinition/tobacco-use-smoke')"
+    },
+    {
+      "linkId": "smoking-years",
+      "text": "Há quantos anos fuma?",
+      "type": "integer",
+      "required": false,
+      "enableWhen": [
+        {
+          "question": "smoker",
+          "operator": "=",
+          "answerCoding": {
+            "system": "http://example.org/fhir/CodeSystem/yes-no-smoke",
+            "code": "yes"
+          }
+        }
+      ],
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.extension('http://example.org/fhir/StructureDefinition/tobacco-years-smoke').valueInteger"
+    },
+    {
+      "linkId": "vital-signs-bp",
+      "text": "Pressão arterial",
+      "type": "group",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation",
+      "item": [
+        {
+          "linkId": "bp-code",
+          "text": "Descrição da medição",
+          "type": "string",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+          "required": true
+        },
+        {
+          "linkId": "bp-value",
+          "text": "Valor da pressão (mmHg)",
+          "type": "decimal",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.value"
+        },
+        {
+          "linkId": "bp-status",
+          "text": "Status da observação",
+          "type": "choice",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+          "answerOption": [
+            {"valueString": "final"}
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "vital-signs-hr",
+      "text": "Frequência cardíaca",
+      "type": "group",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation",
+      "item": [
+        {
+          "linkId": "hr-code",
+          "text": "Descrição da medição",
+          "type": "string",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+          "required": true
+        },
+        {
+          "linkId": "hr-value",
+          "text": "Valor da frequência (bpm)",
+          "type": "integer",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueInteger"
+        },
+        {
+          "linkId": "hr-status",
+          "text": "Status da observação",
+          "type": "choice",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+          "answerOption": [
+            {"valueString": "final"}
+          ]
+        }
+      ]
+    }
+  ]
+}

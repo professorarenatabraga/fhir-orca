@@ -1,0 +1,519 @@
+{
+  "profile_url": "http://example.org/fhir/Questionnaire/rastreio-smoke-sdc|1.0",
+  "slots": [
+    {
+      "slot_id": "patient-name",
+      "fhir_path": "patient-name",
+      "type": "string",
+      "min": 0,
+      "max": 1,
+      "required": true,
+      "value_set_url": null,
+      "regex": null,
+      "examples": [],
+      "prompt_template": "Qual seu nome completo?",
+      "label": "Qual seu nome completo?",
+      "repeats": false,
+      "answer_options": [],
+      "answer_options_source": null,
+      "max_length": null,
+      "initial": null,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.name.text",
+      "extraction_path": {
+        "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Patient",
+        "resource_type": "Patient",
+        "path": "Patient.name.text",
+        "verified": true,
+        "element_id": "Patient.name",
+        "source": "hl7.fhir.r4.core@4.0.1"
+      },
+      "group_path": [
+        "patient-info"
+      ],
+      "extraction_group_path": [
+        "patient-info"
+      ],
+      "group_target_profile": "http://hl7.org/fhir/StructureDefinition/Patient",
+      "enable_when": [],
+      "enable_behavior": "any",
+      "format_hint": null,
+      "extraction_semantics": "sdc-definition-extract",
+      "sdc_unsupported_features": []
+    },
+    {
+      "slot_id": "patient-birthdate",
+      "fhir_path": "patient-birthdate",
+      "type": "date",
+      "min": 0,
+      "max": 1,
+      "required": true,
+      "value_set_url": null,
+      "regex": null,
+      "examples": [],
+      "prompt_template": "Data de nascimento",
+      "label": "Data de nascimento",
+      "repeats": false,
+      "answer_options": [],
+      "answer_options_source": null,
+      "max_length": null,
+      "initial": null,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.birthDate",
+      "extraction_path": {
+        "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Patient",
+        "resource_type": "Patient",
+        "path": "Patient.birthDate",
+        "verified": true,
+        "element_id": "Patient.birthDate",
+        "source": "hl7.fhir.r4.core@4.0.1"
+      },
+      "group_path": [
+        "patient-info"
+      ],
+      "extraction_group_path": [
+        "patient-info"
+      ],
+      "group_target_profile": "http://hl7.org/fhir/StructureDefinition/Patient",
+      "enable_when": [],
+      "enable_behavior": "any",
+      "format_hint": null,
+      "extraction_semantics": "sdc-definition-extract",
+      "sdc_unsupported_features": []
+    },
+    {
+      "slot_id": "patient-gender",
+      "fhir_path": "patient-gender",
+      "type": "choice",
+      "min": 0,
+      "max": 1,
+      "required": true,
+      "value_set_url": null,
+      "regex": null,
+      "examples": [],
+      "prompt_template": "Sexo (opções: Masculino, Feminino, Outro)",
+      "label": "Sexo",
+      "repeats": false,
+      "answer_options": [
+        {
+          "code": "male",
+          "display": "Masculino",
+          "system": "http://hl7.org/fhir/administrative-gender"
+        },
+        {
+          "code": "female",
+          "display": "Feminino",
+          "system": "http://hl7.org/fhir/administrative-gender"
+        },
+        {
+          "code": "other",
+          "display": "Outro",
+          "system": "http://hl7.org/fhir/administrative-gender"
+        }
+      ],
+      "answer_options_source": null,
+      "max_length": null,
+      "initial": null,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.gender",
+      "extraction_path": {
+        "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Patient",
+        "resource_type": "Patient",
+        "path": "Patient.gender",
+        "verified": true,
+        "element_id": "Patient.gender",
+        "source": "hl7.fhir.r4.core@4.0.1"
+      },
+      "group_path": [
+        "patient-info"
+      ],
+      "extraction_group_path": [
+        "patient-info"
+      ],
+      "group_target_profile": "http://hl7.org/fhir/StructureDefinition/Patient",
+      "enable_when": [],
+      "enable_behavior": "any",
+      "format_hint": null,
+      "extraction_semantics": "sdc-definition-extract",
+      "sdc_unsupported_features": []
+    },
+    {
+      "slot_id": "patient-consent",
+      "fhir_path": "patient-consent",
+      "type": "boolean",
+      "min": 0,
+      "max": 1,
+      "required": true,
+      "value_set_url": null,
+      "regex": null,
+      "examples": [],
+      "prompt_template": "Você consente com o uso dos dados para o rastreamento?",
+      "label": "Você consente com o uso dos dados para o rastreamento?",
+      "repeats": false,
+      "answer_options": [],
+      "answer_options_source": null,
+      "max_length": null,
+      "initial": null,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.extension('http://example.org/fhir/StructureDefinition/data-consent-smoke').valueBoolean",
+      "extraction_path": {
+        "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Patient",
+        "resource_type": "Patient",
+        "path": "Patient.extension('http://example.org/fhir/StructureDefinition/data-consent-smoke').valueBoolean",
+        "verified": true,
+        "element_id": "Patient.extension",
+        "source": "hl7.fhir.r4.core@4.0.1"
+      },
+      "group_path": [
+        "patient-info"
+      ],
+      "extraction_group_path": [
+        "patient-info"
+      ],
+      "group_target_profile": "http://hl7.org/fhir/StructureDefinition/Patient",
+      "enable_when": [],
+      "enable_behavior": "any",
+      "format_hint": null,
+      "extraction_semantics": "sdc-definition-extract",
+      "sdc_unsupported_features": []
+    },
+    {
+      "slot_id": "smoker",
+      "fhir_path": "smoker",
+      "type": "choice",
+      "min": 0,
+      "max": 1,
+      "required": true,
+      "value_set_url": "http://example.org/fhir/ValueSet/tobacco-yes-no-smoke|1.0",
+      "regex": null,
+      "examples": [],
+      "prompt_template": "Você fuma? (opções: Sim, Não)",
+      "label": "Você fuma?",
+      "repeats": false,
+      "answer_options": [
+        {
+          "code": "yes",
+          "display": "Sim",
+          "system": "http://example.org/fhir/CodeSystem/yes-no-smoke"
+        },
+        {
+          "code": "no",
+          "display": "Não",
+          "system": "http://example.org/fhir/CodeSystem/yes-no-smoke"
+        }
+      ],
+      "answer_options_source": "terminology-server-$expand",
+      "max_length": null,
+      "initial": null,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.extension('http://example.org/fhir/StructureDefinition/tobacco-use-smoke')",
+      "extraction_path": {
+        "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Patient",
+        "resource_type": "Patient",
+        "path": "Patient.extension('http://example.org/fhir/StructureDefinition/tobacco-use-smoke')",
+        "verified": true,
+        "element_id": "Patient.extension",
+        "source": "hl7.fhir.r4.core@4.0.1"
+      },
+      "group_path": [
+        "patient-info"
+      ],
+      "extraction_group_path": [
+        "patient-info"
+      ],
+      "group_target_profile": "http://hl7.org/fhir/StructureDefinition/Patient",
+      "enable_when": [],
+      "enable_behavior": "any",
+      "format_hint": null,
+      "extraction_semantics": "sdc-definition-extract",
+      "sdc_unsupported_features": []
+    },
+    {
+      "slot_id": "smoking-years",
+      "fhir_path": "smoking-years",
+      "type": "integer",
+      "min": 0,
+      "max": 1,
+      "required": false,
+      "value_set_url": null,
+      "regex": null,
+      "examples": [],
+      "prompt_template": "Há quantos anos fuma?",
+      "label": "Há quantos anos fuma?",
+      "repeats": false,
+      "answer_options": [],
+      "answer_options_source": null,
+      "max_length": null,
+      "initial": null,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.extension('http://example.org/fhir/StructureDefinition/tobacco-years-smoke').valueInteger",
+      "extraction_path": {
+        "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Patient",
+        "resource_type": "Patient",
+        "path": "Patient.extension('http://example.org/fhir/StructureDefinition/tobacco-years-smoke').valueInteger",
+        "verified": true,
+        "element_id": "Patient.extension",
+        "source": "hl7.fhir.r4.core@4.0.1"
+      },
+      "group_path": [
+        "patient-info"
+      ],
+      "extraction_group_path": [
+        "patient-info"
+      ],
+      "group_target_profile": "http://hl7.org/fhir/StructureDefinition/Patient",
+      "enable_when": [
+        {
+          "question": "smoker",
+          "operator": "=",
+          "answer": "yes"
+        }
+      ],
+      "enable_behavior": "any",
+      "format_hint": null,
+      "extraction_semantics": "sdc-definition-extract",
+      "sdc_unsupported_features": []
+    },
+    {
+      "slot_id": "bp-code",
+      "fhir_path": "bp-code",
+      "type": "string",
+      "min": 0,
+      "max": 1,
+      "required": true,
+      "value_set_url": null,
+      "regex": null,
+      "examples": [],
+      "prompt_template": "Descrição da medição",
+      "label": "Descrição da medição",
+      "repeats": false,
+      "answer_options": [],
+      "answer_options_source": null,
+      "max_length": null,
+      "initial": null,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "extraction_path": {
+        "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+        "resource_type": "Observation",
+        "path": "Observation.code.text",
+        "verified": true,
+        "element_id": "Observation.code",
+        "source": "hl7.fhir.r4.core@4.0.1"
+      },
+      "group_path": [
+        "vital-signs-bp"
+      ],
+      "extraction_group_path": [
+        "vital-signs-bp"
+      ],
+      "group_target_profile": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "enable_when": [],
+      "enable_behavior": "any",
+      "format_hint": null,
+      "extraction_semantics": "sdc-definition-extract",
+      "sdc_unsupported_features": []
+    },
+    {
+      "slot_id": "bp-value",
+      "fhir_path": "bp-value",
+      "type": "decimal",
+      "min": 0,
+      "max": 1,
+      "required": false,
+      "value_set_url": null,
+      "regex": null,
+      "examples": [],
+      "prompt_template": "Valor da pressão (mmHg)",
+      "label": "Valor da pressão (mmHg)",
+      "repeats": false,
+      "answer_options": [],
+      "answer_options_source": null,
+      "max_length": null,
+      "initial": null,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.value",
+      "extraction_path": {
+        "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+        "resource_type": "Observation",
+        "path": "Observation.valueQuantity.value",
+        "verified": true,
+        "element_id": "Observation.value[x]",
+        "source": "hl7.fhir.r4.core@4.0.1"
+      },
+      "group_path": [
+        "vital-signs-bp"
+      ],
+      "extraction_group_path": [
+        "vital-signs-bp"
+      ],
+      "group_target_profile": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "enable_when": [],
+      "enable_behavior": "any",
+      "format_hint": null,
+      "extraction_semantics": "sdc-definition-extract",
+      "sdc_unsupported_features": []
+    },
+    {
+      "slot_id": "bp-status",
+      "fhir_path": "bp-status",
+      "type": "choice",
+      "min": 0,
+      "max": 1,
+      "required": true,
+      "value_set_url": null,
+      "regex": null,
+      "examples": [],
+      "prompt_template": "Status da observação (opções: final)",
+      "label": "Status da observação",
+      "repeats": false,
+      "answer_options": [
+        {
+          "code": "final",
+          "display": "final",
+          "system": null
+        }
+      ],
+      "answer_options_source": null,
+      "max_length": null,
+      "initial": null,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "extraction_path": {
+        "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+        "resource_type": "Observation",
+        "path": "Observation.status",
+        "verified": true,
+        "element_id": "Observation.status",
+        "source": "hl7.fhir.r4.core@4.0.1"
+      },
+      "group_path": [
+        "vital-signs-bp"
+      ],
+      "extraction_group_path": [
+        "vital-signs-bp"
+      ],
+      "group_target_profile": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "enable_when": [],
+      "enable_behavior": "any",
+      "format_hint": null,
+      "extraction_semantics": "sdc-definition-extract",
+      "sdc_unsupported_features": []
+    },
+    {
+      "slot_id": "hr-code",
+      "fhir_path": "hr-code",
+      "type": "string",
+      "min": 0,
+      "max": 1,
+      "required": true,
+      "value_set_url": null,
+      "regex": null,
+      "examples": [],
+      "prompt_template": "Descrição da medição",
+      "label": "Descrição da medição",
+      "repeats": false,
+      "answer_options": [],
+      "answer_options_source": null,
+      "max_length": null,
+      "initial": null,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "extraction_path": {
+        "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+        "resource_type": "Observation",
+        "path": "Observation.code.text",
+        "verified": true,
+        "element_id": "Observation.code",
+        "source": "hl7.fhir.r4.core@4.0.1"
+      },
+      "group_path": [
+        "vital-signs-hr"
+      ],
+      "extraction_group_path": [
+        "vital-signs-hr"
+      ],
+      "group_target_profile": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "enable_when": [],
+      "enable_behavior": "any",
+      "format_hint": null,
+      "extraction_semantics": "sdc-definition-extract",
+      "sdc_unsupported_features": []
+    },
+    {
+      "slot_id": "hr-value",
+      "fhir_path": "hr-value",
+      "type": "integer",
+      "min": 0,
+      "max": 1,
+      "required": false,
+      "value_set_url": null,
+      "regex": null,
+      "examples": [],
+      "prompt_template": "Valor da frequência (bpm)",
+      "label": "Valor da frequência (bpm)",
+      "repeats": false,
+      "answer_options": [],
+      "answer_options_source": null,
+      "max_length": null,
+      "initial": null,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueInteger",
+      "extraction_path": {
+        "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+        "resource_type": "Observation",
+        "path": "Observation.valueInteger",
+        "verified": true,
+        "element_id": "Observation.value[x]",
+        "source": "hl7.fhir.r4.core@4.0.1"
+      },
+      "group_path": [
+        "vital-signs-hr"
+      ],
+      "extraction_group_path": [
+        "vital-signs-hr"
+      ],
+      "group_target_profile": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "enable_when": [],
+      "enable_behavior": "any",
+      "format_hint": null,
+      "extraction_semantics": "sdc-definition-extract",
+      "sdc_unsupported_features": []
+    },
+    {
+      "slot_id": "hr-status",
+      "fhir_path": "hr-status",
+      "type": "choice",
+      "min": 0,
+      "max": 1,
+      "required": true,
+      "value_set_url": null,
+      "regex": null,
+      "examples": [],
+      "prompt_template": "Status da observação (opções: final)",
+      "label": "Status da observação",
+      "repeats": false,
+      "answer_options": [
+        {
+          "code": "final",
+          "display": "final",
+          "system": null
+        }
+      ],
+      "answer_options_source": null,
+      "max_length": null,
+      "initial": null,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "extraction_path": {
+        "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+        "resource_type": "Observation",
+        "path": "Observation.status",
+        "verified": true,
+        "element_id": "Observation.status",
+        "source": "hl7.fhir.r4.core@4.0.1"
+      },
+      "group_path": [
+        "vital-signs-hr"
+      ],
+      "extraction_group_path": [
+        "vital-signs-hr"
+      ],
+      "group_target_profile": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "enable_when": [],
+      "enable_behavior": "any",
+      "format_hint": null,
+      "extraction_semantics": "sdc-definition-extract",
+      "sdc_unsupported_features": []
+    }
+  ],
+  "root_extraction": null
+}

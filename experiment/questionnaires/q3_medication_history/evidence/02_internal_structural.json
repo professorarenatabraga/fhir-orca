@@ -1,0 +1,252 @@
+[
+  {
+    "resource_type": "MedicationStatement",
+    "profile": null,
+    "validation_source": "hapi-$validate",
+    "mode": null,
+    "execution_status": "completed",
+    "conformance_status": "valid",
+    "reason": null,
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "Terminology_PassThrough_TX_Message",
+            "display": null
+          }
+        ],
+        "diagnostics": "CodeSystem is unknown and can't be validated: http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications for 'http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications#losartan'",
+        "expression": [
+          "MedicationStatement.medication.ofType(CodeableConcept)"
+        ],
+        "location": [
+          "MedicationStatement.medication.ofType(CodeableConcept)",
+          "Line[1] Col[207]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+            "display": null
+          }
+        ],
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "MedicationStatement"
+        ],
+        "location": [
+          "MedicationStatement",
+          "Line[1] Col[366]"
+        ]
+      }
+    ],
+    "raw_operation_outcome": {
+      "resourceType": "OperationOutcome",
+      "issue": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 207
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "Terminology_PassThrough_TX_Message"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "Terminology_PassThrough_TX_Message"
+              }
+            ]
+          },
+          "diagnostics": "CodeSystem is unknown and can't be validated: http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications for 'http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications#losartan'",
+          "location": [
+            "MedicationStatement.medication.ofType(CodeableConcept)",
+            "Line[1] Col[207]"
+          ],
+          "expression": [
+            "MedicationStatement.medication.ofType(CodeableConcept)"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 366
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+              }
+            ]
+          },
+          "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "MedicationStatement",
+            "Line[1] Col[366]"
+          ],
+          "expression": [
+            "MedicationStatement"
+          ]
+        }
+      ]
+    },
+    "duration_ms": 30.255410994868726
+  },
+  {
+    "resource_type": "MedicationStatement",
+    "profile": null,
+    "validation_source": "hapi-$validate",
+    "mode": null,
+    "execution_status": "completed",
+    "conformance_status": "valid",
+    "reason": null,
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "Terminology_PassThrough_TX_Message",
+            "display": null
+          }
+        ],
+        "diagnostics": "CodeSystem is unknown and can't be validated: http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications for 'http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications#metformin'",
+        "expression": [
+          "MedicationStatement.medication.ofType(CodeableConcept)"
+        ],
+        "location": [
+          "MedicationStatement.medication.ofType(CodeableConcept)",
+          "Line[1] Col[209]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+            "display": null
+          }
+        ],
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "MedicationStatement"
+        ],
+        "location": [
+          "MedicationStatement",
+          "Line[1] Col[369]"
+        ]
+      }
+    ],
+    "raw_operation_outcome": {
+      "resourceType": "OperationOutcome",
+      "issue": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 209
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "Terminology_PassThrough_TX_Message"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "Terminology_PassThrough_TX_Message"
+              }
+            ]
+          },
+          "diagnostics": "CodeSystem is unknown and can't be validated: http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications for 'http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications#metformin'",
+          "location": [
+            "MedicationStatement.medication.ofType(CodeableConcept)",
+            "Line[1] Col[209]"
+          ],
+          "expression": [
+            "MedicationStatement.medication.ofType(CodeableConcept)"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 369
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+              }
+            ]
+          },
+          "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "MedicationStatement",
+            "Line[1] Col[369]"
+          ],
+          "expression": [
+            "MedicationStatement"
+          ]
+        }
+      ]
+    },
+    "duration_ms": 30.210450990125537
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "resourceType": "OperationOutcome",
+  "issue": [ {
+    "severity": "error",
+    "code": "processing",
+    "diagnostics": "HAPI-2788: Unknown ValueSet: http%3A%2F%2Fexample.org%2Ffhir%2FValueSet%2Fnao-existe-probe"
+  } ]
+}

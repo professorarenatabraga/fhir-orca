@@ -1,0 +1,16 @@
+{
+  "external_structural": [],
+  "external_terminology": [],
+  "element_score_records": [
+    {
+      "element_id": "med-status[0]",
+      "element_type": "text",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-name[0]",
+      "element_type": "coding",
+      "verdict": "mismatch_invalid"
+    }
+  ]
+}

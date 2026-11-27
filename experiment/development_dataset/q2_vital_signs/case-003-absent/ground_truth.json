@@ -1,0 +1,49 @@
+{
+  "case_id": "q2-003",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q2-vital-signs|1.0",
+  "stratum": "absent",
+  "language": "pt-BR",
+  "elements": [
+    {
+      "element_id": "patient-name",
+      "element_type": "text",
+      "value": "Paulo Henrique Lima",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "patient-birthdate",
+      "element_type": "date",
+      "value": "1988-09-30",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "bp-value",
+      "element_type": "quantity",
+      "value": {
+        "value": 118,
+        "unit": "mmHg"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "hr-value",
+      "element_type": "quantity",
+      "value": {
+        "value": 72,
+        "unit": "/min"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "temp-value",
+      "element_type": "quantity",
+      "value": null,
+      "state": "not-mentioned",
+      "expected_absent": false
+    }
+  ]
+}

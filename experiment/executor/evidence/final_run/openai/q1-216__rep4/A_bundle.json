@@ -1,0 +1,76 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q1-216",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q1-216",
+        "name": [
+          {
+            "text": "Otavio Peixoto Braga"
+          }
+        ],
+        "birthDate": "1970-06-13",
+        "gender": "male"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-216"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Tempo de tabagismo (anos)"
+        },
+        "valueInteger": 12,
+        "subject": {
+          "reference": "Patient/q1-216"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/3",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-216"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/4",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Duração da lesão bucal (semanas)"
+        },
+        "valueInteger": 6,
+        "subject": {
+          "reference": "Patient/q1-216"
+        }
+      }
+    }
+  ]
+}

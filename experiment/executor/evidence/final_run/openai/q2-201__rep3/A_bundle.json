@@ -1,0 +1,70 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q2-201",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-201",
+        "name": [
+          {
+            "text": "Helena Prado Xavier"
+          }
+        ],
+        "birthDate": "1972-02-18"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "valueQuantity": {
+          "value": 128,
+          "unit": "mmHg"
+        },
+        "subject": {
+          "reference": "Patient/q2-201"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "valueQuantity": {
+          "value": 76,
+          "unit": "/min"
+        },
+        "subject": {
+          "reference": "Patient/q2-201"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/3",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "valueQuantity": {
+          "value": 36.7,
+          "unit": "Cel"
+        },
+        "subject": {
+          "reference": "Patient/q2-201"
+        }
+      }
+    }
+  ]
+}

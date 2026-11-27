@@ -1,0 +1,122 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até seis recursos Observation, um por fator de\nrisco mencionado na narrativa. Patient: name[0].text, birthDate (YYYY-MM-DD),\ngender (male|female|other|unknown). Cada Observation mencionada:\ncode.text (um destes textos exatos: \"Uso de tabaco\", \"Tempo de tabagismo (anos)\",\n\"Uso de álcool\", \"Lesão bucal persistente\", \"Duração da lesão bucal (semanas)\",\n\"Histórico familiar de câncer de boca\"), status \"final\", e valueBoolean (para os\nquatro primeiros) ou valueInteger (para os dois de tempo/duração).\n\nsubject.reference a usar (quando aplicável): \"Patient/q1-222\"\n\nNarrativa clínica:\n\"\"\"\npaciente Paulo... Paulo Cesar Siqueira, nasc [inaudível] 09 02 1966, hum, fuma sim, ééé, um maço [ruído] por dia isso mesmo, faz uns 22 anos. bebe também, [pausa] direto. tem uma, éé, lesão na boca, [ruído] há umas 6 semanas. família, hum, o irmão teve câncer de boca.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q1-222\",\n        \"name\": [\n          {\n            \"text\": \"Paulo Cesar Siqueira\"\n          }\n        ],\n        \"birthDate\": \"1966-02-09\",\n        \"gender\": \"male\"\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"code\": {\n          \"text\": \"Uso de tabaco\"\n        },\n        \"status\": \"final\",\n        \"valueBoolean\": true,\n        \"subject\": {\n          \"reference\": \"Patient/q1-222\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"code\": {\n          \"text\": \"Tempo de tabagismo (anos)\"\n        },\n        \"status\": \"final\",\n        \"valueInteger\": 22,\n        \"subject\": {\n          \"reference\": \"Patient/q1-222\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"code\": {\n          \"text\": \"Uso de álcool\"\n        },\n        \"status\": \"final\",\n        \"valueBoolean\": true,\n        \"subject\": {\n          \"reference\": \"Patient/q1-222\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"code\": {\n          \"text\": \"Lesão bucal persistente\"\n        },\n        \"status\": \"final\",\n        \"valueBoolean\": true,\n        \"subject\": {\n          \"reference\": \"Patient/q1-222\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"code\": {\n          \"text\": \"Duração da lesão bucal (semanas)\"\n        },\n        \"status\": \"final\",\n        \"valueInteger\": 6,\n        \"subject\": {\n          \"reference\": \"Patient/q1-222\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"code\": {\n          \"text\": \"Histórico familiar de câncer de boca\"\n        },\n        \"status\": \"final\",\n        \"valueBoolean\": true,\n        \"subject\": {\n          \"reference\": \"Patient/q1-222\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q1-222",
+            "name": [
+              {
+                "text": "Paulo Cesar Siqueira"
+              }
+            ],
+            "birthDate": "1966-02-09",
+            "gender": "male"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "code": {
+              "text": "Uso de tabaco"
+            },
+            "status": "final",
+            "valueBoolean": true,
+            "subject": {
+              "reference": "Patient/q1-222"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "code": {
+              "text": "Tempo de tabagismo (anos)"
+            },
+            "status": "final",
+            "valueInteger": 22,
+            "subject": {
+              "reference": "Patient/q1-222"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "code": {
+              "text": "Uso de álcool"
+            },
+            "status": "final",
+            "valueBoolean": true,
+            "subject": {
+              "reference": "Patient/q1-222"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "code": {
+              "text": "Lesão bucal persistente"
+            },
+            "status": "final",
+            "valueBoolean": true,
+            "subject": {
+              "reference": "Patient/q1-222"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "code": {
+              "text": "Duração da lesão bucal (semanas)"
+            },
+            "status": "final",
+            "valueInteger": 6,
+            "subject": {
+              "reference": "Patient/q1-222"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "code": {
+              "text": "Histórico familiar de câncer de boca"
+            },
+            "status": "final",
+            "valueBoolean": true,
+            "subject": {
+              "reference": "Patient/q1-222"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gpt-4o-mini-2024-07-18",
+    "usage": {
+      "prompt_tokens": 349,
+      "completion_tokens": 520,
+      "total_tokens": 869,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

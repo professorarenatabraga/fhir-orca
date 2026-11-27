@@ -1,0 +1,90 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q1-213",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q1-213",
+        "name": [
+          {
+            "text": "Renata Bezerra Lopes"
+          }
+        ],
+        "birthDate": "1979-09-09",
+        "gender": "female"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-213"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-213"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/3",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-213"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/4",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Duração da lesão bucal (semanas)"
+        },
+        "valueInteger": 9,
+        "subject": {
+          "reference": "Patient/q1-213"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/5",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Histórico familiar de câncer de boca"
+        },
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-213"
+        }
+      }
+    }
+  ]
+}

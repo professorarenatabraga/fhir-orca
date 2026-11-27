@@ -1,0 +1,84 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q1-108",
+        "name": [
+          {
+            "text": "Ricardo Almeida Sena"
+          }
+        ],
+        "gender": "unknown",
+        "birthDate": "1968-03-14"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "subject": {
+          "reference": "Patient/q1-108"
+        },
+        "valueBoolean": true
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Tempo de tabagismo (anos)"
+        },
+        "subject": {
+          "reference": "Patient/q1-108"
+        },
+        "valueInteger": 15
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "subject": {
+          "reference": "Patient/q1-108"
+        },
+        "valueBoolean": false
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "subject": {
+          "reference": "Patient/q1-108"
+        },
+        "valueBoolean": false
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Histórico familiar de câncer de boca"
+        },
+        "subject": {
+          "reference": "Patient/q1-108"
+        },
+        "valueBoolean": false
+      }
+    }
+  ]
+}

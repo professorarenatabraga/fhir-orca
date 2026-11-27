@@ -1,0 +1,57 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "status": "stopped",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+              "code": "sinvastatina",
+              "display": "Sinvastatina"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/q3-213"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+              "code": "losartana",
+              "display": "Losartana"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/q3-213"
+        },
+        "effectivePeriod": {
+          "start": "2021-07-01"
+        },
+        "dosage": [
+          {
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 50,
+                  "unit": "mg"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

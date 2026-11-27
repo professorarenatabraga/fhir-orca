@@ -1,0 +1,1471 @@
+[
+  {
+    "resource_type": "Patient",
+    "profile": null,
+    "validation_source": "hapi-$validate",
+    "mode": null,
+    "execution_status": "completed",
+    "conformance_status": "valid",
+    "reason": null,
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+            "display": null
+          }
+        ],
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Patient"
+        ],
+        "location": [
+          "Patient",
+          "Line[1] Col[102]"
+        ]
+      }
+    ],
+    "raw_operation_outcome": {
+      "resourceType": "OperationOutcome",
+      "issue": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 102
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+              }
+            ]
+          },
+          "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Patient",
+            "Line[1] Col[102]"
+          ],
+          "expression": [
+            "Patient"
+          ]
+        }
+      ]
+    },
+    "duration_ms": 50.29779500910081
+  },
+  {
+    "resource_type": "Observation",
+    "profile": null,
+    "validation_source": "hapi-$validate",
+    "mode": null,
+    "execution_status": "completed",
+    "conformance_status": "valid",
+    "reason": null,
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+            "display": null
+          }
+        ],
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[100]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_a_subject",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have a subject",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[100]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_a_performer",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have a performer",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[100]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have an effective[x] ()",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[100]"
+        ]
+      }
+    ],
+    "raw_operation_outcome": {
+      "resourceType": "OperationOutcome",
+      "issue": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 100
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+              }
+            ]
+          },
+          "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Observation",
+            "Line[1] Col[100]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 100
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_a_subject"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_a_subject"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have a subject",
+          "location": [
+            "Observation",
+            "Line[1] Col[100]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 100
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_a_performer"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_a_performer"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Observation",
+            "Line[1] Col[100]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 100
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have an effective[x] ()",
+          "location": [
+            "Observation",
+            "Line[1] Col[100]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        }
+      ]
+    },
+    "duration_ms": 27.541158022359014
+  },
+  {
+    "resource_type": "Observation",
+    "profile": null,
+    "validation_source": "hapi-$validate",
+    "mode": null,
+    "execution_status": "completed",
+    "conformance_status": "valid",
+    "reason": null,
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+            "display": null
+          }
+        ],
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[110]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_a_subject",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have a subject",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[110]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_a_performer",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have a performer",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[110]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have an effective[x] ()",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[110]"
+        ]
+      }
+    ],
+    "raw_operation_outcome": {
+      "resourceType": "OperationOutcome",
+      "issue": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 110
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+              }
+            ]
+          },
+          "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Observation",
+            "Line[1] Col[110]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 110
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_a_subject"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_a_subject"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have a subject",
+          "location": [
+            "Observation",
+            "Line[1] Col[110]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 110
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_a_performer"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_a_performer"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Observation",
+            "Line[1] Col[110]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 110
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have an effective[x] ()",
+          "location": [
+            "Observation",
+            "Line[1] Col[110]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        }
+      ]
+    },
+    "duration_ms": 29.240322997793555
+  },
+  {
+    "resource_type": "Observation",
+    "profile": null,
+    "validation_source": "hapi-$validate",
+    "mode": null,
+    "execution_status": "completed",
+    "conformance_status": "valid",
+    "reason": null,
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+            "display": null
+          }
+        ],
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[100]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_a_subject",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have a subject",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[100]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_a_performer",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have a performer",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[100]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have an effective[x] ()",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[100]"
+        ]
+      }
+    ],
+    "raw_operation_outcome": {
+      "resourceType": "OperationOutcome",
+      "issue": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 100
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+              }
+            ]
+          },
+          "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Observation",
+            "Line[1] Col[100]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 100
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_a_subject"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_a_subject"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have a subject",
+          "location": [
+            "Observation",
+            "Line[1] Col[100]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 100
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_a_performer"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_a_performer"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Observation",
+            "Line[1] Col[100]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 100
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have an effective[x] ()",
+          "location": [
+            "Observation",
+            "Line[1] Col[100]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        }
+      ]
+    },
+    "duration_ms": 40.084520005621016
+  },
+  {
+    "resource_type": "Observation",
+    "profile": null,
+    "validation_source": "hapi-$validate",
+    "mode": null,
+    "execution_status": "completed",
+    "conformance_status": "valid",
+    "reason": null,
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+            "display": null
+          }
+        ],
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[110]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_a_subject",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have a subject",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[110]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_a_performer",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have a performer",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[110]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have an effective[x] ()",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[110]"
+        ]
+      }
+    ],
+    "raw_operation_outcome": {
+      "resourceType": "OperationOutcome",
+      "issue": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 110
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+              }
+            ]
+          },
+          "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Observation",
+            "Line[1] Col[110]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 110
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_a_subject"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_a_subject"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have a subject",
+          "location": [
+            "Observation",
+            "Line[1] Col[110]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 110
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_a_performer"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_a_performer"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Observation",
+            "Line[1] Col[110]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 110
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have an effective[x] ()",
+          "location": [
+            "Observation",
+            "Line[1] Col[110]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        }
+      ]
+    },
+    "duration_ms": 33.427624992327765
+  },
+  {
+    "resource_type": "Observation",
+    "profile": null,
+    "validation_source": "hapi-$validate",
+    "mode": null,
+    "execution_status": "completed",
+    "conformance_status": "valid",
+    "reason": null,
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+            "display": null
+          }
+        ],
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[116]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_a_subject",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have a subject",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[116]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_a_performer",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have a performer",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[116]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have an effective[x] ()",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[116]"
+        ]
+      }
+    ],
+    "raw_operation_outcome": {
+      "resourceType": "OperationOutcome",
+      "issue": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 116
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+              }
+            ]
+          },
+          "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Observation",
+            "Line[1] Col[116]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 116
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_a_subject"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_a_subject"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have a subject",
+          "location": [
+            "Observation",
+            "Line[1] Col[116]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 116
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_a_performer"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_a_performer"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Observation",
+            "Line[1] Col[116]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 116
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have an effective[x] ()",
+          "location": [
+            "Observation",
+            "Line[1] Col[116]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        }
+      ]
+    },
+    "duration_ms": 46.82212500483729
+  },
+  {
+    "resource_type": "Observation",
+    "profile": null,
+    "validation_source": "hapi-$validate",
+    "mode": null,
+    "execution_status": "completed",
+    "conformance_status": "valid",
+    "reason": null,
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6",
+            "display": null
+          }
+        ],
+        "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[124]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_a_subject",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have a subject",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[124]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_a_performer",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have a performer",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[124]"
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "processing",
+        "details_text": null,
+        "details_codings": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod",
+            "display": null
+          }
+        ],
+        "diagnostics": "Best Practice Recommendation: In general, all observations should have an effective[x] ()",
+        "expression": [
+          "Observation"
+        ],
+        "location": [
+          "Observation",
+          "Line[1] Col[124]"
+        ]
+      }
+    ],
+    "raw_operation_outcome": {
+      "resourceType": "OperationOutcome",
+      "issue": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 124
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+              }
+            ]
+          },
+          "diagnostics": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Observation",
+            "Line[1] Col[124]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 124
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_a_subject"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_a_subject"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have a subject",
+          "location": [
+            "Observation",
+            "Line[1] Col[124]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 124
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_a_performer"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_a_performer"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Observation",
+            "Line[1] Col[124]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 1
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 124
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueString": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod"
+            }
+          ],
+          "severity": "warning",
+          "code": "processing",
+          "details": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/java-core-messageId",
+                "code": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod"
+              }
+            ]
+          },
+          "diagnostics": "Best Practice Recommendation: In general, all observations should have an effective[x] ()",
+          "location": [
+            "Observation",
+            "Line[1] Col[124]"
+          ],
+          "expression": [
+            "Observation"
+          ]
+        }
+      ]
+    },
+    "duration_ms": 28.71759800473228
+  }
+]

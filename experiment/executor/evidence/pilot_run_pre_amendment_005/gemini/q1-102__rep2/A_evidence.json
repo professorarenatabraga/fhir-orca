@@ -1,0 +1,41 @@
+{
+  "external_structural": [],
+  "external_terminology": [],
+  "element_score_records": [
+    {
+      "element_id": "patient-name",
+      "element_type": "text",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "patient-birthdate",
+      "element_type": "date",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "tobacco-use",
+      "element_type": "boolean",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "tobacco-years",
+      "element_type": "numeric",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "alcohol-use",
+      "element_type": "boolean",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "oral-lesion-present",
+      "element_type": "boolean",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "patient-gender",
+      "element_type": "text",
+      "verdict": "false_positive_hallucinated"
+    }
+  ]
+}

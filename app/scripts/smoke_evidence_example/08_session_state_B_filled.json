@@ -1,0 +1,13 @@
+{
+  "patient-name": "Maria da Silva Teste",
+  "patient-birthdate": "1985-04-12",
+  "patient-gender": "female",
+  "patient-consent": true,
+  "smoker": "no",
+  "bp-code": "Pressão arterial sistólica/diastólica",
+  "bp-value": 128.5,
+  "bp-status": "final",
+  "hr-code": "Frequência cardíaca",
+  "hr-value": 76,
+  "hr-status": "final"
+}

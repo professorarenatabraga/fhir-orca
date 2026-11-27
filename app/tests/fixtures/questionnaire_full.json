@@ -1,0 +1,84 @@
+{
+  "resourceType": "Questionnaire",
+  "url": "http://example.org/fhir/Questionnaire/rastreio-teste",
+  "version": "1.0",
+  "status": "active",
+  "item": [
+    {
+      "linkId": "patient-name",
+      "text": "Qual seu nome completo?",
+      "type": "string",
+      "required": true,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.name.text"
+    },
+    {
+      "linkId": "patient-gender",
+      "text": "Sexo",
+      "type": "choice",
+      "required": true,
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.gender",
+      "answerOption": [
+        {"valueCoding": {"system": "http://hl7.org/fhir/administrative-gender", "code": "male", "display": "Masculino"}},
+        {"valueCoding": {"system": "http://hl7.org/fhir/administrative-gender", "code": "female", "display": "Feminino"}}
+      ]
+    },
+    {
+      "linkId": "smoker",
+      "text": "Você fuma?",
+      "type": "choice",
+      "required": true,
+      "answerValueSet": "http://example.org/fhir/ValueSet/yes-no"
+    },
+    {
+      "linkId": "smoking-years",
+      "text": "Há quantos anos fuma?",
+      "type": "integer",
+      "required": false,
+      "enableWhen": [
+        {"question": "smoker", "operator": "=", "answerCoding": {"system": "http://example.org/fhir/CodeSystem/yes-no", "code": "yes"}}
+      ]
+    },
+    {
+      "linkId": "demografia",
+      "text": "Demografia",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "age",
+          "text": "Idade",
+          "type": "integer",
+          "required": true,
+          "maxLength": 3
+        }
+      ]
+    },
+    {
+      "linkId": "vital-signs-bp",
+      "text": "Pressão arterial",
+      "type": "group",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation",
+      "item": [
+        {
+          "linkId": "bp-value",
+          "text": "Valor da pressão (mmHg)",
+          "type": "integer",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueInteger"
+        }
+      ]
+    },
+    {
+      "linkId": "vital-signs-hr",
+      "text": "Frequência cardíaca",
+      "type": "group",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation",
+      "item": [
+        {
+          "linkId": "hr-value",
+          "text": "Valor da frequência (bpm)",
+          "type": "integer",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueInteger"
+        }
+      ]
+    }
+  ]
+}

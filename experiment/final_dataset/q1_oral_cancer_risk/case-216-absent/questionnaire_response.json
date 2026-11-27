@@ -1,0 +1,83 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q1-oral-cancer-risk|1.0",
+  "status": "completed",
+  "item": [
+    {
+      "linkId": "patient-name",
+      "answer": [
+        {
+          "valueString": "Otavio Peixoto Braga"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-birthdate",
+      "answer": [
+        {
+          "valueDate": "1970-06-13"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-gender",
+      "answer": [
+        {
+          "valueString": "male"
+        }
+      ]
+    },
+    {
+      "linkId": "tobacco-use",
+      "item": [
+        {
+          "linkId": "tobacco-use-value",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "tobacco-years",
+      "item": [
+        {
+          "linkId": "tobacco-years-value",
+          "answer": [
+            {
+              "valueInteger": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "oral-lesion",
+      "item": [
+        {
+          "linkId": "oral-lesion-value",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "lesion-duration",
+      "item": [
+        {
+          "linkId": "lesion-duration-value",
+          "answer": [
+            {
+              "valueInteger": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

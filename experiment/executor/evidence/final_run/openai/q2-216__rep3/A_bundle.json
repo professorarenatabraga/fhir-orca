@@ -1,0 +1,53 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q2-216",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-216",
+        "name": [
+          {
+            "text": "Leandro Nascimento Souza"
+          }
+        ],
+        "birthDate": "1979-03-02"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "valueQuantity": {
+          "value": 124,
+          "unit": "mmHg"
+        },
+        "subject": {
+          "reference": "Patient/q2-216"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "valueQuantity": {
+          "value": 71,
+          "unit": "/min"
+        },
+        "subject": {
+          "reference": "Patient/q2-216"
+        }
+      }
+    }
+  ]
+}

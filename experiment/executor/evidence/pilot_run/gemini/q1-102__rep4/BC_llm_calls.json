@@ -1,0 +1,34 @@
+[
+  {
+    "system_prompt": "Você é um extrator de dados clínicos estruturados. Leia a narrativa clínica fornecida e extraia SOMENTE informações explicitamente afirmadas nela — nunca invente, infira além do texto, ou preencha um campo que a narrativa não sustenta. Responda em JSON, e SOMENTE em JSON, exatamente na forma descrita.",
+    "user_prompt": "Narrativa clínica:\n\"\"\"\nChegou o seu Osvaldo Tavares, nasceu 04/06/1958. Ele fuma pra caramba, bem\nuns 15 aninhos já. Bebe também, de vez em quando, nos fins de semana.\nFalou que tem uma feridinha ali na boca que não sara de jeito nenhum. Não\nperguntei nada da família dele.\n\"\"\"\n\nExtraia os seguintes campos, respondendo em JSON com exatamente esta forma:\n{\n  \"patient-name\": <valor ou null se não mencionado>,\n  \"patient-birthdate\": <valor ou null se não mencionado>,\n  \"patient-gender\": <valor ou null se não mencionado>,\n  \"tobacco-use-value\": <valor ou null se não mencionado>,\n  \"tobacco-years-value\": <valor ou null se não mencionado>,\n  \"alcohol-use-value\": <valor ou null se não mencionado>,\n  \"oral-lesion-value\": <valor ou null se não mencionado>,\n  \"lesion-duration-value\": <valor ou null se não mencionado>,\n  \"family-history-value\": <valor ou null se não mencionado>,\n}\n\nDescrição de cada campo:\n- \"patient-name\" (string): Nome do paciente\n- \"patient-birthdate\" (date): Data de nascimento\n- \"patient-gender\" (choice): Sexo\n  opções válidas: male (male), female (female), other (other), unknown (unknown)\n- \"tobacco-use-value\" (boolean): Faz ou fez uso de tabaco?\n- \"tobacco-years-value\" (integer): Há quantos anos fuma/fumou?\n- \"alcohol-use-value\" (boolean): Consome bebida alcoólica regularmente?\n- \"oral-lesion-value\" (boolean): Apresenta ferida, mancha ou lesão na boca que não cicatriza?\n- \"lesion-duration-value\" (integer): Há quantas semanas notou a lesão?\n- \"family-history-value\" (boolean): Tem histórico familiar de câncer de boca?\n\nSe um campo (ou um grupo inteiro) não for mencionado na narrativa, omita-o do JSON (ou use null/lista vazia) — nunca invente um valor.",
+    "raw_response_text": "{\n  \"patient-name\": \"Osvaldo Tavares\",\n  \"patient-birthdate\": \"04/06/1958\",\n  \"patient-gender\": \"male\",\n  \"tobacco-use-value\": true,\n  \"tobacco-years-value\": 15,\n  \"alcohol-use-value\": true,\n  \"oral-lesion-value\": true,\n  \"lesion-duration-value\": null,\n  \"family-history-value\": null\n}",
+    "parsed": {
+      "patient-name": "Osvaldo Tavares",
+      "patient-birthdate": "04/06/1958",
+      "patient-gender": "male",
+      "tobacco-use-value": true,
+      "tobacco-years-value": 15,
+      "alcohol-use-value": true,
+      "oral-lesion-value": true,
+      "lesion-duration-value": null,
+      "family-history-value": null
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 578,
+      "candidatesTokenCount": 117,
+      "totalTokenCount": 1597,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 578
+        }
+      ],
+      "thoughtsTokenCount": 902,
+      "serviceTier": "standard"
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "reasons": [
+    "um ou mais recursos foram extraídos via convenção legada (extraction_semantics='legacy-definition-guided') ou dependem de uma sub-extensão SDC não suportada (fullUrl/ifNoneMatch/ifModifiedSince/ifMatch/ifNoneExist) — modo strict exige sdc-questionnaire-definitionExtract puro (Fase 2.4)"
+  ]
+}

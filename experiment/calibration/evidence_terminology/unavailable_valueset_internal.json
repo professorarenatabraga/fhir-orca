@@ -1,0 +1,29 @@
+{
+  "value_set_url": "http://example.org/fhir/ValueSet/never-registered-calibration-vs",
+  "value_set_version": null,
+  "system": "http://example.org/fhir/CodeSystem/yes-no-smoke",
+  "code": "yes",
+  "submitted_display": null,
+  "execution_status": "unavailable",
+  "conformance_status": "unknown",
+  "reason": "unknown_codesystem_or_valueset",
+  "server_result": false,
+  "recommended_display": null,
+  "display_matches": null,
+  "message": "CodeSystem is unknown and can't be validated: http://example.org/fhir/CodeSystem/yes-no-smoke for 'http://example.org/fhir/CodeSystem/yes-no-smoke#yes'",
+  "validation_source": "terminology-server-$validate-code",
+  "raw_response": {
+    "resourceType": "Parameters",
+    "parameter": [
+      {
+        "name": "result",
+        "valueBoolean": false
+      },
+      {
+        "name": "message",
+        "valueString": "CodeSystem is unknown and can't be validated: http://example.org/fhir/CodeSystem/yes-no-smoke for 'http://example.org/fhir/CodeSystem/yes-no-smoke#yes'"
+      }
+    ]
+  },
+  "duration_ms": 24.272907059639692
+}

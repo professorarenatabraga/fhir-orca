@@ -1,0 +1,89 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até três recursos Observation. Patient:\nname[0].text, birthDate (YYYY-MM-DD). Cada Observation mencionada: code.text\n(um destes textos exatos: \"Pressão arterial sistólica\", \"Frequência cardíaca\",\n\"Temperatura corporal\"), status \"final\", valueQuantity {value, unit} (mmHg,\n/min, Cel respectivamente).\n\nsubject.reference a usar (quando aplicável): \"Patient/q2-209\"\n\nNarrativa clínica:\n\"\"\"\nVanessa Cordeiro Lacerda, nascida em 21/10/1988, veio à tarde para reavaliação. Atualmente a pressão arterial sistólica é de 115 mmHg. Neste momento a frequência cardíaca está em 72. A temperatura, medida agora há pouco, é de 36,6 graus.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q2-209\",\n        \"name\": [\n          {\n            \"text\": \"Vanessa Cordeiro Lacerda\"\n          }\n        ],\n        \"birthDate\": \"1988-10-21\"\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Pressão arterial sistólica\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-209\"\n        },\n        \"valueQuantity\": {\n          \"value\": 115,\n          \"unit\": \"mmHg\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Frequência cardíaca\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-209\"\n        },\n        \"valueQuantity\": {\n          \"value\": 72,\n          \"unit\": \"/min\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Temperatura corporal\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-209\"\n        },\n        \"valueQuantity\": {\n          \"value\": 36.6,\n          \"unit\": \"Cel\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q2-209",
+            "name": [
+              {
+                "text": "Vanessa Cordeiro Lacerda"
+              }
+            ],
+            "birthDate": "1988-10-21"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Pressão arterial sistólica"
+            },
+            "subject": {
+              "reference": "Patient/q2-209"
+            },
+            "valueQuantity": {
+              "value": 115,
+              "unit": "mmHg"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Frequência cardíaca"
+            },
+            "subject": {
+              "reference": "Patient/q2-209"
+            },
+            "valueQuantity": {
+              "value": 72,
+              "unit": "/min"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Temperatura corporal"
+            },
+            "subject": {
+              "reference": "Patient/q2-209"
+            },
+            "valueQuantity": {
+              "value": 36.6,
+              "unit": "Cel"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 279,
+      "candidatesTokenCount": 425,
+      "totalTokenCount": 1811,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 279
+        }
+      ],
+      "thoughtsTokenCount": 1107,
+      "serviceTier": "standard"
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

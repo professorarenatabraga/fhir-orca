@@ -1,0 +1,97 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q2-vital-signs|1.0",
+  "status": "completed",
+  "item": [
+    {
+      "linkId": "patient-name",
+      "answer": [
+        {
+          "valueString": "Heitor Barbosa Cruz"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-birthdate",
+      "answer": [
+        {
+          "valueDate": "1983-11-27"
+        }
+      ]
+    },
+    {
+      "linkId": "vital-signs-bp",
+      "item": [
+        {
+          "linkId": "bp-code",
+          "answer": [
+            {
+              "valueString": "Pressão arterial sistólica"
+            }
+          ]
+        },
+        {
+          "linkId": "bp-value",
+          "answer": [
+            {
+              "valueDecimal": 125
+            }
+          ]
+        },
+        {
+          "linkId": "bp-unit",
+          "answer": [
+            {
+              "valueString": "mmHg"
+            }
+          ]
+        },
+        {
+          "linkId": "bp-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "vital-signs-hr",
+      "item": [
+        {
+          "linkId": "hr-code",
+          "answer": [
+            {
+              "valueString": "Frequência cardíaca"
+            }
+          ]
+        },
+        {
+          "linkId": "hr-value",
+          "answer": [
+            {
+              "valueDecimal": 74
+            }
+          ]
+        },
+        {
+          "linkId": "hr-unit",
+          "answer": [
+            {
+              "valueString": "/min"
+            }
+          ]
+        },
+        {
+          "linkId": "hr-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

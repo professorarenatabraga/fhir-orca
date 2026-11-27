@@ -1,0 +1,91 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até três recursos Observation. Patient:\nname[0].text, birthDate (YYYY-MM-DD). Cada Observation mencionada: code.text\n(um destes textos exatos: \"Pressão arterial sistólica\", \"Frequência cardíaca\",\n\"Temperatura corporal\"), status \"final\", valueQuantity {value, unit} (mmHg,\n/min, Cel respectivamente).\n\nsubject.reference a usar (quando aplicável): \"Patient/q2-102\"\n\nNarrativa clínica:\n\"\"\"\nVeio o Jorge Malta aqui, nasceu 21 03 1972. A pressão dele tá nas alturas\nhoje, 168. O coraçãozinho tá disparado, 105. Febre também, tirei e deu\n38,2.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q2-102\",\n        \"name\": [\n          {\n            \"text\": \"Jorge Malta\"\n          }\n        ],\n        \"birthDate\": \"1972-03-21\"\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Pressão arterial sistólica\"\n        },\n        \"valueQuantity\": {\n          \"value\": 168,\n          \"unit\": \"mmHg\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-102\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Frequência cardíaca\"\n        },\n        \"valueQuantity\": {\n          \"value\": 105,\n          \"unit\": \"/min\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-102\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Temperatura corporal\"\n        },\n        \"valueQuantity\": {\n          \"value\": 38.2,\n          \"unit\": \"Cel\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-102\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q2-102",
+            "name": [
+              {
+                "text": "Jorge Malta"
+              }
+            ],
+            "birthDate": "1972-03-21"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Pressão arterial sistólica"
+            },
+            "valueQuantity": {
+              "value": 168,
+              "unit": "mmHg"
+            },
+            "subject": {
+              "reference": "Patient/q2-102"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Frequência cardíaca"
+            },
+            "valueQuantity": {
+              "value": 105,
+              "unit": "/min"
+            },
+            "subject": {
+              "reference": "Patient/q2-102"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Temperatura corporal"
+            },
+            "valueQuantity": {
+              "value": 38.2,
+              "unit": "Cel"
+            },
+            "subject": {
+              "reference": "Patient/q2-102"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gpt-4o-mini-2024-07-18",
+    "usage": {
+      "prompt_tokens": 251,
+      "completion_tokens": 339,
+      "total_tokens": 590,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

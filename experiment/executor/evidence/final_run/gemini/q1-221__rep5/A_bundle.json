@@ -1,0 +1,72 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q1-221",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q1-221",
+        "name": [
+          {
+            "text": "Aline Costa Pereira"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1991-07-28"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "subject": {
+          "reference": "Patient/q1-221"
+        },
+        "valueBoolean": false
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "subject": {
+          "reference": "Patient/q1-221"
+        },
+        "valueBoolean": false
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "subject": {
+          "reference": "Patient/q1-221"
+        },
+        "valueBoolean": false
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Histórico familiar de câncer de boca"
+        },
+        "subject": {
+          "reference": "Patient/q1-221"
+        },
+        "valueBoolean": false
+      }
+    }
+  ]
+}

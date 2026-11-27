@@ -1,0 +1,23 @@
+{
+  "resourceType": "ValueSet",
+  "id": "q3-medications",
+  "url": "http://fhir-chat-orca.dev/fhir/ValueSet/q3-medications",
+  "version": "1.0",
+  "status": "active",
+  "name": "Q3Medications",
+  "title": "Q3 — Medicamentos (histórico medicamentoso)",
+  "compose": {
+    "include": [
+      {
+        "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+        "concept": [
+          {"code": "losartan", "display": "Losartana"},
+          {"code": "metformin", "display": "Metformina"},
+          {"code": "simvastatin", "display": "Sinvastatina"},
+          {"code": "aas", "display": "Ácido acetilsalicílico"},
+          {"code": "omeprazole", "display": "Omeprazol"}
+        ]
+      }
+    ]
+  }
+}

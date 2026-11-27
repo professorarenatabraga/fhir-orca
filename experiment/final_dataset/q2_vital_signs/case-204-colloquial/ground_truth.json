@@ -1,0 +1,52 @@
+{
+  "case_id": "q2-204",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q2-vital-signs|1.0",
+  "stratum": "colloquial",
+  "language": "pt-BR",
+  "elements": [
+    {
+      "element_id": "patient-name",
+      "element_type": "text",
+      "value": "Seu Nelson Cavalcanti",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "patient-birthdate",
+      "element_type": "date",
+      "value": "1950-06-11",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "bp-value",
+      "element_type": "quantity",
+      "value": {
+        "value": 160,
+        "unit": "mmHg"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "hr-value",
+      "element_type": "quantity",
+      "value": {
+        "value": 110,
+        "unit": "/min"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "temp-value",
+      "element_type": "quantity",
+      "value": {
+        "value": 38.4,
+        "unit": "Cel"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    }
+  ]
+}

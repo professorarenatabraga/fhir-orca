@@ -1,0 +1,99 @@
+{
+  "case_id": "q3-105",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q3-medication-history|1.0",
+  "stratum": "self-correction",
+  "language": "pt-BR",
+  "elements": [
+    {
+      "element_id": "med-status[0]",
+      "element_type": "text",
+      "value": "active",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-name[0]",
+      "element_type": "coding",
+      "value": {
+        "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+        "code": "metformin"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-dose-value[0]",
+      "element_type": "numeric",
+      "value": 500,
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-dose-unit[0]",
+      "element_type": "text",
+      "value": "mg",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-start[0]",
+      "element_type": "date",
+      "value": "2022-08-01",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-end[0]",
+      "element_type": "date",
+      "value": null,
+      "state": "not-mentioned",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-status[1]",
+      "element_type": "text",
+      "value": "active",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-name[1]",
+      "element_type": "coding",
+      "value": {
+        "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+        "code": "omeprazole"
+      },
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-dose-value[1]",
+      "element_type": "numeric",
+      "value": 20,
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-dose-unit[1]",
+      "element_type": "text",
+      "value": "mg",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-start[1]",
+      "element_type": "date",
+      "value": "2024-01-01",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "med-end[1]",
+      "element_type": "date",
+      "value": null,
+      "state": "not-mentioned",
+      "expected_absent": false
+    }
+  ],
+  "medication_count": 2
+}

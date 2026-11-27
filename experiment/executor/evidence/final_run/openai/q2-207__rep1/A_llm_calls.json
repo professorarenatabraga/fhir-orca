@@ -1,0 +1,91 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até três recursos Observation. Patient:\nname[0].text, birthDate (YYYY-MM-DD). Cada Observation mencionada: code.text\n(um destes textos exatos: \"Pressão arterial sistólica\", \"Frequência cardíaca\",\n\"Temperatura corporal\"), status \"final\", valueQuantity {value, unit} (mmHg,\n/min, Cel respectivamente).\n\nsubject.reference a usar (quando aplicável): \"Patient/q2-207\"\n\nNarrativa clínica:\n\"\"\"\nMarina Salgado Freire, nascida em 09/05/1993, foi atendida nesta manhã. Neste momento a pressão arterial sistólica está em 130 mmHg. Agora há pouco a frequência cardíaca marcou 84. A temperatura, aferida ainda agorinha, está em 37,0 graus.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q2-207\",\n        \"name\": [\n          {\n            \"text\": \"Marina Salgado Freire\"\n          }\n        ],\n        \"birthDate\": \"1993-05-09\"\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Pressão arterial sistólica\"\n        },\n        \"valueQuantity\": {\n          \"value\": 130,\n          \"unit\": \"mmHg\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-207\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Frequência cardíaca\"\n        },\n        \"valueQuantity\": {\n          \"value\": 84,\n          \"unit\": \"/min\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-207\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Temperatura corporal\"\n        },\n        \"valueQuantity\": {\n          \"value\": 37.0,\n          \"unit\": \"Cel\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-207\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q2-207",
+            "name": [
+              {
+                "text": "Marina Salgado Freire"
+              }
+            ],
+            "birthDate": "1993-05-09"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Pressão arterial sistólica"
+            },
+            "valueQuantity": {
+              "value": 130,
+              "unit": "mmHg"
+            },
+            "subject": {
+              "reference": "Patient/q2-207"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Frequência cardíaca"
+            },
+            "valueQuantity": {
+              "value": 84,
+              "unit": "/min"
+            },
+            "subject": {
+              "reference": "Patient/q2-207"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Temperatura corporal"
+            },
+            "valueQuantity": {
+              "value": 37.0,
+              "unit": "Cel"
+            },
+            "subject": {
+              "reference": "Patient/q2-207"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gpt-4o-mini-2024-07-18",
+    "usage": {
+      "prompt_tokens": 266,
+      "completion_tokens": 342,
+      "total_tokens": 608,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

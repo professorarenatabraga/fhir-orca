@@ -1,0 +1,15 @@
+{
+  "resourceType": "Observation",
+  "id": "1003",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2026-08-25T16:18:25.009+00:00"
+  },
+  "status": "final",
+  "code": {
+    "text": "Pressão arterial sistólica/diastólica"
+  },
+  "valueQuantity": {
+    "value": 128.5
+  }
+}

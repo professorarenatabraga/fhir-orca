@@ -1,0 +1,32 @@
+[
+  {
+    "system_prompt": "Você é um extrator de dados clínicos estruturados. Leia a narrativa clínica fornecida e extraia SOMENTE informações explicitamente afirmadas nela — nunca invente, infira além do texto, ou preencha um campo que a narrativa não sustenta. Responda em JSON, e SOMENTE em JSON, exatamente na forma descrita.",
+    "user_prompt": "Narrativa clínica:\n\"\"\"\nAparecida Silveira Rangel, nascida em 19/12/1952. Temperatura de 36,6 graus Celsius. Frequência cardíaca de 80 batimentos por minuto.\n\"\"\"\n\nExtraia os seguintes campos, respondendo em JSON com exatamente esta forma:\n{\n  \"patient-name\": <valor ou null se não mencionado>,\n  \"patient-birthdate\": <valor ou null se não mencionado>,\n  \"bp-value\": <valor ou null se não mencionado>,\n  \"hr-value\": <valor ou null se não mencionado>,\n  \"temp-value\": <valor ou null se não mencionado>,\n}\n\nDescrição de cada campo:\n- \"patient-name\" (string): Nome do paciente\n- \"patient-birthdate\" (date): Data de nascimento\n- \"bp-value\" (decimal): Valor (mmHg)\n- \"hr-value\" (decimal): Valor (bpm)\n- \"temp-value\" (decimal): Valor (°C)\n\nSe um campo (ou um grupo inteiro) não for mencionado na narrativa, omita-o do JSON (ou use null/lista vazia) — nunca invente um valor.",
+    "raw_response_text": "{\n  \"patient-name\": \"Aparecida Silveira Rangel\",\n  \"patient-birthdate\": \"1952-12-19\",\n  \"bp-value\": null,\n  \"hr-value\": 80,\n  \"temp-value\": 36.6\n}",
+    "parsed": {
+      "patient-name": "Aparecida Silveira Rangel",
+      "patient-birthdate": "1952-12-19",
+      "bp-value": null,
+      "hr-value": 80,
+      "temp-value": 36.6
+    },
+    "model": "gpt-4o-mini-2024-07-18",
+    "usage": {
+      "prompt_tokens": 319,
+      "completion_tokens": 57,
+      "total_tokens": 376,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

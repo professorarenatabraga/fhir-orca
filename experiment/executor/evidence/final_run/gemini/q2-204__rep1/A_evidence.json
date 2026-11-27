@@ -1,0 +1,31 @@
+{
+  "external_structural": [],
+  "external_terminology": [],
+  "element_score_records": [
+    {
+      "element_id": "patient-name",
+      "element_type": "text",
+      "verdict": "mismatch_invalid"
+    },
+    {
+      "element_id": "patient-birthdate",
+      "element_type": "date",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "bp-value",
+      "element_type": "quantity",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "hr-value",
+      "element_type": "quantity",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "temp-value",
+      "element_type": "quantity",
+      "verdict": "true_positive"
+    }
+  ]
+}

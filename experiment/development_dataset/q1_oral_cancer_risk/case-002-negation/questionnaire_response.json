@@ -1,0 +1,147 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q1-oral-cancer-risk|1.0",
+  "status": "completed",
+  "item": [
+    {
+      "linkId": "patient-name",
+      "answer": [
+        {
+          "valueString": "Maria Aparecida Souza"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-birthdate",
+      "answer": [
+        {
+          "valueDate": "1978-11-15"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-gender",
+      "answer": [
+        {
+          "valueString": "female"
+        }
+      ]
+    },
+    {
+      "linkId": "tobacco-use",
+      "item": [
+        {
+          "linkId": "tobacco-use-code",
+          "answer": [
+            {
+              "valueString": "Uso de tabaco"
+            }
+          ]
+        },
+        {
+          "linkId": "tobacco-use-value",
+          "answer": [
+            {
+              "valueBoolean": false
+            }
+          ]
+        },
+        {
+          "linkId": "tobacco-use-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "alcohol-use",
+      "item": [
+        {
+          "linkId": "alcohol-use-code",
+          "answer": [
+            {
+              "valueString": "Uso de álcool"
+            }
+          ]
+        },
+        {
+          "linkId": "alcohol-use-value",
+          "answer": [
+            {
+              "valueBoolean": false
+            }
+          ]
+        },
+        {
+          "linkId": "alcohol-use-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "oral-lesion",
+      "item": [
+        {
+          "linkId": "oral-lesion-code",
+          "answer": [
+            {
+              "valueString": "Lesão bucal persistente"
+            }
+          ]
+        },
+        {
+          "linkId": "oral-lesion-value",
+          "answer": [
+            {
+              "valueBoolean": false
+            }
+          ]
+        },
+        {
+          "linkId": "oral-lesion-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "family-history",
+      "item": [
+        {
+          "linkId": "family-history-code",
+          "answer": [
+            {
+              "valueString": "Histórico familiar de câncer de boca"
+            }
+          ]
+        },
+        {
+          "linkId": "family-history-value",
+          "answer": [
+            {
+              "valueBoolean": false
+            }
+          ]
+        },
+        {
+          "linkId": "family-history-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

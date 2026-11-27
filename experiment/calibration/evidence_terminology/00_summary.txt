@@ -1,0 +1,5 @@
+case                       internal                 external                 semantic_agreement
+valid_code                 completed/valid      completed/valid      yes
+invalid_code               completed/invalid    completed/invalid    yes
+unavailable_valueset       unavailable/unknown    unavailable/unknown    yes
+wrong_display_valid_code   completed/valid      completed/valid      yes

@@ -1,0 +1,45 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q1-106",
+        "name": [
+          {
+            "text": "Eduardo Nogueira Farias"
+          }
+        ],
+        "birthDate": "1975-02-02",
+        "gender": "male"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "status": "final",
+        "valueBoolean": true,
+        "subject": {
+          "reference": "Patient/q1-106"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Tempo de tabagismo (anos)"
+        },
+        "status": "final",
+        "valueInteger": 12,
+        "subject": {
+          "reference": "Patient/q1-106"
+        }
+      }
+    }
+  ]
+}

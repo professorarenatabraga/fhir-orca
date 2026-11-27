@@ -1,0 +1,73 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q2-212",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-212",
+        "name": [
+          {
+            "text": "Fabio Henrique Dutra"
+          }
+        ],
+        "birthDate": "1957-11-28"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "1",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "valueQuantity": {
+          "value": 130,
+          "unit": "mmHg"
+        },
+        "subject": {
+          "reference": "Patient/q2-212"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "2",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "valueQuantity": {
+          "value": 82,
+          "unit": "/min"
+        },
+        "subject": {
+          "reference": "Patient/q2-212"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/3",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "3",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "valueQuantity": {
+          "value": 36.2,
+          "unit": "Cel"
+        },
+        "subject": {
+          "reference": "Patient/q2-212"
+        }
+      }
+    }
+  ]
+}

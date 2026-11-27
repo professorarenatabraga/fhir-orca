@@ -1,0 +1,80 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até três recursos Observation. Patient:\nname[0].text, birthDate (YYYY-MM-DD). Cada Observation mencionada: code.text\n(um destes textos exatos: \"Pressão arterial sistólica\", \"Frequência cardíaca\",\n\"Temperatura corporal\"), status \"final\", valueQuantity {value, unit} (mmHg,\n/min, Cel respectivamente).\n\nsubject.reference a usar (quando aplicável): \"Patient/q2-218\"\n\nNarrativa clínica:\n\"\"\"\nThiago Moreira Peixoto, nascido em 27/05/1986, compareceu para checkup. Pressão arterial sistólica de 132 mmHg. Temperatura de 36,9 graus Celsius.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"fullUrl\": \"Patient/q2-218\",\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q2-218\",\n        \"name\": [\n          {\n            \"text\": \"Thiago Moreira Peixoto\"\n          }\n        ],\n        \"birthDate\": \"1986-05-27\"\n      }\n    },\n    {\n      \"fullUrl\": \"Observation/1\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"id\": \"1\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Pressão arterial sistólica\"\n        },\n        \"valueQuantity\": {\n          \"value\": 132,\n          \"unit\": \"mmHg\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-218\"\n        }\n      }\n    },\n    {\n      \"fullUrl\": \"Observation/2\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"id\": \"2\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Temperatura corporal\"\n        },\n        \"valueQuantity\": {\n          \"value\": 36.9,\n          \"unit\": \"Cel\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q2-218\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "fullUrl": "Patient/q2-218",
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q2-218",
+            "name": [
+              {
+                "text": "Thiago Moreira Peixoto"
+              }
+            ],
+            "birthDate": "1986-05-27"
+          }
+        },
+        {
+          "fullUrl": "Observation/1",
+          "resource": {
+            "resourceType": "Observation",
+            "id": "1",
+            "status": "final",
+            "code": {
+              "text": "Pressão arterial sistólica"
+            },
+            "valueQuantity": {
+              "value": 132,
+              "unit": "mmHg"
+            },
+            "subject": {
+              "reference": "Patient/q2-218"
+            }
+          }
+        },
+        {
+          "fullUrl": "Observation/2",
+          "resource": {
+            "resourceType": "Observation",
+            "id": "2",
+            "status": "final",
+            "code": {
+              "text": "Temperatura corporal"
+            },
+            "valueQuantity": {
+              "value": 36.9,
+              "unit": "Cel"
+            },
+            "subject": {
+              "reference": "Patient/q2-218"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gpt-4o-mini-2024-07-18",
+    "usage": {
+      "prompt_tokens": 245,
+      "completion_tokens": 305,
+      "total_tokens": 550,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

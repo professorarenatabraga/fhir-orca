@@ -1,0 +1,30 @@
+[
+  {
+    "system_prompt": "Você é um extrator de dados clínicos estruturados. Leia a narrativa clínica fornecida e extraia SOMENTE informações explicitamente afirmadas nela — nunca invente, infira além do texto, ou preencha um campo que a narrativa não sustenta. Responda em JSON, e SOMENTE em JSON, exatamente na forma descrita.",
+    "user_prompt": "Narrativa clínica:\n\"\"\"\nVanessa Cordeiro Lacerda, nascida em 21/10/1988, veio à tarde para reavaliação. Atualmente a pressão arterial sistólica é de 115 mmHg. Neste momento a frequência cardíaca está em 72. A temperatura, medida agora há pouco, é de 36,6 graus.\n\"\"\"\n\nExtraia os seguintes campos, respondendo em JSON com exatamente esta forma:\n{\n  \"patient-name\": <valor ou null se não mencionado>,\n  \"patient-birthdate\": <valor ou null se não mencionado>,\n  \"bp-value\": <valor ou null se não mencionado>,\n  \"hr-value\": <valor ou null se não mencionado>,\n  \"temp-value\": <valor ou null se não mencionado>,\n}\n\nDescrição de cada campo:\n- \"patient-name\" (string): Nome do paciente\n- \"patient-birthdate\" (date): Data de nascimento\n- \"bp-value\" (decimal): Valor (mmHg)\n- \"hr-value\" (decimal): Valor (bpm)\n- \"temp-value\" (decimal): Valor (°C)\n\nSe um campo (ou um grupo inteiro) não for mencionado na narrativa, omita-o do JSON (ou use null/lista vazia) — nunca invente um valor.",
+    "raw_response_text": "{\n  \"patient-name\": \"Vanessa Cordeiro Lacerda\",\n  \"patient-birthdate\": \"21/10/1988\",\n  \"bp-value\": 115,\n  \"hr-value\": 72,\n  \"temp-value\": 36.6\n}",
+    "parsed": {
+      "patient-name": "Vanessa Cordeiro Lacerda",
+      "patient-birthdate": "21/10/1988",
+      "bp-value": 115,
+      "hr-value": 72,
+      "temp-value": 36.6
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 366,
+      "candidatesTokenCount": 74,
+      "totalTokenCount": 1156,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 366
+        }
+      ],
+      "thoughtsTokenCount": 716,
+      "serviceTier": "standard"
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

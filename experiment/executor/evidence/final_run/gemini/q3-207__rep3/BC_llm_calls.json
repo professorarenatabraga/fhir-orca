@@ -1,0 +1,39 @@
+[
+  {
+    "system_prompt": "Você é um extrator de dados clínicos estruturados. Leia a narrativa clínica fornecida e extraia SOMENTE informações explicitamente afirmadas nela — nunca invente, infira além do texto, ou preencha um campo que a narrativa não sustenta. Responda em JSON, e SOMENTE em JSON, exatamente na forma descrita.",
+    "user_prompt": "Narrativa clínica:\n\"\"\"\nDenise Rocha Almeida começou a tomar Losartana 50mg no início do ano passado e continua tomando até hoje. Também iniciou Sinvastatina 20mg há 6 meses, ainda em uso.\n\"\"\"\n\nExtraia os seguintes campos, respondendo em JSON com exatamente esta forma:\n{\n  \"medications\": [ { ... }, ... ]  // uma entrada por ocorrência mencionada na narrativa\n}\n\nDescrição de cada campo:\n\nCada objeto da lista \"medications\" deve ter estas chaves:\n- \"med-status\" (choice): Status do uso\n  opções válidas: active (Active), completed (Completed), stopped (Stopped)\n- \"med-name\" (choice): Qual medicamento?\n  opções válidas: losartan (Losartana), metformin (Metformina), simvastatin (Sinvastatina), aas (Ácido acetilsalicílico), omeprazole (Omeprazol)\n- \"med-dose-value\" (decimal): Dose (valor)\n- \"med-dose-unit\" (string): Dose (unidade)\n- \"med-start\" (date): Desde quando?\n- \"med-end\" (date): Até quando (se já parou)?\n\nSe um campo (ou um grupo inteiro) não for mencionado na narrativa, omita-o do JSON (ou use null/lista vazia) — nunca invente um valor.",
+    "raw_response_text": "{\n  \"medications\": [\n    {\n      \"med-status\": \"active\",\n      \"med-name\": \"losartan\",\n      \"med-dose-value\": 50,\n      \"med-dose-unit\": \"mg\"\n    },\n    {\n      \"med-status\": \"active\",\n      \"med-name\": \"simvastatin\",\n      \"med-dose-value\": 20,\n      \"med-dose-unit\": \"mg\"\n    }\n  ]\n}",
+    "parsed": {
+      "medications": [
+        {
+          "med-status": "active",
+          "med-name": "losartan",
+          "med-dose-value": 50,
+          "med-dose-unit": "mg"
+        },
+        {
+          "med-status": "active",
+          "med-name": "simvastatin",
+          "med-dose-value": 20,
+          "med-dose-unit": "mg"
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 382,
+      "candidatesTokenCount": 116,
+      "totalTokenCount": 1227,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 382
+        }
+      ],
+      "thoughtsTokenCount": 729,
+      "serviceTier": "standard"
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

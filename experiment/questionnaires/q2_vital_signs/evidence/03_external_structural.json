@@ -1,0 +1,143 @@
+[
+  {
+    "execution_status": "ExecutionStatus.COMPLETED",
+    "conformance_status": "ConformanceStatus.VALID",
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "location": [],
+        "expression": [
+          "Patient"
+        ],
+        "message": "A restrição falhou: dom-6 (definido em A resource should have narrative for robust management) (Best Practice Recommendation)"
+      }
+    ]
+  },
+  {
+    "execution_status": "ExecutionStatus.COMPLETED",
+    "conformance_status": "ConformanceStatus.VALID",
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "location": [],
+        "expression": [
+          "Observation"
+        ],
+        "message": "A restrição falhou: dom-6 (definido em A resource should have narrative for robust management) (Best Practice Recommendation)"
+      },
+      {
+        "severity": "warning",
+        "code": "invalid",
+        "location": [],
+        "expression": [
+          "Observation"
+        ],
+        "message": "Recomendação de boas práticas: De um modo geral, todas as observações devem ter um tema"
+      },
+      {
+        "severity": "warning",
+        "code": "invalid",
+        "location": [],
+        "expression": [
+          "Observation"
+        ],
+        "message": "Recomendação de boas práticas: Em geral, todas as observações devem ter um executante"
+      },
+      {
+        "severity": "warning",
+        "code": "invalid",
+        "location": [],
+        "expression": [
+          "Observation"
+        ],
+        "message": "Recomendação de boas práticas: Em geral, todas as observações devem ter um efetivo[x] ()"
+      }
+    ]
+  },
+  {
+    "execution_status": "ExecutionStatus.COMPLETED",
+    "conformance_status": "ConformanceStatus.VALID",
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "location": [],
+        "expression": [
+          "Observation"
+        ],
+        "message": "A restrição falhou: dom-6 (definido em A resource should have narrative for robust management) (Best Practice Recommendation)"
+      },
+      {
+        "severity": "warning",
+        "code": "invalid",
+        "location": [],
+        "expression": [
+          "Observation"
+        ],
+        "message": "Recomendação de boas práticas: De um modo geral, todas as observações devem ter um tema"
+      },
+      {
+        "severity": "warning",
+        "code": "invalid",
+        "location": [],
+        "expression": [
+          "Observation"
+        ],
+        "message": "Recomendação de boas práticas: Em geral, todas as observações devem ter um executante"
+      },
+      {
+        "severity": "warning",
+        "code": "invalid",
+        "location": [],
+        "expression": [
+          "Observation"
+        ],
+        "message": "Recomendação de boas práticas: Em geral, todas as observações devem ter um efetivo[x] ()"
+      }
+    ]
+  },
+  {
+    "execution_status": "ExecutionStatus.COMPLETED",
+    "conformance_status": "ConformanceStatus.VALID",
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "invariant",
+        "location": [],
+        "expression": [
+          "Observation"
+        ],
+        "message": "A restrição falhou: dom-6 (definido em A resource should have narrative for robust management) (Best Practice Recommendation)"
+      },
+      {
+        "severity": "warning",
+        "code": "invalid",
+        "location": [],
+        "expression": [
+          "Observation"
+        ],
+        "message": "Recomendação de boas práticas: De um modo geral, todas as observações devem ter um tema"
+      },
+      {
+        "severity": "warning",
+        "code": "invalid",
+        "location": [],
+        "expression": [
+          "Observation"
+        ],
+        "message": "Recomendação de boas práticas: Em geral, todas as observações devem ter um executante"
+      },
+      {
+        "severity": "warning",
+        "code": "invalid",
+        "location": [],
+        "expression": [
+          "Observation"
+        ],
+        "message": "Recomendação de boas práticas: Em geral, todas as observações devem ter um efetivo[x] ()"
+      }
+    ]
+  }
+]

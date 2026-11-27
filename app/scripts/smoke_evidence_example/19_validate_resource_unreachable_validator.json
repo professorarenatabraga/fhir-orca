@@ -1,0 +1,12 @@
+{
+  "resource_type": "Patient",
+  "profile": null,
+  "validation_source": "hapi-$validate",
+  "mode": null,
+  "execution_status": "failed",
+  "conformance_status": "unknown",
+  "reason": "connection_error",
+  "issues": [],
+  "raw_operation_outcome": null,
+  "duration_ms": 17.5826019840315
+}

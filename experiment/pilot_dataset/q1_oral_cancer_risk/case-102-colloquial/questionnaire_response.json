@@ -1,0 +1,75 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q1-oral-cancer-risk|1.0",
+  "status": "completed",
+  "item": [
+    {
+      "linkId": "patient-name",
+      "answer": [
+        {
+          "valueString": "Osvaldo Tavares"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-birthdate",
+      "answer": [
+        {
+          "valueDate": "1958-06-04"
+        }
+      ]
+    },
+    {
+      "linkId": "tobacco-use",
+      "item": [
+        {
+          "linkId": "tobacco-use-value",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "tobacco-years",
+      "item": [
+        {
+          "linkId": "tobacco-years-value",
+          "answer": [
+            {
+              "valueInteger": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "alcohol-use",
+      "item": [
+        {
+          "linkId": "alcohol-use-value",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "oral-lesion",
+      "item": [
+        {
+          "linkId": "oral-lesion-value",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

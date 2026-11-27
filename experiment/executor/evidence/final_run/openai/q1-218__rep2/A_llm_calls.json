@@ -1,0 +1,90 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até seis recursos Observation, um por fator de\nrisco mencionado na narrativa. Patient: name[0].text, birthDate (YYYY-MM-DD),\ngender (male|female|other|unknown). Cada Observation mencionada:\ncode.text (um destes textos exatos: \"Uso de tabaco\", \"Tempo de tabagismo (anos)\",\n\"Uso de álcool\", \"Lesão bucal persistente\", \"Duração da lesão bucal (semanas)\",\n\"Histórico familiar de câncer de boca\"), status \"final\", e valueBoolean (para os\nquatro primeiros) ou valueInteger (para os dois de tempo/duração).\n\nsubject.reference a usar (quando aplicável): \"Patient/q1-218\"\n\nNarrativa clínica:\n\"\"\"\nGuilherme Sales Moraes, nascido em 19/01/1962. Apresenta uma úlcera na língua há 4 semanas que não cicatriza. O pai dele teve câncer de boca.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"fullUrl\": \"Patient/q1-218\",\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q1-218\",\n        \"name\": [\n          {\n            \"text\": \"Guilherme Sales Moraes\"\n          }\n        ],\n        \"birthDate\": \"1962-01-19\",\n        \"gender\": \"male\"\n      }\n    },\n    {\n      \"fullUrl\": \"Observation/1\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"id\": \"1\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Lesão bucal persistente\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-218\"\n        },\n        \"valueBoolean\": true\n      }\n    },\n    {\n      \"fullUrl\": \"Observation/2\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"id\": \"2\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Duração da lesão bucal (semanas)\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-218\"\n        },\n        \"valueInteger\": 4\n      }\n    },\n    {\n      \"fullUrl\": \"Observation/3\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"id\": \"3\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Histórico familiar de câncer de boca\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-218\"\n        },\n        \"valueBoolean\": true\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "fullUrl": "Patient/q1-218",
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q1-218",
+            "name": [
+              {
+                "text": "Guilherme Sales Moraes"
+              }
+            ],
+            "birthDate": "1962-01-19",
+            "gender": "male"
+          }
+        },
+        {
+          "fullUrl": "Observation/1",
+          "resource": {
+            "resourceType": "Observation",
+            "id": "1",
+            "status": "final",
+            "code": {
+              "text": "Lesão bucal persistente"
+            },
+            "subject": {
+              "reference": "Patient/q1-218"
+            },
+            "valueBoolean": true
+          }
+        },
+        {
+          "fullUrl": "Observation/2",
+          "resource": {
+            "resourceType": "Observation",
+            "id": "2",
+            "status": "final",
+            "code": {
+              "text": "Duração da lesão bucal (semanas)"
+            },
+            "subject": {
+              "reference": "Patient/q1-218"
+            },
+            "valueInteger": 4
+          }
+        },
+        {
+          "fullUrl": "Observation/3",
+          "resource": {
+            "resourceType": "Observation",
+            "id": "3",
+            "status": "final",
+            "code": {
+              "text": "Histórico familiar de câncer de boca"
+            },
+            "subject": {
+              "reference": "Patient/q1-218"
+            },
+            "valueBoolean": true
+          }
+        }
+      ]
+    },
+    "model": "gpt-4o-mini-2024-07-18",
+    "usage": {
+      "prompt_tokens": 302,
+      "completion_tokens": 376,
+      "total_tokens": 678,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

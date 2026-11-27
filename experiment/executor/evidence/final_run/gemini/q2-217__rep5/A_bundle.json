@@ -1,0 +1,50 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-217",
+        "name": [
+          {
+            "text": "Aparecida Silveira Rangel"
+          }
+        ],
+        "birthDate": "1952-12-19"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "subject": {
+          "reference": "Patient/q2-217"
+        },
+        "valueQuantity": {
+          "value": 36.6,
+          "unit": "Cel"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "subject": {
+          "reference": "Patient/q2-217"
+        },
+        "valueQuantity": {
+          "value": 80,
+          "unit": "/min"
+        }
+      }
+    }
+  ]
+}

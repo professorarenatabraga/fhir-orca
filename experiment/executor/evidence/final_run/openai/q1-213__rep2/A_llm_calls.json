@@ -1,0 +1,115 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até seis recursos Observation, um por fator de\nrisco mencionado na narrativa. Patient: name[0].text, birthDate (YYYY-MM-DD),\ngender (male|female|other|unknown). Cada Observation mencionada:\ncode.text (um destes textos exatos: \"Uso de tabaco\", \"Tempo de tabagismo (anos)\",\n\"Uso de álcool\", \"Lesão bucal persistente\", \"Duração da lesão bucal (semanas)\",\n\"Histórico familiar de câncer de boca\"), status \"final\", e valueBoolean (para os\nquatro primeiros) ou valueInteger (para os dois de tempo/duração).\n\nsubject.reference a usar (quando aplicável): \"Patient/q1-213\"\n\nNarrativa clínica:\n\"\"\"\nRenata Bezerra Lopes, nascida em 09/09/1979. Fuma... não, desculpa, ela parou de fumar, não fuma mais. Bebe álcool raramente. Tem uma lesão branca na bochecha há 5 semanas... corrigindo, na verdade são 9 semanas, contei errado antes. Não há histórico familiar de câncer de boca.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"fullUrl\": \"Patient/q1-213\",\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q1-213\",\n        \"name\": [\n          {\n            \"text\": \"Renata Bezerra Lopes\"\n          }\n        ],\n        \"birthDate\": \"1979-09-09\",\n        \"gender\": \"female\"\n      }\n    },\n    {\n      \"fullUrl\": \"Observation/1\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Uso de tabaco\"\n        },\n        \"valueBoolean\": false,\n        \"subject\": {\n          \"reference\": \"Patient/q1-213\"\n        }\n      }\n    },\n    {\n      \"fullUrl\": \"Observation/2\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Uso de álcool\"\n        },\n        \"valueBoolean\": true,\n        \"subject\": {\n          \"reference\": \"Patient/q1-213\"\n        }\n      }\n    },\n    {\n      \"fullUrl\": \"Observation/3\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Lesão bucal persistente\"\n        },\n        \"valueBoolean\": true,\n        \"subject\": {\n          \"reference\": \"Patient/q1-213\"\n        }\n      }\n    },\n    {\n      \"fullUrl\": \"Observation/4\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Duração da lesão bucal (semanas)\"\n        },\n        \"valueInteger\": 9,\n        \"subject\": {\n          \"reference\": \"Patient/q1-213\"\n        }\n      }\n    },\n    {\n      \"fullUrl\": \"Observation/5\",\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Histórico familiar de câncer de boca\"\n        },\n        \"valueBoolean\": false,\n        \"subject\": {\n          \"reference\": \"Patient/q1-213\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "fullUrl": "Patient/q1-213",
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q1-213",
+            "name": [
+              {
+                "text": "Renata Bezerra Lopes"
+              }
+            ],
+            "birthDate": "1979-09-09",
+            "gender": "female"
+          }
+        },
+        {
+          "fullUrl": "Observation/1",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Uso de tabaco"
+            },
+            "valueBoolean": false,
+            "subject": {
+              "reference": "Patient/q1-213"
+            }
+          }
+        },
+        {
+          "fullUrl": "Observation/2",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Uso de álcool"
+            },
+            "valueBoolean": true,
+            "subject": {
+              "reference": "Patient/q1-213"
+            }
+          }
+        },
+        {
+          "fullUrl": "Observation/3",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Lesão bucal persistente"
+            },
+            "valueBoolean": true,
+            "subject": {
+              "reference": "Patient/q1-213"
+            }
+          }
+        },
+        {
+          "fullUrl": "Observation/4",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Duração da lesão bucal (semanas)"
+            },
+            "valueInteger": 9,
+            "subject": {
+              "reference": "Patient/q1-213"
+            }
+          }
+        },
+        {
+          "fullUrl": "Observation/5",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Histórico familiar de câncer de boca"
+            },
+            "valueBoolean": false,
+            "subject": {
+              "reference": "Patient/q1-213"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gpt-4o-mini-2024-07-18",
+    "usage": {
+      "prompt_tokens": 337,
+      "completion_tokens": 510,
+      "total_tokens": 847,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

@@ -1,0 +1,279 @@
+{
+  "trace": [
+    {
+      "slot_id": "patient-name",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.name.text",
+      "resource_type": "Patient",
+      "path": "name.text",
+      "used_fallback": false,
+      "element_id": "Patient.name",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [],
+      "occurrence_key": [],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Patient",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "patient-birthdate",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.birthDate",
+      "resource_type": "Patient",
+      "path": "birthDate",
+      "used_fallback": false,
+      "element_id": "Patient.birthDate",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [],
+      "occurrence_key": [],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Patient",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "bp-code",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "resource_type": "Observation",
+      "path": "code.text",
+      "used_fallback": false,
+      "element_id": "Observation.code",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "vital-signs-bp"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "bp-value",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.value",
+      "resource_type": "Observation",
+      "path": "valueQuantity.value",
+      "used_fallback": false,
+      "element_id": "Observation.value[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "vital-signs-bp"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "bp-unit",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.unit",
+      "resource_type": "Observation",
+      "path": "valueQuantity.unit",
+      "used_fallback": false,
+      "element_id": "Observation.value[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "vital-signs-bp"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "bp-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "resource_type": "Observation",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "Observation.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "vital-signs-bp"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "hr-code",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "resource_type": "Observation",
+      "path": "code.text",
+      "used_fallback": false,
+      "element_id": "Observation.code",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "vital-signs-hr"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "hr-value",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.value",
+      "resource_type": "Observation",
+      "path": "valueQuantity.value",
+      "used_fallback": false,
+      "element_id": "Observation.value[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "vital-signs-hr"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "hr-unit",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.unit",
+      "resource_type": "Observation",
+      "path": "valueQuantity.unit",
+      "used_fallback": false,
+      "element_id": "Observation.value[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "vital-signs-hr"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "hr-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "resource_type": "Observation",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "Observation.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "vital-signs-hr"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "temp-code",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.code.text",
+      "resource_type": "Observation",
+      "path": "code.text",
+      "used_fallback": false,
+      "element_id": "Observation.code",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "vital-signs-temp"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "temp-value",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.value",
+      "resource_type": "Observation",
+      "path": "valueQuantity.value",
+      "used_fallback": false,
+      "element_id": "Observation.value[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "vital-signs-temp"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "temp-unit",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueQuantity.unit",
+      "resource_type": "Observation",
+      "path": "valueQuantity.unit",
+      "used_fallback": false,
+      "element_id": "Observation.value[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "vital-signs-temp"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "temp-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.status",
+      "resource_type": "Observation",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "Observation.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "vital-signs-temp"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/Observation",
+      "extraction_semantics": "sdc-definition-extract"
+    }
+  ],
+  "candidate_id": "q2-101__gemini__gemini-3.6-flash__BC",
+  "pre_gate_hash": "65a8149660a30e7635c3cff2cdb1dbf74d12381b48f24a2633b8145d096e1c93",
+  "external_structural": [],
+  "external_terminology": [],
+  "element_score_records": [
+    {
+      "element_id": "patient-name",
+      "element_type": "text",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "patient-birthdate",
+      "element_type": "date",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "bp-value",
+      "element_type": "quantity",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "hr-value",
+      "element_type": "quantity",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "temp-value",
+      "element_type": "quantity",
+      "verdict": "true_positive"
+    }
+  ]
+}

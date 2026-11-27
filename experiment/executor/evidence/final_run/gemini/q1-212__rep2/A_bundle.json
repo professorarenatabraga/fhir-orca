@@ -1,0 +1,71 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q1-212",
+        "name": [
+          {
+            "text": "Marcelo Teixeira Gomes"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1972-05-16"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "subject": {
+          "reference": "Patient/q1-212"
+        },
+        "valueBoolean": false
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "subject": {
+          "reference": "Patient/q1-212"
+        },
+        "valueBoolean": false
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Lesão bucal persistente"
+        },
+        "subject": {
+          "reference": "Patient/q1-212"
+        },
+        "valueBoolean": false
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Histórico familiar de câncer de boca"
+        },
+        "subject": {
+          "reference": "Patient/q1-212"
+        },
+        "valueBoolean": false
+      }
+    }
+  ]
+}

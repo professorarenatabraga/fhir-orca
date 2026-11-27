@@ -1,0 +1,102 @@
+{
+  "trace": [
+    {
+      "slot_id": "med-status",
+      "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.status",
+      "resource_type": "MedicationStatement",
+      "path": "status",
+      "used_fallback": false,
+      "element_id": "MedicationStatement.status",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "medications"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "med-name",
+      "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.medicationCodeableConcept",
+      "resource_type": "MedicationStatement",
+      "path": "medicationCodeableConcept",
+      "used_fallback": false,
+      "element_id": "MedicationStatement.medication[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "medications"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "med-dose-value",
+      "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.dosage.doseAndRate.doseQuantity.value",
+      "resource_type": "MedicationStatement",
+      "path": "dosage.doseAndRate.doseQuantity.value",
+      "used_fallback": false,
+      "element_id": "Dosage.doseAndRate.dose[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "medications"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "extraction_semantics": "sdc-definition-extract"
+    },
+    {
+      "slot_id": "med-dose-unit",
+      "definition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement#MedicationStatement.dosage.doseAndRate.doseQuantity.unit",
+      "resource_type": "MedicationStatement",
+      "path": "dosage.doseAndRate.doseQuantity.unit",
+      "used_fallback": false,
+      "element_id": "Dosage.doseAndRate.dose[x]",
+      "verified": true,
+      "source": "vendored",
+      "extraction_group_path": [
+        "medications"
+      ],
+      "occurrence_key": [
+        0
+      ],
+      "structure_definition_url": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+      "extraction_semantics": "sdc-definition-extract"
+    }
+  ],
+  "candidate_id": "q3-106__gemini__gemini-3.6-flash__BC",
+  "pre_gate_hash": "f83a15c048d05454e81df84fe8ad46e71e36f894dc4c08e92333a4ed1e19d56d",
+  "external_structural": [],
+  "external_terminology": [],
+  "element_score_records": [
+    {
+      "element_id": "med-status[0]",
+      "element_type": "text",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-name[0]",
+      "element_type": "coding",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-dose-value[0]",
+      "element_type": "numeric",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-dose-unit[0]",
+      "element_type": "text",
+      "verdict": "true_positive"
+    }
+  ]
+}

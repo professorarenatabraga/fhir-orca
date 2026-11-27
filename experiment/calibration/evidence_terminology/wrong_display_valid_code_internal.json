@@ -1,0 +1,37 @@
+{
+  "value_set_url": "http://example.org/fhir/ValueSet/tobacco-yes-no-smoke",
+  "value_set_version": null,
+  "system": "http://example.org/fhir/CodeSystem/yes-no-smoke",
+  "code": "yes",
+  "submitted_display": "WrongDisplayOnPurpose",
+  "execution_status": "completed",
+  "conformance_status": "valid",
+  "reason": null,
+  "server_result": true,
+  "recommended_display": "Sim",
+  "display_matches": false,
+  "message": "Concept Display \"WrongDisplayOnPurpose\" does not match expected \"Sim\" for 'http://example.org/fhir/CodeSystem/yes-no-smoke#yes' for in-memory expansion of ValueSet 'http://example.org/fhir/ValueSet/tobacco-yes-no-smoke'",
+  "validation_source": "terminology-server-$validate-code",
+  "raw_response": {
+    "resourceType": "Parameters",
+    "parameter": [
+      {
+        "name": "result",
+        "valueBoolean": true
+      },
+      {
+        "name": "message",
+        "valueString": "Concept Display \"WrongDisplayOnPurpose\" does not match expected \"Sim\" for 'http://example.org/fhir/CodeSystem/yes-no-smoke#yes' for in-memory expansion of ValueSet 'http://example.org/fhir/ValueSet/tobacco-yes-no-smoke'"
+      },
+      {
+        "name": "display",
+        "valueString": "Sim"
+      },
+      {
+        "name": "sourceDetails",
+        "valueString": "Code was validated against in-memory expansion of ValueSet: http://example.org/fhir/ValueSet/tobacco-yes-no-smoke"
+      }
+    ]
+  },
+  "duration_ms": 16.935145016759634
+}

@@ -1,0 +1,46 @@
+{
+  "external_structural": [],
+  "external_terminology": [],
+  "element_score_records": [
+    {
+      "element_id": "med-status[0]",
+      "element_type": "text",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-name[0]",
+      "element_type": "coding",
+      "verdict": "mismatch_invalid"
+    },
+    {
+      "element_id": "med-dose-value[0]",
+      "element_type": "numeric",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-dose-unit[0]",
+      "element_type": "text",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-status[1]",
+      "element_type": "text",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-name[1]",
+      "element_type": "coding",
+      "verdict": "mismatch_invalid"
+    },
+    {
+      "element_id": "med-dose-value[1]",
+      "element_type": "numeric",
+      "verdict": "true_positive"
+    },
+    {
+      "element_id": "med-dose-unit[1]",
+      "element_type": "text",
+      "verdict": "true_positive"
+    }
+  ]
+}

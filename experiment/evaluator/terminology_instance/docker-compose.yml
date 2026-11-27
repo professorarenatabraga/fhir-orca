@@ -1,0 +1,14 @@
+# Isolated terminology instance for the independent external terminology
+# evaluator (EXPERIMENT_PROTOCOL.md §5.5.3) — a SEPARATE deployment from
+# whatever backs Condition C's own runtime TerminologyService/$validate-code
+# adapter. Deliberately minimal: no Postgres, no shared volumes/network with
+# infra/docker-compose.yml — HAPI's default embedded H2 datasource is fine
+# for a throwaway instance loaded only with the frozen ValueSets/CodeSystems
+# an experimental run actually needs.
+version: "3.8"
+services:
+  tx-eval:
+    image: hapiproject/hapi:latest
+    container_name: fhir-tx-eval
+    ports:
+      - "${TX_EVAL_PORT:-9299}:8080"

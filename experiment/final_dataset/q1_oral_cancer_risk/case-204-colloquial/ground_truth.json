@@ -1,0 +1,71 @@
+{
+  "case_id": "q1-204",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q1-oral-cancer-risk|1.0",
+  "stratum": "colloquial",
+  "language": "pt-BR",
+  "elements": [
+    {
+      "element_id": "patient-name",
+      "element_type": "text",
+      "value": "Zé Roberto Cardoso",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "patient-birthdate",
+      "element_type": "date",
+      "value": "1960-08-19",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "patient-gender",
+      "element_type": "text",
+      "value": "male",
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "tobacco-use",
+      "element_type": "boolean",
+      "value": true,
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "tobacco-years",
+      "element_type": "numeric",
+      "value": 35,
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "alcohol-use",
+      "element_type": "boolean",
+      "value": true,
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "oral-lesion-present",
+      "element_type": "boolean",
+      "value": true,
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "lesion-duration-weeks",
+      "element_type": "numeric",
+      "value": 5,
+      "state": "present-value",
+      "expected_absent": false
+    },
+    {
+      "element_id": "family-history-oral-cancer",
+      "element_type": "boolean",
+      "value": true,
+      "state": "present-value",
+      "expected_absent": false
+    }
+  ]
+}

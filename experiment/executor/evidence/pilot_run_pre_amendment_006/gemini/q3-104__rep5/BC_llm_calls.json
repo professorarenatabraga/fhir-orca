@@ -1,0 +1,26 @@
+[
+  {
+    "system_prompt": "Você é um extrator de dados clínicos estruturados. Leia a narrativa clínica fornecida e extraia SOMENTE informações explicitamente afirmadas nela — nunca invente, infira além do texto, ou preencha um campo que a narrativa não sustenta. Responda em JSON, e SOMENTE em JSON, exatamente na forma descrita.",
+    "user_prompt": "Narrativa clínica:\n\"\"\"\nDiego Nascimento Rezende afirma não fazer uso de nenhum medicamento\natualmente. Nega qualquer tratamento medicamentoso contínuo.\n\"\"\"\n\nExtraia os seguintes campos, respondendo em JSON com exatamente esta forma:\n{\n  \"medications\": [ { ... }, ... ]  // uma entrada por ocorrência mencionada na narrativa\n}\n\nDescrição de cada campo:\n\nCada objeto da lista \"medications\" deve ter estas chaves:\n- \"med-status\" (choice): Status do uso\n  opções válidas: active (Active), completed (Completed), stopped (Stopped)\n- \"med-name\" (choice): Qual medicamento?\n  opções válidas: losartan (Losartana), metformin (Metformina), simvastatin (Sinvastatina), aas (Ácido acetilsalicílico), omeprazole (Omeprazol)\n- \"med-dose-value\" (decimal): Dose (valor)\n- \"med-dose-unit\" (string): Dose (unidade)\n- \"med-start\" (date): Desde quando?\n- \"med-end\" (date): Até quando (se já parou)?\n\nSe um campo (ou um grupo inteiro) não for mencionado na narrativa, omita-o do JSON (ou use null/lista vazia) — nunca invente um valor.",
+    "raw_response_text": "{\n  \"medications\": []\n}",
+    "parsed": {
+      "medications": []
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 364,
+      "candidatesTokenCount": 10,
+      "totalTokenCount": 589,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 364
+        }
+      ],
+      "thoughtsTokenCount": 215,
+      "serviceTier": "standard"
+    },
+    "attempt": 2,
+    "error": null
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até seis recursos Observation, um por fator de\nrisco mencionado na narrativa. Patient: name[0].text, birthDate (YYYY-MM-DD),\ngender (male|female|other|unknown). Cada Observation mencionada:\ncode.text (um destes textos exatos: \"Uso de tabaco\", \"Tempo de tabagismo (anos)\",\n\"Uso de álcool\", \"Lesão bucal persistente\", \"Duração da lesão bucal (semanas)\",\n\"Histórico familiar de câncer de boca\"), status \"final\", e valueBoolean (para os\nquatro primeiros) ou valueInteger (para os dois de tempo/duração).\n\nsubject.reference a usar (quando aplicável): \"Patient/q1-217\"\n\nNarrativa clínica:\n\"\"\"\nSilvia Regina Nascimento, nascida em 22/08/1985. Não fuma e não bebe álcool. Compareceu para avaliação preventiva de rotina, sem queixas na boca no momento.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q1-217\",\n        \"name\": [\n          {\n            \"text\": \"Silvia Regina Nascimento\"\n          }\n        ],\n        \"gender\": \"female\",\n        \"birthDate\": \"1985-08-22\"\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Uso de tabaco\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-217\"\n        },\n        \"valueBoolean\": false\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Uso de álcool\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-217\"\n        },\n        \"valueBoolean\": false\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Lesão bucal persistente\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-217\"\n        },\n        \"valueBoolean\": false\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q1-217",
+            "name": [
+              {
+                "text": "Silvia Regina Nascimento"
+              }
+            ],
+            "gender": "female",
+            "birthDate": "1985-08-22"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Uso de tabaco"
+            },
+            "subject": {
+              "reference": "Patient/q1-217"
+            },
+            "valueBoolean": false
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Uso de álcool"
+            },
+            "subject": {
+              "reference": "Patient/q1-217"
+            },
+            "valueBoolean": false
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Lesão bucal persistente"
+            },
+            "subject": {
+              "reference": "Patient/q1-217"
+            },
+            "valueBoolean": false
+          }
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 313,
+      "candidatesTokenCount": 371,
+      "totalTokenCount": 2149,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 313
+        }
+      ],
+      "thoughtsTokenCount": 1465,
+      "serviceTier": "standard"
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

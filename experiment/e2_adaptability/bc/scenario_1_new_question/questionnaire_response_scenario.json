@@ -1,0 +1,53 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "http://fhir-chat-orca.dev/fhir/Questionnaire/e2-adaptability-baseline|1.0",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/e2-case-001"
+  },
+  "item": [
+    {
+      "linkId": "cough-present",
+      "item": [
+        {
+          "linkId": "cough-present-value",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "primary-diagnosis",
+      "item": [
+        {
+          "linkId": "primary-diagnosis-value",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/e2-diagnosis",
+                "code": "bronchitis",
+                "display": "Bronquite"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "fever-present",
+      "item": [
+        {
+          "linkId": "fever-present-value",
+          "answer": [
+            {
+              "valueBoolean": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

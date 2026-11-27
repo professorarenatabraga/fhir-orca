@@ -1,0 +1,69 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q2-103",
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Simone Aparecida Duarte"
+          }
+        ],
+        "birthDate": "1990-07-17"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "valueQuantity": {
+          "value": 122,
+          "unit": "mmHg"
+        },
+        "subject": {
+          "reference": "Patient/q2-103"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Frequência cardíaca"
+        },
+        "valueQuantity": {
+          "value": 78,
+          "unit": "/min"
+        },
+        "subject": {
+          "reference": "Patient/q2-103"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/3",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "valueQuantity": {
+          "value": 36.4,
+          "unit": "Cel"
+        },
+        "subject": {
+          "reference": "Patient/q2-103"
+        }
+      }
+    }
+  ]
+}

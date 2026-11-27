@@ -1,0 +1,49 @@
+{
+  "resourceType": "Questionnaire",
+  "url": "http://example.org/fhir/Questionnaire/root-and-group-sdc-teste",
+  "version": "1.0",
+  "status": "active",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+      "extension": [
+        {
+          "url": "definition",
+          "valueString": "http://hl7.org/fhir/StructureDefinition/Patient"
+        }
+      ]
+    }
+  ],
+  "item": [
+    {
+      "linkId": "patient-name",
+      "text": "Nome",
+      "type": "string",
+      "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.name.text"
+    },
+    {
+      "linkId": "vital-signs-bp",
+      "text": "Pressão arterial",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [
+            {
+              "url": "definition",
+              "valueString": "http://hl7.org/fhir/StructureDefinition/Observation"
+            }
+          ]
+        }
+      ],
+      "item": [
+        {
+          "linkId": "bp-value",
+          "text": "Valor da pressão (mmHg)",
+          "type": "integer",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Observation#Observation.valueInteger"
+        }
+      ]
+    }
+  ]
+}

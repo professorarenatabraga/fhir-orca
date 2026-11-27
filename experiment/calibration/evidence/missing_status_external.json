@@ -1,0 +1,215 @@
+{
+  "execution_status": "completed",
+  "conformance_status": "invalid",
+  "reason": null,
+  "issues": [
+    {
+      "severity": "error",
+      "code": "structure",
+      "location": [],
+      "expression": [
+        "Observation"
+      ],
+      "message": "Observation.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Observation|4.0.1)"
+    },
+    {
+      "severity": "warning",
+      "code": "invariant",
+      "location": [],
+      "expression": [
+        "Observation"
+      ],
+      "message": "A restri\u00e7\u00e3o falhou: dom-6 (definido em A resource should have narrative for robust management) (Best Practice Recommendation)"
+    },
+    {
+      "severity": "warning",
+      "code": "invalid",
+      "location": [],
+      "expression": [
+        "Observation"
+      ],
+      "message": "Recomenda\u00e7\u00e3o de boas pr\u00e1ticas: De um modo geral, todas as observa\u00e7\u00f5es devem ter um tema"
+    },
+    {
+      "severity": "warning",
+      "code": "invalid",
+      "location": [],
+      "expression": [
+        "Observation"
+      ],
+      "message": "Recomenda\u00e7\u00e3o de boas pr\u00e1ticas: Em geral, todas as observa\u00e7\u00f5es devem ter um executante"
+    },
+    {
+      "severity": "warning",
+      "code": "invalid",
+      "location": [],
+      "expression": [
+        "Observation"
+      ],
+      "message": "Recomenda\u00e7\u00e3o de boas pr\u00e1ticas: Em geral, todas as observa\u00e7\u00f5es devem ter um efetivo[x] ()"
+    }
+  ],
+  "raw_output": {
+    "resourceType": "OperationOutcome",
+    "text": {
+      "status": "generated",
+      "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>OperationOutcome </b></p><table class=\"grid\"><tr><td><b>Gravidade</b></td><td><b>Localiza\u00e7\u00e3o</b></td><td><b>C\u00f3digo</b></td><td><b>Detalhes</b></td><td><b>Diagn\u00f3stico</b></td><td><b>Fonte</b></td></tr><tr><td>Error</td><td>Observation</td><td>Structural Issue</td><td>Observation.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Observation|4.0.1)</td><td/><td>InstanceValidator</td></tr><tr><td>Warning</td><td>Observation</td><td>Validation rule failed</td><td>A restri\u00e7\u00e3o falhou: dom-6 (definido em A resource should have narrative for robust management) (Best Practice Recommendation)</td><td/><td>InstanceValidator</td></tr><tr><td>Warning</td><td>Observation</td><td>Invalid Content</td><td>Recomenda\u00e7\u00e3o de boas pr\u00e1ticas: De um modo geral, todas as observa\u00e7\u00f5es devem ter um tema</td><td/><td>InstanceValidator</td></tr><tr><td>Warning</td><td>Observation</td><td>Invalid Content</td><td>Recomenda\u00e7\u00e3o de boas pr\u00e1ticas: Em geral, todas as observa\u00e7\u00f5es devem ter um executante</td><td/><td>InstanceValidator</td></tr><tr><td>Warning</td><td>Observation</td><td>Invalid Content</td><td>Recomenda\u00e7\u00e3o de boas pr\u00e1ticas: Em geral, todas as observa\u00e7\u00f5es devem ter um efetivo[x] ()</td><td/><td>InstanceValidator</td></tr></table></div>"
+    },
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
+        "valueString": "/tmp/tmpvd1ff7f7/resource.json"
+      }
+    ],
+    "issue": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger": 1
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger": 91
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString": "InstanceValidator"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode": "Validation_VAL_Profile_Minimum"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString": "http://hl7.org/fhir/StructureDefinition/Observation|4.0.1"
+          }
+        ],
+        "severity": "error",
+        "code": "structure",
+        "details": {
+          "text": "Observation.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/Observation|4.0.1)"
+        },
+        "expression": [
+          "Observation"
+        ]
+      },
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger": 1
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger": 91
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString": "InstanceValidator"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode": "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString": "http://hl7.org/fhir/StructureDefinition/Observation|4.0.1"
+          }
+        ],
+        "severity": "warning",
+        "code": "invariant",
+        "details": {
+          "text": "A restri\u00e7\u00e3o falhou: dom-6 (definido em A resource should have narrative for robust management) (Best Practice Recommendation)"
+        },
+        "expression": [
+          "Observation"
+        ]
+      },
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger": 1
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger": 91
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString": "InstanceValidator"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode": "All_observations_should_have_a_subject"
+          }
+        ],
+        "severity": "warning",
+        "code": "invalid",
+        "details": {
+          "text": "Recomenda\u00e7\u00e3o de boas pr\u00e1ticas: De um modo geral, todas as observa\u00e7\u00f5es devem ter um tema"
+        },
+        "expression": [
+          "Observation"
+        ]
+      },
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger": 1
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger": 91
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString": "InstanceValidator"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode": "All_observations_should_have_a_performer"
+          }
+        ],
+        "severity": "warning",
+        "code": "invalid",
+        "details": {
+          "text": "Recomenda\u00e7\u00e3o de boas pr\u00e1ticas: Em geral, todas as observa\u00e7\u00f5es devem ter um executante"
+        },
+        "expression": [
+          "Observation"
+        ]
+      },
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger": 1
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger": 91
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString": "InstanceValidator"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode": "All_observations_should_have_an_effectiveDateTime_or_an_effectivePeriod"
+          }
+        ],
+        "severity": "warning",
+        "code": "invalid",
+        "details": {
+          "text": "Recomenda\u00e7\u00e3o de boas pr\u00e1ticas: Em geral, todas as observa\u00e7\u00f5es devem ter um efetivo[x] ()"
+        },
+        "expression": [
+          "Observation"
+        ]
+      }
+    ]
+  }
+}

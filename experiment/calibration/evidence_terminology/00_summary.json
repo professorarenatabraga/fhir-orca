@@ -1,0 +1,42 @@
+[
+  {
+    "case": "valid_code",
+    "internal_execution_status": "completed",
+    "internal_conformance_status": "valid",
+    "external_execution_status": "completed",
+    "external_conformance_status": "valid",
+    "internal_recommended_display": "Sim",
+    "external_recommended_display": "Sim",
+    "semantic_agreement": true
+  },
+  {
+    "case": "invalid_code",
+    "internal_execution_status": "completed",
+    "internal_conformance_status": "invalid",
+    "external_execution_status": "completed",
+    "external_conformance_status": "invalid",
+    "internal_recommended_display": null,
+    "external_recommended_display": null,
+    "semantic_agreement": true
+  },
+  {
+    "case": "unavailable_valueset",
+    "internal_execution_status": "unavailable",
+    "internal_conformance_status": "unknown",
+    "external_execution_status": "unavailable",
+    "external_conformance_status": "unknown",
+    "internal_recommended_display": null,
+    "external_recommended_display": null,
+    "semantic_agreement": true
+  },
+  {
+    "case": "wrong_display_valid_code",
+    "internal_execution_status": "completed",
+    "internal_conformance_status": "valid",
+    "external_execution_status": "completed",
+    "external_conformance_status": "valid",
+    "internal_recommended_display": "Sim",
+    "external_recommended_display": "Sim",
+    "semantic_agreement": true
+  }
+]

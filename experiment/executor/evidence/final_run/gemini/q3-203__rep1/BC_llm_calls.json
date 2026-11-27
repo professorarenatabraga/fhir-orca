@@ -1,0 +1,51 @@
+[
+  {
+    "system_prompt": "Você é um extrator de dados clínicos estruturados. Leia a narrativa clínica fornecida e extraia SOMENTE informações explicitamente afirmadas nela — nunca invente, infira além do texto, ou preencha um campo que a narrativa não sustenta. Responda em JSON, e SOMENTE em JSON, exatamente na forma descrita.",
+    "user_prompt": "Narrativa clínica:\n\"\"\"\nRoberto Silveira Nunes usa Losartana 100mg ativa desde 2018, Ácido acetilsalicílico 100mg ativo desde 2019, e Omeprazol 20mg ativo desde fevereiro de 2022.\n\"\"\"\n\nExtraia os seguintes campos, respondendo em JSON com exatamente esta forma:\n{\n  \"medications\": [ { ... }, ... ]  // uma entrada por ocorrência mencionada na narrativa\n}\n\nDescrição de cada campo:\n\nCada objeto da lista \"medications\" deve ter estas chaves:\n- \"med-status\" (choice): Status do uso\n  opções válidas: active (Active), completed (Completed), stopped (Stopped)\n- \"med-name\" (choice): Qual medicamento?\n  opções válidas: losartan (Losartana), metformin (Metformina), simvastatin (Sinvastatina), aas (Ácido acetilsalicílico), omeprazole (Omeprazol)\n- \"med-dose-value\" (decimal): Dose (valor)\n- \"med-dose-unit\" (string): Dose (unidade)\n- \"med-start\" (date): Desde quando?\n- \"med-end\" (date): Até quando (se já parou)?\n\nSe um campo (ou um grupo inteiro) não for mencionado na narrativa, omita-o do JSON (ou use null/lista vazia) — nunca invente um valor.",
+    "raw_response_text": "{\n  \"medications\": [\n    {\n      \"med-status\": \"active\",\n      \"med-name\": \"losartan\",\n      \"med-dose-value\": 100,\n      \"med-dose-unit\": \"mg\",\n      \"med-start\": \"2018\",\n      \"med-end\": null\n    },\n    {\n      \"med-status\": \"active\",\n      \"med-name\": \"aas\",\n      \"med-dose-value\": 100,\n      \"med-dose-unit\": \"mg\",\n      \"med-start\": \"2019\",\n      \"med-end\": null\n    },\n    {\n      \"med-status\": \"active\",\n      \"med-name\": \"omeprazole\",\n      \"med-dose-value\": 20,\n      \"med-dose-unit\": \"mg\",\n      \"med-start\": \"2022-02\",\n      \"med-end\": null\n    }\n  ]\n}",
+    "parsed": {
+      "medications": [
+        {
+          "med-status": "active",
+          "med-name": "losartan",
+          "med-dose-value": 100,
+          "med-dose-unit": "mg",
+          "med-start": "2018",
+          "med-end": null
+        },
+        {
+          "med-status": "active",
+          "med-name": "aas",
+          "med-dose-value": 100,
+          "med-dose-unit": "mg",
+          "med-start": "2019",
+          "med-end": null
+        },
+        {
+          "med-status": "active",
+          "med-name": "omeprazole",
+          "med-dose-value": 20,
+          "med-dose-unit": "mg",
+          "med-start": "2022-02",
+          "med-end": null
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 398,
+      "candidatesTokenCount": 237,
+      "totalTokenCount": 1847,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 398
+        }
+      ],
+      "thoughtsTokenCount": 1212,
+      "serviceTier": "standard"
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

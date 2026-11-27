@@ -1,0 +1,140 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "status": "completed",
+  "questionnaire": "http://example.org/fhir/Questionnaire/rastreio-smoke|1.0",
+  "authored": "2026-08-25T16:18:23.450236+00:00",
+  "item": [
+    {
+      "linkId": "patient-name",
+      "text": "Qual seu nome completo?",
+      "answer": [
+        {
+          "valueString": "Maria da Silva Teste"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-birthdate",
+      "text": "Data de nascimento",
+      "answer": [
+        {
+          "valueDate": "1985-04-12"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-gender",
+      "text": "Sexo",
+      "answer": [
+        {
+          "valueCoding": {
+            "code": "female",
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "display": "Feminino"
+          }
+        }
+      ]
+    },
+    {
+      "linkId": "patient-consent",
+      "text": "Você consente com o uso dos dados para o rastreamento?",
+      "answer": [
+        {
+          "valueBoolean": true
+        }
+      ]
+    },
+    {
+      "linkId": "smoker",
+      "text": "Você fuma?",
+      "answer": [
+        {
+          "valueCoding": {
+            "code": "yes",
+            "system": "http://example.org/fhir/CodeSystem/yes-no-smoke",
+            "display": "Sim"
+          }
+        }
+      ]
+    },
+    {
+      "linkId": "smoking-years",
+      "text": "Há quantos anos fuma?",
+      "answer": [
+        {
+          "valueInteger": 12
+        }
+      ]
+    },
+    {
+      "linkId": "vital-signs-bp",
+      "item": [
+        {
+          "linkId": "bp-code",
+          "text": "Descrição da medição",
+          "answer": [
+            {
+              "valueString": "Pressão arterial sistólica/diastólica"
+            }
+          ]
+        },
+        {
+          "linkId": "bp-value",
+          "text": "Valor da pressão (mmHg)",
+          "answer": [
+            {
+              "valueDecimal": 128.5
+            }
+          ]
+        },
+        {
+          "linkId": "bp-status",
+          "text": "Status da observação",
+          "answer": [
+            {
+              "valueCoding": {
+                "code": "final",
+                "display": "final"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "vital-signs-hr",
+      "item": [
+        {
+          "linkId": "hr-code",
+          "text": "Descrição da medição",
+          "answer": [
+            {
+              "valueString": "Frequência cardíaca"
+            }
+          ]
+        },
+        {
+          "linkId": "hr-value",
+          "text": "Valor da frequência (bpm)",
+          "answer": [
+            {
+              "valueInteger": 76
+            }
+          ]
+        },
+        {
+          "linkId": "hr-status",
+          "text": "Status da observação",
+          "answer": [
+            {
+              "valueCoding": {
+                "code": "final",
+                "display": "final"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

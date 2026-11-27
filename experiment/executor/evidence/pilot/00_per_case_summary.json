@@ -1,0 +1,98 @@
+[
+  {
+    "case_id": "q3-101",
+    "condition": "B",
+    "stratum": "explicit",
+    "clinically_correct": true,
+    "delivered": true,
+    "internally_accepted": null,
+    "externally_structurally_accepted": true,
+    "externally_terminology_accepted": true,
+    "gate_reject_reasons": [],
+    "duration_seconds": 0.0001833020014601061
+  },
+  {
+    "case_id": "q3-102",
+    "condition": "B",
+    "stratum": "colloquial",
+    "clinically_correct": true,
+    "delivered": true,
+    "internally_accepted": null,
+    "externally_structurally_accepted": true,
+    "externally_terminology_accepted": true,
+    "gate_reject_reasons": [],
+    "duration_seconds": 8.346699905814603e-05
+  },
+  {
+    "case_id": "q3-103",
+    "condition": "B",
+    "stratum": "temporal",
+    "clinically_correct": true,
+    "delivered": true,
+    "internally_accepted": null,
+    "externally_structurally_accepted": true,
+    "externally_terminology_accepted": true,
+    "gate_reject_reasons": [],
+    "duration_seconds": 0.00011999800153716933
+  },
+  {
+    "case_id": "q3-104",
+    "condition": "B",
+    "stratum": "negation",
+    "clinically_correct": true,
+    "delivered": true,
+    "internally_accepted": null,
+    "externally_structurally_accepted": true,
+    "externally_terminology_accepted": true,
+    "gate_reject_reasons": [],
+    "duration_seconds": 3.391999962332193e-05
+  },
+  {
+    "case_id": "q3-105",
+    "condition": "B",
+    "stratum": "self-correction",
+    "clinically_correct": true,
+    "delivered": true,
+    "internally_accepted": null,
+    "externally_structurally_accepted": true,
+    "externally_terminology_accepted": true,
+    "gate_reject_reasons": [],
+    "duration_seconds": 9.35259995458182e-05
+  },
+  {
+    "case_id": "q3-106",
+    "condition": "B",
+    "stratum": "absent",
+    "clinically_correct": true,
+    "delivered": true,
+    "internally_accepted": null,
+    "externally_structurally_accepted": true,
+    "externally_terminology_accepted": true,
+    "gate_reject_reasons": [],
+    "duration_seconds": 8.235999848693609e-05
+  },
+  {
+    "case_id": "q3-107",
+    "condition": "B",
+    "stratum": "uncertain",
+    "clinically_correct": true,
+    "delivered": true,
+    "internally_accepted": null,
+    "externally_structurally_accepted": true,
+    "externally_terminology_accepted": true,
+    "gate_reject_reasons": [],
+    "duration_seconds": 6.888800089654978e-05
+  },
+  {
+    "case_id": "q3-108",
+    "condition": "B",
+    "stratum": "noisy",
+    "clinically_correct": true,
+    "delivered": true,
+    "internally_accepted": null,
+    "externally_structurally_accepted": true,
+    "externally_terminology_accepted": true,
+    "gate_reject_reasons": [],
+    "duration_seconds": 9.400599992659409e-05
+  }
+]

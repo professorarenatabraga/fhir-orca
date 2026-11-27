@@ -1,0 +1,53 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q2-218",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "q2-218",
+        "name": [
+          {
+            "text": "Thiago Moreira Peixoto"
+          }
+        ],
+        "birthDate": "1986-05-27"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Pressão arterial sistólica"
+        },
+        "valueQuantity": {
+          "value": 132,
+          "unit": "mmHg"
+        },
+        "subject": {
+          "reference": "Patient/q2-218"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Temperatura corporal"
+        },
+        "valueQuantity": {
+          "value": 36.9,
+          "unit": "Cel"
+        },
+        "subject": {
+          "reference": "Patient/q2-218"
+        }
+      }
+    }
+  ]
+}

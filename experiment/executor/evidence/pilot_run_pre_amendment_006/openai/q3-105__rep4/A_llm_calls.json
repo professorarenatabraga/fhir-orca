@@ -1,0 +1,115 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nUM recurso MedicationStatement por medicamento mencionado na narrativa (zero,\num, ou vários — nunca invente um medicamento não mencionado). Cada\nMedicationStatement: status (code: active|completed|stopped),\nmedicationCodeableConcept.coding[0] {system: \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\ncode, display}, dosage[0].doseAndRate[0].doseQuantity {value, unit},\neffectivePeriod {start (YYYY-MM-DD), end se mencionado}, subject.reference\n(copie literalmente o valor fornecido abaixo).\n\nsubject.reference a usar (quando aplicável): \"Patient/q3-105\"\n\nNarrativa clínica:\n\"\"\"\nCamila Duarte Nogueira toma Sinvastatina... não, espera, ela parou a\nSinvastatina faz tempo. O que ela toma mesmo é Metformina 500mg, ativa,\ndesde agosto de 2022. E também Omeprazol 20mg, ativo, desde janeiro de\n2024.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationStatement\",\n        \"status\": \"stopped\",\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\n              \"code\": \"simvastatin\",\n              \"display\": \"Sinvastatina\"\n            }\n          ]\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q3-105\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationStatement\",\n        \"status\": \"active\",\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\n              \"code\": \"metformin\",\n              \"display\": \"Metformina\"\n            }\n          ]\n        },\n        \"dosage\": [\n          {\n            \"doseAndRate\": [\n              {\n                \"doseQuantity\": {\n                  \"value\": 500,\n                  \"unit\": \"mg\"\n                }\n              }\n            ]\n          }\n        ],\n        \"effectivePeriod\": {\n          \"start\": \"2022-08-01\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q3-105\"\n        }\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationStatement\",\n        \"status\": \"active\",\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications\",\n              \"code\": \"omeprazole\",\n              \"display\": \"Omeprazol\"\n            }\n          ]\n        },\n        \"dosage\": [\n          {\n            \"doseAndRate\": [\n              {\n                \"doseQuantity\": {\n                  \"value\": 20,\n                  \"unit\": \"mg\"\n                }\n              }\n            ]\n          }\n        ],\n        \"effectivePeriod\": {\n          \"start\": \"2024-01-01\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q3-105\"\n        }\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "MedicationStatement",
+            "status": "stopped",
+            "medicationCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                  "code": "simvastatin",
+                  "display": "Sinvastatina"
+                }
+              ]
+            },
+            "subject": {
+              "reference": "Patient/q3-105"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "MedicationStatement",
+            "status": "active",
+            "medicationCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                  "code": "metformin",
+                  "display": "Metformina"
+                }
+              ]
+            },
+            "dosage": [
+              {
+                "doseAndRate": [
+                  {
+                    "doseQuantity": {
+                      "value": 500,
+                      "unit": "mg"
+                    }
+                  }
+                ]
+              }
+            ],
+            "effectivePeriod": {
+              "start": "2022-08-01"
+            },
+            "subject": {
+              "reference": "Patient/q3-105"
+            }
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "MedicationStatement",
+            "status": "active",
+            "medicationCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://fhir-chat-orca.dev/fhir/CodeSystem/q3-medications",
+                  "code": "omeprazole",
+                  "display": "Omeprazol"
+                }
+              ]
+            },
+            "dosage": [
+              {
+                "doseAndRate": [
+                  {
+                    "doseQuantity": {
+                      "value": 20,
+                      "unit": "mg"
+                    }
+                  }
+                ]
+              }
+            ],
+            "effectivePeriod": {
+              "start": "2024-01-01"
+            },
+            "subject": {
+              "reference": "Patient/q3-105"
+            }
+          }
+        }
+      ]
+    },
+    "model": "gpt-4o-mini-2024-07-18",
+    "usage": {
+      "prompt_tokens": 304,
+      "completion_tokens": 484,
+      "total_tokens": 788,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

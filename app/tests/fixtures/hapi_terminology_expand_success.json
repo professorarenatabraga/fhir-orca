@@ -1,0 +1,46 @@
+{
+  "resourceType": "ValueSet",
+  "id": "1000",
+  "meta": {
+    "extension": [ {
+      "url": "http://hapifhir.io/fhir/StructureDefinition/valueset-expansion-message",
+      "valueString": "ValueSet \"ValueSet.url[http://example.org/fhir/ValueSet/yes-no-probe]\" has not yet been pre-expanded. Performing in-memory expansion without parameters. Current status: NOT_EXPANDED | The ValueSet is waiting to be picked up and pre-expanded by a scheduled task."
+    } ],
+    "versionId": "1"
+  },
+  "url": "http://example.org/fhir/ValueSet/yes-no-probe",
+  "status": "active",
+  "compose": {
+    "include": [ {
+      "system": "http://example.org/fhir/CodeSystem/yes-no-probe",
+      "concept": [ {
+        "code": "yes",
+        "display": "Sim"
+      }, {
+        "code": "no",
+        "display": "Não"
+      } ]
+    } ]
+  },
+  "expansion": {
+    "identifier": "6ce5a613-eaff-42dd-bda2-7fbfe83d411d",
+    "timestamp": "2026-08-25T14:09:59+00:00",
+    "offset": 0,
+    "parameter": [ {
+      "name": "offset",
+      "valueInteger": 0
+    }, {
+      "name": "count",
+      "valueInteger": 1000
+    } ],
+    "contains": [ {
+      "system": "http://example.org/fhir/CodeSystem/yes-no-probe",
+      "code": "yes",
+      "display": "Sim"
+    }, {
+      "system": "http://example.org/fhir/CodeSystem/yes-no-probe",
+      "code": "no",
+      "display": "Não"
+    } ]
+  }
+}

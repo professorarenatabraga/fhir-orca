@@ -1,0 +1,80 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até seis recursos Observation, um por fator de\nrisco mencionado na narrativa. Patient: name[0].text, birthDate (YYYY-MM-DD),\ngender (male|female|other|unknown). Cada Observation mencionada:\ncode.text (um destes textos exatos: \"Uso de tabaco\", \"Tempo de tabagismo (anos)\",\n\"Uso de álcool\", \"Lesão bucal persistente\", \"Duração da lesão bucal (semanas)\",\n\"Histórico familiar de câncer de boca\"), status \"final\", e valueBoolean (para os\nquatro primeiros) ou valueInteger (para os dois de tempo/duração).\n\nsubject.reference a usar (quando aplicável): \"Patient/q1-107\"\n\nNarrativa clínica:\n\"\"\"\nPatrícia Gomes Andrade. A data de nascimento não ficou clara, algo como\n1982 ou 1983, ela não tinha certeza do dia exato. Acha que talvez fume\nocasionalmente, mas não sabe dizer se isso conta como fumante de verdade.\nNão sabe se bebe o suficiente para considerar uso regular. Notou algo\nestranho na gengiva, mas não tem certeza se é realmente uma lesão.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q1-107\",\n        \"name\": [\n          {\n            \"text\": \"Patrícia Gomes Andrade\"\n          }\n        ],\n        \"gender\": \"female\"\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Uso de tabaco\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-107\"\n        },\n        \"valueBoolean\": true\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Uso de álcool\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-107\"\n        },\n        \"valueBoolean\": true\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Lesão bucal persistente\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-107\"\n        },\n        \"valueBoolean\": false\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q1-107",
+            "name": [
+              {
+                "text": "Patrícia Gomes Andrade"
+              }
+            ],
+            "gender": "female"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Uso de tabaco"
+            },
+            "subject": {
+              "reference": "Patient/q1-107"
+            },
+            "valueBoolean": true
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Uso de álcool"
+            },
+            "subject": {
+              "reference": "Patient/q1-107"
+            },
+            "valueBoolean": true
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Lesão bucal persistente"
+            },
+            "subject": {
+              "reference": "Patient/q1-107"
+            },
+            "valueBoolean": false
+          }
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 361,
+      "candidatesTokenCount": 354,
+      "totalTokenCount": 5695,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 361
+        }
+      ],
+      "thoughtsTokenCount": 4980,
+      "serviceTier": "standard"
+    },
+    "attempt": 1,
+    "error": null
+  }
+]

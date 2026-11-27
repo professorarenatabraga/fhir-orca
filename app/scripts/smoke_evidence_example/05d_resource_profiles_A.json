@@ -1,0 +1,5 @@
+[
+  "http://hl7.org/fhir/StructureDefinition/Patient",
+  "http://hl7.org/fhir/StructureDefinition/Observation",
+  "http://hl7.org/fhir/StructureDefinition/Observation"
+]

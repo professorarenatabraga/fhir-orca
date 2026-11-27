@@ -1,0 +1,16 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [ {
+    "name": "result",
+    "valueBoolean": true
+  }, {
+    "name": "message",
+    "valueString": "Concept Display \"Yes (wrong)\" does not match expected \"Sim\" for 'http://example.org/fhir/CodeSystem/yes-no-probe#yes' for in-memory expansion of ValueSet 'http://example.org/fhir/ValueSet/yes-no-probe'"
+  }, {
+    "name": "display",
+    "valueString": "Sim"
+  }, {
+    "name": "sourceDetails",
+    "valueString": "Code was validated against in-memory expansion of ValueSet: http://example.org/fhir/ValueSet/yes-no-probe"
+  } ]
+}

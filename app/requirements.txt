@@ -1,0 +1,10 @@
+# Dependências para a API (o "motor")
+fastapi
+uvicorn[standard]
+pydantic
+httpx
+motor
+langchain
+langchain-openai
+python-multipart
+pytest

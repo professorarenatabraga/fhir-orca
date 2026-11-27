@@ -1,0 +1,94 @@
+[
+  {
+    "system_prompt": "Você é um sistema de extração direta de dados clínicos para FHIR R4. Leia a narrativa e produza SOMENTE o JSON do Bundle FHIR pedido — nunca invente um achado, medicamento ou valor que a narrativa não sustenta explicitamente. Responda em JSON, e SOMENTE em JSON.",
+    "user_prompt": "Produza um Bundle FHIR R4 (resourceType \"Bundle\", type \"collection\") contendo\nEXATAMENTE um recurso Patient e até seis recursos Observation, um por fator de\nrisco mencionado na narrativa. Patient: name[0].text, birthDate (YYYY-MM-DD),\ngender (male|female|other|unknown). Cada Observation mencionada:\ncode.text (um destes textos exatos: \"Uso de tabaco\", \"Tempo de tabagismo (anos)\",\n\"Uso de álcool\", \"Lesão bucal persistente\", \"Duração da lesão bucal (semanas)\",\n\"Histórico familiar de câncer de boca\"), status \"final\", e valueBoolean (para os\nquatro primeiros) ou valueInteger (para os dois de tempo/duração).\n\nsubject.reference a usar (quando aplicável): \"Patient/q1-210\"\n\nNarrativa clínica:\n\"\"\"\nVitor Hugo Andrade, nascido em 23/07/2000, sexo masculino. Nunca fumou. Não consome bebida alcoólica. Não apresenta nenhuma lesão na boca. Não há histórico familiar de câncer de boca.\n\"\"\"",
+    "raw_response_text": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"Patient\",\n        \"id\": \"q1-210\",\n        \"name\": [\n          {\n            \"text\": \"Vitor Hugo Andrade\"\n          }\n        ],\n        \"gender\": \"male\",\n        \"birthDate\": \"2000-07-23\"\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Uso de tabaco\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-210\"\n        },\n        \"valueBoolean\": false\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Uso de álcool\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-210\"\n        },\n        \"valueBoolean\": false\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Lesão bucal persistente\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-210\"\n        },\n        \"valueBoolean\": false\n      }\n    },\n    {\n      \"resource\": {\n        \"resourceType\": \"Observation\",\n        \"status\": \"final\",\n        \"code\": {\n          \"text\": \"Histórico familiar de câncer de boca\"\n        },\n        \"subject\": {\n          \"reference\": \"Patient/q1-210\"\n        },\n        \"valueBoolean\": false\n      }\n    }\n  ]\n}",
+    "parsed": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Patient",
+            "id": "q1-210",
+            "name": [
+              {
+                "text": "Vitor Hugo Andrade"
+              }
+            ],
+            "gender": "male",
+            "birthDate": "2000-07-23"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Uso de tabaco"
+            },
+            "subject": {
+              "reference": "Patient/q1-210"
+            },
+            "valueBoolean": false
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Uso de álcool"
+            },
+            "subject": {
+              "reference": "Patient/q1-210"
+            },
+            "valueBoolean": false
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Lesão bucal persistente"
+            },
+            "subject": {
+              "reference": "Patient/q1-210"
+            },
+            "valueBoolean": false
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "text": "Histórico familiar de câncer de boca"
+            },
+            "subject": {
+              "reference": "Patient/q1-210"
+            },
+            "valueBoolean": false
+          }
+        }
+      ]
+    },
+    "model": "gemini-3.6-flash",
+    "usage": {
+      "promptTokenCount": 319,
+      "candidatesTokenCount": 457,
+      "totalTokenCount": 2470,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 319
+        }
+      ],
+      "thoughtsTokenCount": 1694,
+      "serviceTier": "standard"
+    },
+    "attempt": 2,
+    "error": null
+  }
+]

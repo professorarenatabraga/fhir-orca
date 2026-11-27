@@ -1,0 +1,205 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q1-oral-cancer-risk|1.0",
+  "status": "completed",
+  "item": [
+    {
+      "linkId": "patient-name",
+      "answer": [
+        {
+          "valueString": "João Ferreira"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-birthdate",
+      "answer": [
+        {
+          "valueDate": "1965-03-03"
+        }
+      ]
+    },
+    {
+      "linkId": "patient-gender",
+      "answer": [
+        {
+          "valueString": "male"
+        }
+      ]
+    },
+    {
+      "linkId": "tobacco-use",
+      "item": [
+        {
+          "linkId": "tobacco-use-code",
+          "answer": [
+            {
+              "valueString": "Uso de tabaco"
+            }
+          ]
+        },
+        {
+          "linkId": "tobacco-use-value",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        },
+        {
+          "linkId": "tobacco-use-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "tobacco-years",
+      "item": [
+        {
+          "linkId": "tobacco-years-code",
+          "answer": [
+            {
+              "valueString": "Tempo de tabagismo (anos)"
+            }
+          ]
+        },
+        {
+          "linkId": "tobacco-years-value",
+          "answer": [
+            {
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "linkId": "tobacco-years-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "alcohol-use",
+      "item": [
+        {
+          "linkId": "alcohol-use-code",
+          "answer": [
+            {
+              "valueString": "Uso de álcool"
+            }
+          ]
+        },
+        {
+          "linkId": "alcohol-use-value",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        },
+        {
+          "linkId": "alcohol-use-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "oral-lesion",
+      "item": [
+        {
+          "linkId": "oral-lesion-code",
+          "answer": [
+            {
+              "valueString": "Lesão bucal persistente"
+            }
+          ]
+        },
+        {
+          "linkId": "oral-lesion-value",
+          "answer": [
+            {
+              "valueBoolean": true
+            }
+          ]
+        },
+        {
+          "linkId": "oral-lesion-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "lesion-duration",
+      "item": [
+        {
+          "linkId": "lesion-duration-code",
+          "answer": [
+            {
+              "valueString": "Duração da lesão bucal (semanas)"
+            }
+          ]
+        },
+        {
+          "linkId": "lesion-duration-value",
+          "answer": [
+            {
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "linkId": "lesion-duration-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "family-history",
+      "item": [
+        {
+          "linkId": "family-history-code",
+          "answer": [
+            {
+              "valueString": "Histórico familiar de câncer de boca"
+            }
+          ]
+        },
+        {
+          "linkId": "family-history-value",
+          "answer": [
+            {
+              "valueBoolean": false
+            }
+          ]
+        },
+        {
+          "linkId": "family-history-status",
+          "answer": [
+            {
+              "valueString": "final"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

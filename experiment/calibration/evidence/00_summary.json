@@ -1,0 +1,34 @@
+[
+  {
+    "case": "valid_observation",
+    "internal_execution_status": "completed",
+    "internal_conformance_status": "valid",
+    "external_execution_status": "completed",
+    "external_conformance_status": "valid",
+    "semantic_agreement": true
+  },
+  {
+    "case": "value_decimal",
+    "internal_execution_status": "completed",
+    "internal_conformance_status": "invalid",
+    "external_execution_status": "completed",
+    "external_conformance_status": "invalid",
+    "semantic_agreement": true
+  },
+  {
+    "case": "missing_status",
+    "internal_execution_status": "completed",
+    "internal_conformance_status": "invalid",
+    "external_execution_status": "completed",
+    "external_conformance_status": "invalid",
+    "semantic_agreement": true
+  },
+  {
+    "case": "unknown_profile",
+    "internal_execution_status": "unavailable",
+    "internal_conformance_status": "unknown",
+    "external_execution_status": "unavailable",
+    "external_conformance_status": "unknown",
+    "semantic_agreement": true
+  }
+]

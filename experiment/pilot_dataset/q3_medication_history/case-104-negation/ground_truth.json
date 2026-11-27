@@ -1,0 +1,8 @@
+{
+  "case_id": "q3-104",
+  "questionnaire": "http://example.org/fhir/Questionnaire/q3-medication-history|1.0",
+  "stratum": "negation",
+  "language": "pt-BR",
+  "elements": [],
+  "medication_count": 0
+}

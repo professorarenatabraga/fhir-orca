@@ -1,0 +1,75 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "Patient/q1-215",
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "text": "Fernanda Aguiar Castro"
+          }
+        ],
+        "birthDate": "1993-12-04",
+        "gender": "female"
+      }
+    },
+    {
+      "fullUrl": "Observation/1",
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Uso de tabaco"
+        },
+        "status": "final",
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-215"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/2",
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Uso de álcool"
+        },
+        "status": "final",
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-215"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/3",
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Duração da lesão bucal (semanas)"
+        },
+        "status": "final",
+        "valueInteger": 2,
+        "subject": {
+          "reference": "Patient/q1-215"
+        }
+      }
+    },
+    {
+      "fullUrl": "Observation/4",
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "Histórico familiar de câncer de boca"
+        },
+        "status": "final",
+        "valueBoolean": false,
+        "subject": {
+          "reference": "Patient/q1-215"
+        }
+      }
+    }
+  ]
+}

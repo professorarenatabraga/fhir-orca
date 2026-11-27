@@ -1,0 +1,10 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [ {
+    "name": "result",
+    "valueBoolean": false
+  }, {
+    "name": "message",
+    "valueString": "Failed to expand ValueSet 'http://example.org/fhir/ValueSet/snomed-filter-probe' (in-memory). Could not validate code http://snomed.info/sct#404684003. Error was: HAPI-2646: Unable to expand ValueSet: cannot apply filters '[org.hl7.fhir.r5.model.ValueSet$ConceptSetFilterComponent@552db0f7]' because CodeSystem 'http://snomed.info/sct' is ignored/not-present"
+  } ]
+}
