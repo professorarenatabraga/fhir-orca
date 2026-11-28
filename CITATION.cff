@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "Se usar este código ou estes dados, cite-os conforme os metadados abaixo."
+type: software
+title: "Clinical data capture with large language models: an architecture using Fast Healthcare Interoperability Resources artifacts as executable models (code and data)"
+version: 1.0.0
+authors:
+  - family-names: Braga
+    given-names: Renata Dutra
+    orcid: "https://orcid.org/0000-0002-3448-0343"
+    affiliation: "Instituto de Ciências Matemáticas e de Computação, Universidade de São Paulo (ICMC-USP)"
+  - family-names: Pedrosa
+    given-names: Leandro
+    orcid: "https://orcid.org/0000-0002-0526-1977"
+    affiliation: "Instituto de Ciências Matemáticas e de Computação, Universidade de São Paulo (ICMC-USP)"
+  - family-names: Ferraz
+    given-names: Carolina Toledo
+    orcid: "https://orcid.org/0000-0002-0867-6350"
+    affiliation: "Instituto de Ciências Matemáticas e de Computação, Universidade de São Paulo (ICMC-USP)"
+repository-code: "https://github.com/professorarenatabraga/fhir-orca"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - FHIR
+  - large language models
+  - clinical data capture
+  - model-driven engineering
+  - health information interoperability
+abstract: >-
+  Código-fonte do sistema ORCA e do experimento, conjunto de teste final
+  (72 casos com narrativas e gabaritos), artefatos FHIR (Questionnaire,
+  StructureDefinition, ValueSet), registros brutos de execução, resultados
+  congelados, scripts de análise (incluindo análises pós-hoc) e protocolo
+  experimental com emendas.

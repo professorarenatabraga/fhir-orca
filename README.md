@@ -166,4 +166,9 @@ pytest
 
 ## Licença
 
-Este projeto está licenciado sob a Licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
+- Código: [MIT](LICENSE)
+- Dados e documentação: [CC BY 4.0](LICENSE-DATA)
+
+## Como citar
+
+Os metadados de citação estão em [`CITATION.cff`](CITATION.cff).
