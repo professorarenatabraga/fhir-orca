@@ -1,0 +1,7 @@
+Condicao;Provedor;Taxa_de_Persistencia_Insegura;Cobertura_de_Persistencia;n_casos
+A;OpenAI (gpt-4o-mini);0,236;1,000;72
+A;Gemini (gemini-3.6-flash);0,253;1,000;72
+B;OpenAI (gpt-4o-mini);0,000;1,000;72
+B;Gemini (gemini-3.6-flash);0,439;1,000;72
+C;OpenAI (gpt-4o-mini);0,000;1,000;72
+C;Gemini (gemini-3.6-flash);0,000;0,561;72

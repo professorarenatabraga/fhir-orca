@@ -1,0 +1,497 @@
+{
+ "n_unidades": 1440,
+ "portao_x_avaliador_execucoes": {
+  "gemini|A|entregue|conforme": 267,
+  "gemini|A|entregue|nao_conforme": 89,
+  "gemini|A|nao_conforme_tipo|terminologica": 89,
+  "gemini|B|entregue|conforme": 202,
+  "gemini|B|entregue|nao_conforme": 156,
+  "gemini|B|nao_conforme_tipo|estrutural": 156,
+  "gemini|C|bloqueado|nao_conforme": 156,
+  "gemini|C|entregue|conforme": 202,
+  "gemini|C|nao_conforme_tipo|estrutural": 156,
+  "openai|A|entregue|conforme": 275,
+  "openai|A|entregue|nao_conforme": 85,
+  "openai|A|nao_conforme_tipo|estrutural+terminologica": 5,
+  "openai|A|nao_conforme_tipo|terminologica": 80,
+  "openai|B|entregue|conforme": 360,
+  "openai|C|entregue|conforme": 360
+ },
+ "falhas_de_execucao_llm": {
+  "gemini|A|HTTP 503": 4,
+  "gemini|B|HTTP 503": 2,
+  "gemini|C|HTTP 503": 2
+ },
+ "C_entregas_por_caso": {
+  "gemini|0_de_4_entregues": 2,
+  "gemini|0_de_5_entregues": 26,
+  "gemini|1_de_5_entregues": 2,
+  "gemini|3_de_5_entregues": 2,
+  "gemini|4_de_5_entregues": 6,
+  "gemini|5_de_5_entregues": 34,
+  "openai|5_de_5_entregues": 72
+ },
+ "C_por_questionnaire": {
+  "gemini|q1|bloqueado": 59,
+  "gemini|q1|entregue": 59,
+  "gemini|q2|bloqueado": 97,
+  "gemini|q2|entregue": 23,
+  "gemini|q3|entregue": 120,
+  "openai|q1|entregue": 120,
+  "openai|q2|entregue": 120,
+  "openai|q3|entregue": 120
+ },
+ "C_motivos_registrados_pelo_portao": {
+  "QuestionnaireResponse: validação não pôde ser concluída": 156,
+  "Patient: validação não pôde ser concluída": 156
+ },
+ "C_formato_de_data_x_decisao": {
+  "gemini|bloqueado|data_fora_do_formato_FHIR": 156,
+  "gemini|entregue|datas_ok": 202,
+  "openai|entregue|datas_ok": 360
+ },
+ "http400_no_log": {
+  "total": 312,
+  "por_elemento": {
+   "valueDate": 156,
+   "birthDate": 156
+  },
+  "mensagem_tipo": "HAPI-0450: Failed to parse request body as JSON resource. Error was: HAPI-1821: [element=...] Invalid attribute value \"DD/MM/AAAA\": Invalid date/time format"
+ },
+ "duracao_segundos": {
+  "gemini|A": {
+   "n": 356,
+   "mediana": 11.39258038601838,
+   "q1": 9.241992097275215,
+   "q3": 18.59433012572117
+  },
+  "gemini|C": {
+   "n": 358,
+   "mediana": 0.13796948149683885,
+   "q1": 0.11944607624900527,
+   "q3": 0.21747299902199302
+  },
+  "openai|A": {
+   "n": 360,
+   "mediana": 4.483545144990785,
+   "q1": 3.80415926448768,
+   "q3": 5.357901225499518
+  },
+  "openai|C": {
+   "n": 360,
+   "mediana": 0.15553335699951276,
+   "q1": 0.12641050526872277,
+   "q3": 0.24484716799634043
+  }
+ },
+ "tabela2": {
+  "H1": {
+   "coef_logit": 0.19557762516698537,
+   "ic95_logit": [
+    -0.4077295131472891,
+    0.7988847634812599
+   ],
+   "p_unicaudal": 0.2625925676089489,
+   "p_interacao": 0.04735227492787807,
+   "n_grupos": 144,
+   "n_obs": 288,
+   "dif_absoluta_agregada": 0.019856849758810535,
+   "ic95_bootstrap_agregado": [
+    0.002769934087336043,
+    0.03834011553987043
+   ],
+   "por_provedor": {
+    "openai": {
+     "media_x": 0.9595078265053755,
+     "media_y": 0.9243894005413613,
+     "dif": 0.035118425964014176,
+     "ic95": [
+      0.008760916824642287,
+      0.0645650777145875
+     ]
+    },
+    "gemini": {
+     "media_x": 0.9176126555905968,
+     "media_y": 0.9130173820369899,
+     "dif": 0.004595273553606892,
+     "ic95": [
+      -0.016798506050957025,
+      0.027946066279399624
+     ]
+    }
+   }
+  },
+  "H2_C_vs_A": {
+   "coef_logit": -4.531533136765007,
+   "ic95_logit": [
+    -5.818006504303488,
+    -3.245059769226525
+   ],
+   "p_unicaudal": 2.5302742267445137e-12,
+   "p_interacao": 0.7812691622657127,
+   "n_grupos": 144,
+   "n_obs": 288,
+   "dif_absoluta_agregada": -0.24444444444444446,
+   "ic95_bootstrap_agregado": [
+    -0.31527777777777777,
+    -0.17777777777777778
+   ],
+   "por_provedor": {
+    "openai": {
+     "media_x": 0.0,
+     "media_y": 0.2361111111111111,
+     "dif": -0.2361111111111111,
+     "ic95": [
+      -0.3333333333333333,
+      -0.14166666666666666
+     ]
+    },
+    "gemini": {
+     "media_x": 0.0,
+     "media_y": 0.25277777777777777,
+     "dif": -0.25277777777777777,
+     "ic95": [
+      -0.35277777777777775,
+      -0.15555555555555556
+     ]
+    }
+   }
+  },
+  "H2_C_vs_B": {
+   "coef_logit": -4.177220531664663,
+   "ic95_logit": [
+    -5.167722246934883,
+    -3.1867188163944427
+   ],
+   "p_unicaudal": 6.94317824046395e-17,
+   "p_interacao": 1.3886356480923297e-16,
+   "n_grupos": 144,
+   "n_obs": 288,
+   "dif_absoluta_agregada": -0.21944444444444444,
+   "ic95_bootstrap_agregado": [
+    -0.2847222222222222,
+    -0.15555555555555556
+   ],
+   "por_provedor": {
+    "openai": {
+     "media_x": 0.0,
+     "media_y": 0.0,
+     "dif": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ]
+    },
+    "gemini": {
+     "media_x": 0.0,
+     "media_y": 0.4388888888888889,
+     "dif": -0.4388888888888889,
+     "ic95": [
+      -0.5472222222222222,
+      -0.3333333333333333
+     ]
+    }
+   }
+  },
+  "holm": {
+   "H1": 0.2625925676089489,
+   "H2": 5.0605484534890274e-12
+  }
+ },
+ "tabela4": {
+  "H3": {
+   "C_vs_A": {
+    "coef_logit": 0.12792000509688875,
+    "ic95_logit": [
+     -0.19334687968590683,
+     0.44918688987968436
+    ],
+    "p_unicaudal": 0.2175759701241361,
+    "p_interacao": 0.4351519402482792,
+    "n_grupos": 116,
+    "n_obs": 232,
+    "dif_absoluta_agregada": 0.008620689655172414,
+    "ic95_bootstrap_agregado": [
+     0.0,
+     0.02586206896551724
+    ],
+    "por_provedor": {
+     "openai": {
+      "media_x": 1.0,
+      "media_y": 0.9861111111111112,
+      "dif": 0.013888888888888888,
+      "ic95": [
+       0.0,
+       0.041666666666666664
+      ]
+     },
+     "gemini": {
+      "media_x": 1.0,
+      "media_y": 1.0,
+      "dif": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "C_vs_B": {
+    "coef_logit": 0.9743897273757272,
+    "ic95_logit": [
+     0.5514843524258591,
+     1.3972951023255953
+    ],
+    "p_unicaudal": 3.15346256024554e-06,
+    "p_interacao": 6.306925120491245e-06,
+    "n_grupos": 116,
+    "n_obs": 232,
+    "dif_absoluta_agregada": 0.031034482758620686,
+    "ic95_bootstrap_agregado": [
+     0.01206896551724138,
+     0.055172413793103454
+    ],
+    "por_provedor": {
+     "openai": {
+      "media_x": 1.0,
+      "media_y": 1.0,
+      "dif": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ]
+     },
+     "gemini": {
+      "media_x": 1.0,
+      "media_y": 0.9181818181818181,
+      "dif": 0.0818181818181818,
+      "ic95": [
+       0.031818181818181815,
+       0.14545454545454545
+      ]
+     }
+    }
+   }
+  },
+  "H4": {
+   "C_vs_A": {
+    "coef_logit": 6.031374168658351,
+    "ic95_logit": [
+     4.481082235395961,
+     7.5816661019207405
+    ],
+    "p_unicaudal": 1.2183419455668721e-14,
+    "p_interacao": 0.03345371741978031,
+    "n_grupos": 116,
+    "n_obs": 232,
+    "dif_absoluta_agregada": 0.303448275862069,
+    "ic95_bootstrap_agregado": [
+     0.22413793103448276,
+     0.38620689655172413
+    ],
+    "por_provedor": {
+     "openai": {
+      "media_x": 1.0,
+      "media_y": 0.7638888888888888,
+      "dif": 0.2361111111111111,
+      "ic95": [
+       0.14166666666666666,
+       0.3333333333333333
+      ]
+     },
+     "gemini": {
+      "media_x": 1.0,
+      "media_y": 0.5863636363636364,
+      "dif": 0.41363636363636364,
+      "ic95": [
+       0.2727272727272727,
+       0.5545454545454546
+      ]
+     }
+    }
+   },
+   "C_vs_B": {
+    "coef_logit": 0.0,
+    "ic95_logit": [
+     NaN,
+     NaN
+    ],
+    "p_unicaudal": 1.0,
+    "p_interacao": NaN,
+    "n_grupos": 116,
+    "n_obs": 232,
+    "dif_absoluta_agregada": 0.0,
+    "ic95_bootstrap_agregado": [
+     0.0,
+     0.0
+    ],
+    "por_provedor": {
+     "openai": {
+      "media_x": 1.0,
+      "media_y": 1.0,
+      "dif": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ]
+     },
+     "gemini": {
+      "media_x": 1.0,
+      "media_y": 1.0,
+      "dif": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "e2_linhas": {
+  "scenario_1_new_question": {
+   "A": {
+    "arquivos": 1,
+    "mais": 8,
+    "menos": 4,
+    "artefato": "scenario_1_new_question.py"
+   },
+   "B": {
+    "arquivos": 1,
+    "mais": 53,
+    "menos": 0,
+    "artefato": "Questionnaire-e2-baseline.json"
+   },
+   "C": {
+    "arquivos": 1,
+    "mais": 53,
+    "menos": 0,
+    "artefato": "Questionnaire-e2-baseline.json"
+   }
+  },
+  "scenario_2_valueset_swap": {
+   "A": {
+    "arquivos": 1,
+    "mais": 5,
+    "menos": 2,
+    "artefato": "scenario_2_valueset_swap.py"
+   },
+   "B": {
+    "arquivos": 1,
+    "mais": 8,
+    "menos": 0,
+    "artefato": "ValueSet-e2-diagnosis.json"
+   },
+   "C": {
+    "arquivos": 1,
+    "mais": 8,
+    "menos": 0,
+    "artefato": "ValueSet-e2-diagnosis.json"
+   }
+  },
+  "scenario_3_enablewhen": {
+   "A": {
+    "arquivos": 1,
+    "mais": 20,
+    "menos": 8,
+    "artefato": "scenario_3_enablewhen.py"
+   },
+   "B": {
+    "arquivos": 1,
+    "mais": 8,
+    "menos": 1,
+    "artefato": "Questionnaire-e2-baseline.json"
+   },
+   "C": {
+    "arquivos": 1,
+    "mais": 8,
+    "menos": 1,
+    "artefato": "Questionnaire-e2-baseline.json"
+   }
+  },
+  "scenario_4_new_obs_type": {
+   "A": {
+    "arquivos": 1,
+    "mais": 13,
+    "menos": 5,
+    "artefato": "scenario_4_new_obs_type.py"
+   },
+   "B": {
+    "arquivos": 1,
+    "mais": 64,
+    "menos": 0,
+    "artefato": "Questionnaire-e2-baseline.json"
+   },
+   "C": {
+    "arquivos": 1,
+    "mais": 64,
+    "menos": 0,
+    "artefato": "Questionnaire-e2-baseline.json"
+   }
+  },
+  "scenario_5_profile_swap": {
+   "A": {
+    "arquivos": 1,
+    "mais": 15,
+    "menos": 14,
+    "artefato": "scenario_5_profile_swap.py"
+   },
+   "B": {
+    "arquivos": 1,
+    "mais": 6,
+    "menos": 6,
+    "artefato": "Questionnaire-e2-baseline.json"
+   },
+   "C": {
+    "arquivos": 1,
+    "mais": 6,
+    "menos": 6,
+    "artefato": "Questionnaire-e2-baseline.json"
+   }
+  }
+ },
+ "figura3": [
+  [
+   "A",
+   "OpenAI (gpt-4o-mini)",
+   "0,236",
+   "1,000",
+   72
+  ],
+  [
+   "A",
+   "Gemini (gemini-3.6-flash)",
+   "0,253",
+   "1,000",
+   72
+  ],
+  [
+   "B",
+   "OpenAI (gpt-4o-mini)",
+   "0,000",
+   "1,000",
+   72
+  ],
+  [
+   "B",
+   "Gemini (gemini-3.6-flash)",
+   "0,439",
+   "1,000",
+   72
+  ],
+  [
+   "C",
+   "OpenAI (gpt-4o-mini)",
+   "0,000",
+   "1,000",
+   72
+  ],
+  [
+   "C",
+   "Gemini (gemini-3.6-flash)",
+   "0,000",
+   "0,561",
+   72
+  ]
+ ]
+}
