@@ -1,0 +1,33 @@
+{
+  "upload_type": "software",
+  "title": "Clinical data capture with large language models: an architecture using Fast Healthcare Interoperability Resources artifacts as executable models (code and data)",
+  "version": "v1.0.0",
+  "creators": [
+    {
+      "name": "Braga, Renata Dutra",
+      "affiliation": "Instituto de Ciências Matemáticas e de Computação, Universidade de São Paulo (ICMC-USP)",
+      "orcid": "0000-0002-3448-0343"
+    },
+    {
+      "name": "Pedrosa, Leandro",
+      "affiliation": "Instituto de Ciências Matemáticas e de Computação, Universidade de São Paulo (ICMC-USP)",
+      "orcid": "0000-0002-0526-1977"
+    },
+    {
+      "name": "Ferraz, Carolina Toledo",
+      "affiliation": "Instituto de Ciências Matemáticas e de Computação, Universidade de São Paulo (ICMC-USP)",
+      "orcid": "0000-0002-0867-6350"
+    }
+  ],
+  "description": "<p>Código-fonte do sistema ORCA e do experimento, conjunto de teste final (72 casos com narrativas e gabaritos), artefatos FHIR (Questionnaire, StructureDefinition, ValueSet), registros brutos de execução, resultados congelados, scripts de análise (incluindo análises pós-hoc) e protocolo experimental com emendas.</p><p>Código sob licença MIT (arquivo LICENSE); dados e documentação sob CC BY 4.0 (arquivo LICENSE-DATA).</p>",
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "FHIR",
+    "large language models",
+    "clinical data capture",
+    "model-driven engineering",
+    "health information interoperability"
+  ],
+  "language": "por"
+}
